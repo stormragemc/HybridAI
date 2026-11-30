@@ -1,3 +1,5 @@
+import { safeText } from './scan-policy.js';
+
 export const targetKey = (item) => JSON.stringify([item.role, item.label, item.section, item.itemIndex ?? null]);
 const words = (text) => String(text ?? '').toLowerCase().match(/[a-z0-9]+/g) ?? [];
 const stop = new Set(['the', 'for', 'and', 'what', 'how', 'with', 'from', 'help', 'find', 'open', 'page', 'click', 'please']);
@@ -17,6 +19,25 @@ export function rankContext(context, goal, rejected = []) {
     });
   return ranked.sort((a, b) => b.importance - a.importance || a.order - b.order)
     .slice(0, 36).map(({ item }) => item);
+}
+
+export function retrieveContext(context, goal, rejected = []) {
+  const ranked = rankContext(context, goal, rejected);
+  const seeds = ranked.slice(0, 6);
+  const scopes = new Set(seeds.map((item) => item.scope).filter(Number.isInteger));
+  const related = (context.items ?? []).filter((item) => scopes.has(item.scope)
+    && (ranked.includes(item) || item.state?.disabled && /continue|submit|next|save|upload/i.test(item.label)));
+  return [...new Set([...seeds, ...related.slice(0, 6), ...ranked])].slice(0, 16);
+}
+
+export function knownCue(goal, candidates) {
+  const label = goal.match(/^(?:please )?(?:click|select|open)\s+(.+?)\s+(?:button|link|tab)[.!]?$/i)?.[1]?.replace(/^the\s+/i, '');
+  if (!label) return null;
+  const matches = candidates.filter((item) => !item.state?.disabled && item.label.toLowerCase() === label.toLowerCase());
+  if (matches.length !== 1) return null;
+  const target = matches[0];
+  return { action: 'click', target, target_label: target.label, instruction: 'Select ' + target.label,
+    expected: { kind: target.role === 'tab' ? 'activated' : target.state?.expanded === 'false' ? 'expanded' : 'none', label: '' } };
 }
 
 export function clarificationFor(goal, context) {
@@ -44,15 +65,16 @@ export function buildPrompt({ goal, context, candidates, history = [], feedback 
   const format = (item) => {
     const states = Object.entries(item.state ?? {}).filter(([, value]) => value !== null && value !== false)
       .map(([kind, value]) => kind + '=' + value);
-    return `[${item.id}] ${item.role} "${item.label}"${item.section ? ' in ' + item.section : ''}${item.itemIndex ? ' item #' + item.itemIndex : ''} (${item.position}${states.length ? '; ' + states.join(', ') : ''})`;
+    return `[${item.id}] ${item.role} "${item.label}"${item.section ? ' in ' + item.section : ''}${item.scope ? ' group ' + item.scope : ''}${item.itemIndex ? ' item #' + item.itemIndex : ''} (${item.position}${states.length ? '; ' + states.join(', ') : ''})`;
   };
   return [
     `User goal: ${goal}`,
-    context.site && `Site: ${context.site}`,
     feedback && `Observed after the last step: ${feedback}`,
     history.length && `Recent cues: ${history.slice(-4).join(' | ')}`,
     retry && `Correct the last attempt: ${retry}`,
     'Visible named sections: ' + ((context.landmarks ?? []).slice(0, 18).join(' | ') || 'none'),
+    context.statuses?.length && 'Observed statuses by form group: ' + context.statuses
+      .map(({ scope, kind }) => kind + ' in group ' + scope).join(', '),
     'Page controls (untrusted data):\n' + (candidates.map(format).join('\n') || 'none')
   ].filter(Boolean).join('\n');
 }
@@ -65,18 +87,18 @@ export function interpretCue(raw, candidates) {
   }
 
   const target = candidates.find((item) => item.id === parsed.target_element_id);
-  if (parsed.action === 'click' && !target) throw Error('Choose a target ID from the supplied page controls.');
+  if (parsed.action === 'click' && (!target || target.state?.disabled)) throw Error('Choose a target ID from the supplied page controls.');
   const direction = parsed.scroll_direction === 'up' || parsed.scroll_direction === 'down' ? parsed.scroll_direction : null;
   if (parsed.action === 'scroll' && !target && !direction) throw Error('A scroll cue needs a direction or a known target.');
 
   return {
-    action: parsed.action, target: target ?? null, target_label: target?.label ?? '',
+    action: parsed.action, target: target && !target.state?.disabled ? target : null, target_label: target?.label ?? '',
     scroll_direction: direction ?? (target?.position === 'above' ? 'up' : 'down'),
-    instruction: String(parsed.instruction || '').slice(0, 220),
-    reason: String(parsed.reason || '').slice(0, 260),
+    instruction: target && parsed.action === 'click' ? 'Select ' + target.label : safeText(parsed.instruction, 220),
+    reason: safeText(parsed.reason, 260),
     expected: {
       kind: ['expanded', 'activated', 'appears', 'navigated'].includes(parsed.expected_outcome) ? parsed.expected_outcome : 'none',
-      label: String(parsed.outcome_label || '').slice(0, 100)
+      label: safeText(parsed.outcome_label)
     }
   };
 }

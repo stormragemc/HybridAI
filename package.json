@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test",
-    "test:browser": "node benchmark/firelens-integration.mjs && node benchmark/annotation-behavior.mjs",
+    "test:browser": "node benchmark/firelens-integration.mjs && node benchmark/annotation-behavior.mjs && node benchmark/scanner-behavior.mjs",
     "bench:detector": "npm --prefix detector run bench:offline"
   },
   "dependencies": {

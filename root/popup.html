@@ -15,6 +15,15 @@
       </div>
     </header>
     <div id="tabNotice" class="notice hidden" role="status"></div>
+    <button id="activateScan" class="primary-btn" type="button" disabled>Enable Firelens on this page</button>
+    <p id="scanStatus" role="status"></p>
+    <details>
+      <summary>Site access</summary>
+      <label for="blockedSites">Sites Firelens should never read</label>
+      <textarea id="blockedSites" rows="2" placeholder="example.com"></textarea>
+      <button id="saveBlockedSites" type="button">Save blocked sites</button>
+      <button id="blockCurrentSite" type="button">Never run on this site</button>
+    </details>
     <details id="detector">
       <summary>Confusion detector</summary>
       <button id="detectorBtn" class="primary-btn" type="button" disabled>Start detector</button>
@@ -37,15 +46,17 @@
       <label for="mode">Inference</label>
       <select id="mode">
         <option value="adaptive">Automatic · prefer on-device</option>
-        <option value="local">On-device only</option>
+        <option value="local" selected>On-device only</option>
         <option value="cloud">Cloud only</option>
       </select>
-      <p class="subtitle">Automatic and Cloud only can send the goal and a list of page controls to Firebase.</p>
+      <label><input id="cloudApproved" type="checkbox"> Allow redacted task context to be sent to Firebase for this task</label>
     </div>
     <div class="field">
       <label for="goalInput">Guidance goal</label>
       <textarea id="goalInput" rows="3" placeholder="What are you trying to do?"></textarea>
     </div>
+    <label><input id="continueGuidance" type="checkbox"> Continue guidance throughout</label>
+    <button id="nextCue" class="primary-btn" type="button" hidden>Next cue</button>
     <div id="errorMsg" class="error hidden" role="alert"></div>
     <button id="actionBtn" class="primary-btn" type="button" disabled>Start Visual Guidance</button>
     <form id="clarification" hidden>

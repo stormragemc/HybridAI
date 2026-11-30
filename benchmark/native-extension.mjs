@@ -1,8 +1,17 @@
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
-const extension = resolve('dist');
+const extension = await mkdtemp(resolve(tmpdir(), 'firelens-fixture-'));
+await cp(resolve('dist'), extension, { recursive: true });
+const manifestFile = resolve(extension, 'manifest.json');
+const manifest = JSON.parse(await readFile(manifestFile, 'utf8'));
+assert.ok(!manifest.content_scripts && !manifest.host_permissions.includes('https://www.youtube.com/*'));
+// Give only the isolated fixture build access. Playwright cannot click a native host-permission prompt.
+manifest.host_permissions.push('https://www.youtube.com/*');
+await writeFile(manifestFile, JSON.stringify(manifest));
 const fixture = 'https://www.youtube.com/firelens-extension-fixture';
 const context = await chromium.launchPersistentContext('', {
   channel: 'chromium',
@@ -19,6 +28,15 @@ try {
   }));
   const site = await context.newPage();
   await site.goto(fixture);
+  const prepared = await panel.evaluate(async (fixture) => {
+    const [tab] = await chrome.tabs.query({ url: fixture });
+    return chrome.runtime.sendMessage({ type: 'PREPARE_TAB', tabId: tab.id });
+  }, fixture);
+  assert.equal(prepared.ok, true);
+  assert.equal(prepared.scan, 'big');
+  assert.ok(prepared.count > 0);
+  assert.equal(prepared.items, undefined);
+  assert.equal(await site.locator('#gemini-visual-guide-host').count(), 0);
   await panel.evaluate(async (fixture) => {
     const [tab] = await chrome.tabs.query({ url: fixture });
     const [document] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['detector.js'] });
@@ -38,4 +56,5 @@ try {
   console.log('PASS: Chrome loaded the unpacked build and the detector port tracked the correct document');
 } finally {
   await context.close();
+  await rm(extension, { recursive: true, force: true });
 }
