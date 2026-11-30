@@ -40,6 +40,17 @@ export function safeText(value, max = 100, strict = false) {
 
 const roles = new Set(['button', 'link', 'textbox', 'combobox', 'tab', 'menuitem', 'checkbox', 'option', 'radio']);
 const stateKeys = ['disabled', 'expanded', 'selected', 'checked', 'invalid', 'busy', 'required'];
+const alertPatterns = [
+  ['file size limit', /file.{0,24}(too (large|big)|size limit|exceeds)|maximum file size/i],
+  ['unsupported file type', /unsupported (file|format)|file (type|format).{0,24}(invalid|unsupported|not supported|not allowed)/i],
+  ['required field', /required field|field is required|must be filled/i],
+  ['invalid field format', /invalid (format|date|email|number)|incorrect format/i],
+  ['retry requested', /try again|please retry/i]
+];
+
+export function classifyAlert(text) {
+  return alertPatterns.find(([, pattern]) => pattern.test(text))?.[0];
+}
 
 export function projectContext(context, candidates, cloudEligible) {
   const scrub = (value, max) => safeText(value, max, cloudEligible);
@@ -58,14 +69,19 @@ export function projectContext(context, candidates, cloudEligible) {
   return {
     items,
     statuses: (context.statuses ?? []).filter(({ scope, kind }) => scopes.has(scope)
-      && ['alert', 'status', 'busy'].includes(kind)).slice(0, 6).map(({ scope, kind }) => ({ scope, kind })),
+      && ['alert', 'status', 'busy'].includes(kind)).slice(0, 6).map(({ scope, kind, category }) => ({
+      scope, kind, ...(kind === 'alert' && alertPatterns.some(([name]) => name === category) ? { category } : {})
+    })),
     landmarks: (context.landmarks ?? []).slice(0, 8).map((item) => scrub(item, 64)).filter(Boolean)
   };
 }
 
-export function stateFingerprint(context, candidates) {
+export function stateFingerprint(context, candidates, localStatuses = []) {
   const semantic = candidates.map(({ role, label, section, scope, itemIndex, state }) =>
     JSON.stringify([role, label, section, scope, itemIndex, state])).sort();
+  const scopes = new Set(candidates.map(({ scope }) => scope));
+  const alertRevisions = localStatuses.filter(({ scope, kind, revision }) => scopes.has(scope)
+    && kind === 'alert' && Number.isSafeInteger(revision)).map(({ scope, revision }) => [scope, revision]).sort();
   return JSON.stringify([(context.landmarks ?? []).slice().sort(),
-    (context.statuses ?? []).map((state) => JSON.stringify(state)).sort(), semantic]);
+    (context.statuses ?? []).map((state) => JSON.stringify(state)).sort(), semantic, alertRevisions]);
 }

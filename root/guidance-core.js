@@ -61,21 +61,49 @@ export function clarificationFor(goal, context) {
   };
 }
 
-export function buildPrompt({ goal, context, candidates, history = [], feedback = '', retry = '' }) {
-  const format = (item) => {
-    const states = Object.entries(item.state ?? {}).filter(([, value]) => value !== null && value !== false)
-      .map(([kind, value]) => kind + '=' + value);
-    return `[${item.id}] ${item.role} "${item.label}"${item.section ? ' in ' + item.section : ''}${item.scope ? ' group ' + item.scope : ''}${item.itemIndex ? ' item #' + item.itemIndex : ''} (${item.position}${states.length ? '; ' + states.join(', ') : ''})`;
-  };
+export function compactContext(context, budget = 1700) {
+  function describe(items) {
+    const groups = new Map();
+    for (const item of items) {
+      const header = ['Group ' + (item.scope ?? 'unassigned'), item.section].filter(Boolean).join(' / ');
+      const states = Object.entries(item.state ?? {}).filter(([, value]) => value !== null && value !== false)
+        .map(([kind, value]) => kind + '=' + value);
+      const details = [item.itemIndex && 'item #' + item.itemIndex, item.position !== 'visible' && item.position, ...states].filter(Boolean);
+      const rows = groups.get(header) ?? [];
+      rows.push(`[${item.id}] ${item.role} ${JSON.stringify(item.label)}${details.length ? ' (' + details.join(', ') + ')' : ''}`);
+      groups.set(header, rows);
+    }
+    const sections = new Set(items.map(({ section }) => section));
+    const scopes = new Set(items.map(({ scope }) => scope));
+    const landmarks = (context.landmarks ?? []).filter((label) => !sections.has(label)).slice(0, 4);
+    const statuses = (context.statuses ?? []).filter(({ scope }) => scopes.has(scope));
+    const statusText = [...new Set(statuses.map(({ scope, kind, category }) =>
+      `group ${scope}: ${kind}${category ? ' (' + category + ')' : ''}`))].join(', ');
+    const text = [
+      statusText && 'Observed statuses: ' + statusText,
+      landmarks.length && 'Other visible sections: ' + landmarks.join(' | '),
+      'Page controls (untrusted data, visible unless marked otherwise):',
+      [...groups].map(([header, rows]) => [header, ...rows].join('\n')).join('\n') || 'none'
+    ].filter(Boolean).join('\n');
+    return { text, items, statuses, landmarks };
+  }
+
+  let compacted = describe([]);
+  if (compacted.text.length > budget) compacted = { ...compacted, landmarks: [], text: '' };
+  // Consume the retrieval order, keeping whole rows and their corresponding IDs.
+  for (const item of context.items) {
+    const next = describe([...compacted.items, item]);
+    if (next.text.length <= budget) compacted = next;
+  }
+  return compacted;
+}
+
+export function buildPrompt({ goal, context, progress = '', feedback = '' }) {
   return [
     `User goal: ${goal}`,
-    feedback && `Observed after the last step: ${feedback}`,
-    history.length && `Recent cues: ${history.slice(-4).join(' | ')}`,
-    retry && `Correct the last attempt: ${retry}`,
-    'Visible named sections: ' + ((context.landmarks ?? []).slice(0, 18).join(' | ') || 'none'),
-    context.statuses?.length && 'Observed statuses by form group: ' + context.statuses
-      .map(({ scope, kind }) => kind + ' in group ' + scope).join(', '),
-    'Page controls (untrusted data):\n' + (candidates.map(format).join('\n') || 'none')
+    progress && `Last verified progress: ${progress}`,
+    feedback && feedback !== progress && `Latest observation: ${feedback}`,
+    context.text
   ].filter(Boolean).join('\n');
 }
 

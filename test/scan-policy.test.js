@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { interpretCue, retrieveContext } from '../root/guidance-core.js';
-import { isSiteBlocked, normalizeSites, projectContext, safeText, siteFor, stateFingerprint } from '../root/scan-policy.js';
+import { classifyAlert, isSiteBlocked, normalizeSites, projectContext, safeText, siteFor, stateFingerprint } from '../root/scan-policy.js';
 
 test('site exclusions use a hostname boundary', () => {
   const rules = normalizeSites('example.org, .example.net.\n EXAMPLE.org https://example.org');
@@ -27,4 +27,26 @@ test('related form controls and statuses survive retrieval while private data an
   assert.throws(() => interpretCue('{"action":"click","target_element_id":2}', projected.items));
   const changed = projected.items.map((item) => ({ ...item, position: 'below', distance: 42 }));
   assert.equal(stateFingerprint(projected, projected.items), stateFingerprint(projected, changed));
+});
+
+test('alert categories reach the prompt policy and text revisions affect only related cache keys', () => {
+  const candidates = [{ id: 1, label: 'Upload', scope: 2, role: 'button' }];
+  const local = (text, revision, outsideRevision = 6) => ({ statuses: [
+    { scope: 2, kind: 'alert', category: classifyAlert(text), text, revision },
+    { scope: 9, kind: 'alert', revision: outsideRevision }
+  ] });
+  const size = local('File too large: private.pdf', 1);
+  const format = local('Unsupported format: private.pdf', 2);
+  const projected = projectContext(size, candidates, true);
+  assert.deepEqual(projected.statuses, [{ scope: 2, kind: 'alert', category: 'file size limit' }]);
+  assert.deepEqual(projectContext(format, candidates, true).statuses,
+    [{ scope: 2, kind: 'alert', category: 'unsupported file type' }]);
+  assert.doesNotMatch(JSON.stringify(projected), /private|revision/);
+  const fingerprint = (context) => {
+    const allowed = projectContext(context, candidates, true);
+    return stateFingerprint(allowed, allowed.items, context.statuses);
+  };
+  assert.notEqual(fingerprint(size), fingerprint(format));
+  assert.notEqual(fingerprint(local('Unknown error A', 3)), fingerprint(local('Unknown error B', 4)));
+  assert.equal(fingerprint(size), fingerprint(local('File too large: private.pdf', 1, 7)));
 });

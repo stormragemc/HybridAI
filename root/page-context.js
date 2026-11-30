@@ -1,4 +1,4 @@
-import { safeText } from './scan-policy.js';
+import { classifyAlert, safeText } from './scan-policy.js';
 
 const controls = [
   'a[href]', 'button', 'summary', 'select', 'textarea', 'input:not([type=hidden])',
@@ -132,12 +132,14 @@ function disclosureState(node) {
 export function createPageContext(isOwnElement, getItemIndex) {
   const ids = new WeakMap();
   const scopeIds = new WeakMap();
+  const alerts = new WeakMap();
   const handles = new Map();
   const indexed = new Map();
   const dirty = new Set();
   const inspected = new Set();
   let sequence = 0;
   let scopeSequence = 0;
+  let alertSequence = 0;
   let initialized = false;
   let href = '';
   let includeOrdinals = false;
@@ -241,9 +243,17 @@ export function createPageContext(isOwnElement, getItemIndex) {
     const stage = full ? 'big' : 'small';
     if (activate) return { security: policy, scan: stage, count: handles.size };
     const items = [...handles].map(([id, node]) => read(node, indexed.get(id))).filter((item) => item && item.distance <= 3600);
-    const statuses = visibleNodes('[role=alert],[role=status],[aria-busy=true]').slice(0, 12)
-      .map((node) => ({ scope: scopeId(node), kind: node.matches('[aria-busy=true]') ? 'busy'
-        : node.matches('[role=alert]') ? 'alert' : 'status' }));
+    const statuses = visibleNodes('[role=alert],[role=status],[aria-busy=true]').slice(0, 12).map((node) => {
+      const scope = scopeId(node);
+      if (node.matches('[aria-busy=true]')) return { scope, kind: 'busy' };
+      if (!node.matches('[role=alert]')) return { scope, kind: 'status' };
+      const text = shortText(node);
+      if (alerts.get(node)?.text !== text) {
+        alerts.set(node, { text, category: classifyAlert(text), revision: ++alertSequence });
+      }
+      const { category, revision } = alerts.get(node);
+      return { scope, kind: 'alert', category, revision };
+    });
     const headings = visibleNodes(landmarks).slice(0, 24);
     const labels = headings.map((node) => accessibleName(node) || (node.matches('[role=dialog],[role=tabpanel]')
       ? publicLabel(shortText([...walk(node, { nodes: 45, ms: 2 })].find((child) => child.matches('h1,h2,h3,[role=heading]'))))

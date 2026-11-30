@@ -2,17 +2,20 @@ import { execFile } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { delimiter } from 'node:path';
+import { delimiter, join } from 'node:path';
 import { promisify } from 'node:util';
 import { build } from 'esbuild';
 import { parseFirebaseConfig } from '../root/config.js';
-import { buildPrompt, clarificationFor, interpretCue, rankContext, targetKey } from '../root/guidance-core.js';
+import { buildPrompt, clarificationFor, compactContext, interpretCue, retrieveContext, targetKey } from '../root/guidance-core.js';
+import { projectContext, safeText } from '../root/scan-policy.js';
 
 const require = createRequire(import.meta.url);
 const npxModules = process.env.PATH.split(delimiter).filter((entry) => /node_modules[\\/]\.bin$/.test(entry))
   .map((entry) => entry.slice(0, entry.lastIndexOf('.bin')));
 const { chromium } = require(require.resolve('playwright', { paths: [...npxModules, process.cwd()] }));
 const fixture = process.argv.includes('--fixture');
+const refinedOnly = process.argv.includes('--refined-only');
+const recordDir = process.env.FIRELENS_RECORD_DIR;
 const ids = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
 const base = '0c434b342aec555848ac100c14a21747fb18d672';
 const baselineFile = (file) => readFile(new URL('./baseline/' + file, import.meta.url), 'utf8');
@@ -131,7 +134,8 @@ const shield = (error) => ({ code: String(error?.code || error?.name || 'Error')
 async function webPage(browser, variant, url) {
   const context = await browser.newContext({
     ignoreHTTPSErrors: Boolean(process.env.FIRELENS_PROXY),
-    viewport: { width: 1250, height: 860 }
+    viewport: { width: 1250, height: 860 },
+    ...(recordDir ? { recordVideo: { dir: recordDir, size: { width: 1250, height: 860 } } } : {})
   });
   await context.addInitScript({ content: relay + '\n' + (variant === 'legacy' ? legacyCode : refinedCode) });
   const origin = new URL(url).origin;
@@ -186,6 +190,7 @@ async function runCase(browser, modelPage, variant, task) {
   const rejected = [];
   let goal = task.goal;
   let feedback = '';
+  let progress = '';
   let initial = true;
   const start = performance.now();
   try {
@@ -219,11 +224,13 @@ async function runCase(browser, modelPage, variant, task) {
       initial = false;
       const now = performance.now();
       const localCue = variant === 'refined' ? clarificationFor(goal, snapshot) : null;
-      const candidates = variant === 'legacy' ? snapshot.elements : rankContext(snapshot, goal, rejected);
+      const retrieved = variant === 'legacy' ? snapshot.elements : retrieveContext(snapshot, goal, rejected);
+      const compacted = variant === 'refined' ? compactContext(projectContext(snapshot, retrieved, true)) : null;
+      const candidates = compacted?.items ?? retrieved;
       const prompt = variant === 'legacy'
         ? legacyPrompt({ goal }, step ? 'click' : 'initial', snapshot, snapshot.lists, snapshot.elements,
           snapshot.offscreenButtons, history.map((instruction) => ({ instruction, action: 'click' })))
-        : buildPrompt({ goal, context: snapshot, candidates, history, feedback });
+        : buildPrompt({ goal: safeText(goal, 400, true), context: compacted, progress, feedback });
       const picture = variant === 'legacy' ? (await page.screenshot({ type: 'jpeg', quality: 72 })).toString('base64') : null;
       if (picture) row.screenshotBytes += Math.round(picture.length * .75);
       let response;
@@ -255,7 +262,10 @@ async function runCase(browser, modelPage, variant, task) {
         if (variant === 'legacy') {
           cue = JSON.parse(response.text);
           cue.box_2d = candidates.find((item) => item.id === cue.target_element_id)?.box ?? cue.box_2d;
-        } else cue = localCue ?? interpretCue(response.text, candidates);
+        } else {
+          cue = localCue ?? interpretCue(response.text, candidates);
+          if (cue.target) cue.target = retrieved.find(({ id }) => id === cue.target.id);
+        }
       } catch {
         row.steps.push({ outcome: 'invalid model response', modelMs: Math.round(performance.now() - now) });
         break;
@@ -352,6 +362,10 @@ async function runCase(browser, modelPage, variant, task) {
       }
       receipt.outcome = 'correct usable cue';
       if (step === 0) row.firstCorrectCueMs ??= receipt.msFromPreviousAction;
+      if (recordDir) {
+        await page.mouse.move(correct.x, correct.y);
+        await wait(1400);
+      }
       nextAt = performance.now();
       const before = variant === 'refined' && !expected.path
         ? await page.evaluate(() => window.__outbox.filter((event) => event.trigger === 'result').length) : 0;
@@ -365,6 +379,7 @@ async function runCase(browser, modelPage, variant, task) {
         const last = await page.evaluate(() => window.__outbox.findLast((event) => event.trigger === 'result'));
         receipt.localVerification = last?.verified ?? false;
         feedback = last?.feedback ?? 'The browser observed the expected next view.';
+        if (receipt.localVerification) progress = feedback;
       }
       history.push(cue.instruction);
       rejected.length = 0;
@@ -375,7 +390,10 @@ async function runCase(browser, modelPage, variant, task) {
     row[initial ? 'environmentBlocker' : 'browserError'] = String(error?.message || error).split('\n')[0].slice(0, 200);
   } finally {
     row.wallMs = Math.round(performance.now() - start);
+    if (recordDir && !page.isClosed()) await wait(2400);
+    const video = page.video();
     await context.close();
+    if (video) await video.saveAs(join(recordDir, task.id + '-' + variant + '.webm'));
   }
   return row;
 }
@@ -387,22 +405,23 @@ try {
     proxy: process.env.FIRELENS_PROXY ? { server: process.env.FIRELENS_PROXY, bypass: '127.0.0.1' } : undefined
   });
   const modelPage = await browser.newPage();
+  const versions = refinedOnly ? ['refined'] : ['legacy', 'refined'];
   if (!fixture) {
     await modelPage.goto('http://127.0.0.1:' + server.address().port);
-    const initialized = await modelPage.evaluate(async ({ config, debugToken }) => {
+    const initialized = await modelPage.evaluate(async ({ config, debugToken, versions }) => {
       try {
         const api = await import('/provider.js');
-        window.guides = Object.fromEntries(['legacy','refined'].map((version) => [
+        window.guides = Object.fromEntries(versions.map((version) => [
           version, api[version]({ config, debugToken, mode: 'cloud' })
         ]));
         return true;
       } catch (error) { return { error: String(error?.code || error?.name || 'unknown') }; }
-    }, { config, debugToken });
+    }, { config, debugToken, versions });
     if (initialized !== true) throw Error('Firebase initialization failed: ' + initialized.error);
   }
   fixtures.chromium = browser.version();
   for (const [index, task] of selected.entries()) {
-    const variants = index % 2 ? ['refined', 'legacy'] : ['legacy', 'refined'];
+    const variants = index % 2 ? [...versions].reverse() : versions;
     for (const variant of variants) {
       const row = await runCase(browser, modelPage, variant, task);
       report.push(row);
@@ -424,7 +443,7 @@ try {
       screenshotBytes: rows.reduce((sum,row)=>sum+row.screenshotBytes,0)
     }];
   }));
-  const result = { ...fixtures, summary, trials: report };
+  const result = { ...fixtures, commit: process.env.FIRELENS_BUILD_COMMIT || null, summary, trials: report };
   if (process.env.FIRELENS_REPORT) await writeFile(process.env.FIRELENS_REPORT, JSON.stringify(result, null, 2)+'\n');
   console.log(JSON.stringify(summary));
 } catch (error) {

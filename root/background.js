@@ -1,4 +1,4 @@
-import { buildPrompt, clarificationFor, interpretCue, knownCue, retrieveContext, targetKey } from './guidance-core.js';
+import { buildPrompt, clarificationFor, compactContext, interpretCue, knownCue, retrieveContext, targetKey } from './guidance-core.js';
 import { BLOCKED_SITES_KEY, isSiteBlocked, projectContext, safeText, siteFor, stateFingerprint } from './scan-policy.js';
 
 import { CUE_WINDOW_MS, RECOVERY_WINDOW_MS, RECOVERY_OFFER_MS, chooseFrictionRoute } from './friction-routing.js';
@@ -446,6 +446,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     return false;
   }
   if (message.trigger === 'result' && message.verified === true) {
+    session.verifiedFeedback = safeText(message.feedback, 180);
     stopMonitor(tabId);
     session.lastCue = null;
     session.pending = null;
@@ -532,7 +533,8 @@ async function analyze(session, trigger, signal) {
   post(panel, stage);
   const candidates = retrieveContext(context, session.goal, session.rejected);
   const projected = projectContext(context, candidates, !localOnly);
-  const state = stateFingerprint(projected, projected.items);
+  const compacted = compactContext(projected);
+  const state = stateFingerprint(compacted, compacted.items, context.statuses);
   const key = JSON.stringify([context.documentId, session.goal, session.step, state, session.rejected, localOnly, route]);
   const grounded = candidates.filter((item) => projected.items.some((allowed) => allowed.id === item.id));
   const cached = session.cache.get(key);
@@ -556,9 +558,9 @@ async function analyze(session, trigger, signal) {
   if (!guidance) {
     const goal = safeText(session.goal, 400, !localOnly);
     if (!goal) return pause(session, 'Describe the task without including personal details.', true);
-    const prompt = buildPrompt({ goal, context: projected, candidates: projected.items,
+    const prompt = buildPrompt({ goal, context: compacted, progress: safeText(session.verifiedFeedback, 180, !localOnly),
       feedback: safeText(session.feedback, 180, !localOnly) });
-    const payloadKey = JSON.stringify([context.documentId, session.step, localOnly, route, prompt]);
+    const payloadKey = JSON.stringify([context.documentId, session.step, localOnly, route, state, prompt]);
     if (session.payloads.has(payloadKey) && !retry) return pause(session, 'No new context is available for another cue.', true);
     session.payloads.add(payloadKey);
     await send(tabId, { type: 'SHOW_LOADING', stepCount: session.step });
@@ -602,7 +604,8 @@ async function analyze(session, trigger, signal) {
         ...(screenshot ? { screenshot } : {}) }, signal);
       cueSource = ['on_device', 'on-device'].includes(response.inferenceSource) ? 'on-device'
         : ['in_cloud', 'cloud'].includes(response.inferenceSource) ? 'cloud' : 'unknown';
-      guidance = interpretCue(response.text, grounded);
+      guidance = interpretCue(response.text, compacted.items);
+      if (guidance.target) guidance.target = grounded.find(({ id }) => id === guidance.target.id);
       session.failedKey = null;
     } catch (error) {
       if (!signal.aborted) session.failedKey = key;

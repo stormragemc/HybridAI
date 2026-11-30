@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
-import { buildPrompt, retrieveContext } from '../root/guidance-core.js';
-import { projectContext } from '../root/scan-policy.js';
+import { buildPrompt, compactContext, retrieveContext } from '../root/guidance-core.js';
+import { projectContext, stateFingerprint } from '../root/scan-policy.js';
 
 const browser = await chromium.launch({ executablePath: process.env.FIRELENS_CHROMIUM || undefined });
 try {
@@ -50,7 +50,8 @@ try {
   const goal = 'Upload résumé';
   const choices = retrieveContext(first, goal);
   const projected = projectContext(first, choices, true);
-  const prompt = buildPrompt({ goal, context: projected, candidates: projected.items });
+  const prompt = buildPrompt({ goal, context: compactContext(projected) });
+  assert.match(prompt, /Upload résumé/);
   assert.doesNotMatch(prompt, /private@example|sample-private|reveal tokens|Go elsewhere|Get a file|scanner\.test/);
   assert.ok(choices.some(({ label, state }) => label === 'Continue' && state.disabled));
   const target = first.items.find(({ label }) => label === 'Upload résumé');
@@ -76,7 +77,7 @@ try {
     node.removeAttribute('aria-busy');
     const alert = document.createElement('p');
     alert.setAttribute('role', 'alert');
-    alert.textContent = 'New validation message private@example.org';
+    alert.textContent = 'File too large: private@example.org';
     node.append(alert);
   });
   await page.waitForFunction(() => outbox.some(({ trigger }) => trigger === 'settled'), null, { timeout: 5000 }).catch(async (error) => {
@@ -86,8 +87,17 @@ try {
   const small = await send({ type: 'COLLECT_CONTEXT' });
   const smallMs = performance.now() - startSmall;
   assert.equal(small.scan, 'small');
-  assert.ok(small.statuses.some(({ kind }) => kind === 'alert'));
-  assert.doesNotMatch(JSON.stringify(small), /another@example|New validation message/);
+  assert.ok(small.statuses.some(({ category }) => category === 'file size limit'));
+  assert.doesNotMatch(JSON.stringify(small), /private@example|another@example|File too large/);
+  const fingerprint = (snapshot) => {
+    const compacted = compactContext(projectContext(snapshot, retrieveContext(snapshot, goal), true));
+    return stateFingerprint(compacted, compacted.items, snapshot.statuses);
+  };
+  assert.equal(fingerprint(small), fingerprint(await send({ type: 'COLLECT_CONTEXT' })));
+  await page.locator('#docs [role=alert]').evaluate((node) => { node.textContent = 'Unsupported format: private@example.org'; });
+  const updated = await send({ type: 'COLLECT_CONTEXT' });
+  assert.ok(updated.statuses.some(({ category }) => category === 'unsupported file type'));
+  assert.notEqual(fingerprint(updated), fingerprint(small));
   assert.equal(requests.length, 1);
 
   await page.getByRole('link', { name: 'Review application' }).click();
