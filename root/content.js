@@ -476,8 +476,6 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
       const state = stateOf(node);
       const blocked = state.invalid || scope?.getAttribute('aria-invalid') === 'true'
         || pageContext.currentAlerts(scope).some((alert) => !previous.alerts.includes(alert));
-      // For typing cues, focus leaves the bubble in place until the field is edited.
-      if (focused && cue.fieldHelp && !blocked) return;
       const verified = !blocked && Boolean(focused || opened || outcome || (cue.expected.kind === 'none' && expanded));
       const busy = state.busy || scope?.getAttribute('aria-busy') === 'true';
       if (!verified && !blocked && busy && performance.now() - start < 2400) {
@@ -609,6 +607,8 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
     const cue = currentGuidance;
     const node = pageContext.locate(cue?.target);
     if (node && (event.composedPath().includes(node) || node.contains(event.target))) {
+      // A typing cue stays visible even when an empty required field is invalid.
+      if (cue.fieldHelp && node.matches('input,textarea,select')) return;
       verifyClick(cue, node, {
         url: location.href, state: stateOf(node), outcomeVisible: pageContext.hasVisibleLabel(cue.expected.label),
         dialogs: pageContext.visibleDialogs(), alerts: pageContext.currentAlerts(pageContext.region(node))

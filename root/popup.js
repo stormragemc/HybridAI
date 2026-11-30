@@ -15,6 +15,7 @@ const goalInput = byId('goalInput');
 const action = byId('actionBtn');
 const setup = byId('setup');
 const status = byId('inferenceStatus');
+const deviceStatus = byId('deviceStatus');
 const notice = byId('tabNotice');
 const error = byId('errorMsg');
 const clarification = byId('clarification');
@@ -278,18 +279,18 @@ action.addEventListener('click', async () => {
     byId('routeStatus').hidden = true;
     byId('smallCount').textContent = '0';
     byId('callCount').textContent = '0';
+    deviceStatus.hidden = mode === 'cloud';
     // No await before the device initialization. It needs this click's user activation.
     const guide = createFirebaseGuide({ config, debugToken, mode,
       cloudGenerate: practice && !debugToken && mode !== 'local' ? (prompt, signal) => generateOnPracticePage(target, prompt, signal) : undefined,
       onDeviceStatus: (state) => {
-        if (!active && !starting) return;
-        if (state === 'unavailable' && mode === 'local') status.textContent = 'Gemini Nano is unavailable in this Chrome profile.';
-        else if (state === 'unavailable') status.textContent = 'Gemini Nano unavailable · approved cloud guidance is available.';
-        else if (state === 'ready' && !requests.size) status.textContent = 'Gemini Nano ready.';
+        deviceStatus.textContent = {
+          checking: 'Checking Gemini Nano availability…',
+          ready: 'Gemini Nano ready.',
+          unavailable: 'Gemini Nano is unavailable in this Chrome profile.'
+        }[state];
       }, onDeviceProgress: (progress) => {
-      if (starting || (active && !requests.size)) {
-        status.textContent = `Preparing on-device Gemini · ${Math.round(progress * 100)}%`;
-      }
+      deviceStatus.textContent = `Downloading Gemini Nano · ${Math.round(progress * 100)}%`;
     } });
     const permission = chrome.permissions.request({ origins: [origin + '/*'] });
     starting = true;

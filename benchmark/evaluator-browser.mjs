@@ -12,6 +12,8 @@ const report = { commit: process.env.FIRELENS_BUILD_COMMIT ?? null, access: deve
   availability: null, completed: false, steps: [] };
 const extension = await mkdtemp(join(tmpdir(), 'firelens-eval-'));
 let context;
+let panel;
+let site;
 try {
   await cp(resolve('dist'), extension, { recursive: true });
   const manifestFile = join(extension, 'manifest.json');
@@ -35,11 +37,11 @@ try {
       await chrome.storage.session.set({ firelensAppCheckDebugToken: token });
     }, { config, token });
   }
-  const site = await context.newPage();
+  site = await context.newPage();
   await site.goto(PRACTICE_URL, { waitUntil: 'domcontentloaded', timeout: 20_000 });
   await site.getByRole('heading', { name: 'Business registration', exact: true }).waitFor({ timeout: 10_000 });
   if (!developer && !unavailable) await site.getByText('Cloud Gemini is configured.', { exact: false }).waitFor({ timeout: 8_000 });
-  const panel = await context.newPage();
+  panel = await context.newPage();
   await panel.goto('chrome-extension://' + extensionId + '/popup.html');
   await site.bringToFront();
   await panel.reload();
@@ -95,6 +97,18 @@ try {
   }
 } catch (error) {
   report.failure = String(error?.message || error).split('\n')[0].slice(0, 220);
+  if (panel) report.panel = await panel.evaluate(() => {
+    const text = (id) => document.getElementById(id)?.textContent?.trim() ?? '';
+    const error = text('errorMsg').toLowerCase();
+    return {
+      step: text('stepTitle'), activity: text('stepStatus'), device: text('deviceStatus'),
+      inference: text('inferenceStatus'), calls: text('callCount'),
+      error: error ? ['app check', 'appcheck', 'permission', 'restricted', 'quota', '429', '403',
+        'fetch', 'timeout', 'unavailable', 'invalid', 'firebase', 'site'].find((key) => error.includes(key)) ?? 'other' : null
+    };
+  }).catch(() => null);
+  if (site) report.overlay = await site.locator('#gemini-visual-guide-host').locator('#hudStatus')
+    .textContent({ timeout: 1200 }).catch(() => null);
   process.exitCode = 1;
 } finally {
   console.log(JSON.stringify(report));

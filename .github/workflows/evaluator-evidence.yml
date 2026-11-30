@@ -28,6 +28,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
+      - run: node benchmark/firebase-device-flow.mjs
       - name: Fresh profile with Nano unavailable
         env:
           FIRELENS_BUILD_COMMIT: ${{ github.event.pull_request.head.sha }}

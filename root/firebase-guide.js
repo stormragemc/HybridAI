@@ -24,6 +24,19 @@ const responseSchema = { type: 'object', properties: schemaProperties, required:
 const localConfig = { apiKey: 'local-only', projectId: 'firelens-local', appId: '1:1:web:firelenslocal' };
 const clients = new Map();
 
+function waitForDevice(ready, signal) {
+  signal.throwIfAborted();
+  return new Promise((resolve, reject) => {
+    const abort = () => reject(signal.reason);
+    signal.addEventListener('abort', abort, { once: true });
+    const settle = (finish) => (result) => {
+      signal.removeEventListener('abort', abort);
+      finish(result);
+    };
+    ready.then(settle(resolve), settle(reject));
+  });
+}
+
 function getFirebase(config, debugToken, siteKey) {
   const name = debugToken ? 'firelens-dev' : siteKey ? 'firelens-practice' : 'firelens-local';
   const signature = JSON.stringify([config, debugToken, siteKey]);
@@ -74,7 +87,10 @@ export function createFirebaseGuide({ config, debugToken, siteKey, mode, onDevic
   let deviceReady = false;
   if (mode !== 'cloud') {
     onDeviceStatus?.('checking');
-    localReady = localModel.initializeDeviceModel(onDeviceProgress).then(() => {
+    const init = globalThis.LanguageModel
+      ? localModel.initializeDeviceModel(onDeviceProgress)
+      : Promise.reject(Error('Gemini Nano is unavailable in this Chrome profile.'));
+    localReady = init.then(() => {
       deviceReady = true;
       onDeviceStatus?.('ready');
     }, (error) => {
@@ -89,7 +105,7 @@ export function createFirebaseGuide({ config, debugToken, siteKey, mode, onDevic
       if (request.screenshot && (!request.localOnly || request.forceCloud)) throw Error('Visual context must stay on device.');
       if (request.localOnly && mode === 'cloud') throw Error('This page needs on-device guidance.');
       const strict = mode === 'local' || request.localOnly;
-      if (strict) await localReady;
+      if (strict) await waitForDevice(localReady, signal);
       signal.throwIfAborted();
       if (cloudGenerate && !strict && (mode === 'cloud' || request.forceCloud || !deviceReady)) {
         return cloudGenerate(request.prompt, signal);
