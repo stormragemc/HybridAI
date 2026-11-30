@@ -43,3 +43,18 @@ npm run bench:detector
 ```
 
 `npm test` includes both original suites. The browser checks cover co-running the detector and guide on a fixture, plus the annotation-specific behavior checks. The detector replay uses the checked-in models. [Reproduction commands and live evidence](docs/evaluation.md)
+
+## Verified evidence summary
+
+| Evaluation | Scope / Sample | Outcome | Evidence |
+| --- | --- | --- | --- |
+| Automated software suite (`npm test`) | 60 unit tests (detector v3, scanner policy, compaction, routing, clarification) | **60 / 60 passed** | [CI workflow](.github/workflows/ci.yml) |
+| Browser & unpacked extension checks (`npm run test:browser` + `benchmark/native-extension.mjs`) | 15 Chromium behavior, scanner fixture & unpacked Chrome checks | **15 / 15 passed** (`37 ms` Big Scan, `5 ms` Small Scan, `0` extension-added site requests) | [Scanner docs](docs/scanning.md) |
+| Hosted judge evaluator flow (`benchmark/evaluator-browser.mjs`) | Clean Chromium profile, no Nano, no debug token on `firelens-practice.vercel.app` | **Passed** (`Legal business name` → `Contact email` → `Submit registration` → `Registration complete` via Cloud Gemini + App Check) | [Evaluator runner](benchmark/evaluator-browser.mjs) |
+| Live public-site annotation comparison | 7 public-site tasks (prior milestone) | **6 / 7 completed** (up from 1 / 7; 7th YouTube transcript verified on retest; Python Docs first cue `0.96 s`, down from `1.42 s`) | [Evaluation index](docs/evaluation.md) |
+| Local v3 friction holdout | 7 scripted help episodes + 9 quiet runs | **5 / 7 help moments caught** (up from 1 / 7 for v2), 1 false alarm across 9 quiet runs | [Detector v3 report](detector/docs/model-v3.md) |
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
+
