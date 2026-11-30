@@ -52,6 +52,8 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
 
     elements = {
       highlightBox: shadow.getElementById('highlightBox'),
+      fieldBubble: shadow.getElementById('fieldBubble'),
+      fieldBubbleText: shadow.getElementById('fieldBubbleText'),
       pointerArrow: shadow.getElementById('pointerArrow'),
       pointerTag: shadow.getElementById('pointerTag'),
       scrollEdgeGlow: shadow.getElementById('scrollEdgeGlow'),
@@ -207,6 +209,28 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
     if (!elements) return;
     elements.highlightBox.style.display = 'none';
     elements.pointerArrow.style.display = 'none';
+    elements.fieldBubble.hidden = true;
+  }
+
+  function paintFieldBubble(rect, explanation) {
+    const { fieldBubble: bubble, fieldBubbleText: copy, pointerArrow } = elements;
+    bubble.hidden = false;
+    if (copy.textContent !== explanation) copy.textContent = explanation;
+    const width = bubble.offsetWidth;
+    const height = bubble.offsetHeight;
+    const center = Math.min(innerWidth - 8, Math.max(8, rect.left + rect.width / 2));
+    const left = Math.max(10, Math.min(center - width / 2, innerWidth - width - 10));
+    const top = rect.top - height - 16;
+    const below = top < 10;
+    if (below && rect.bottom + height + 26 > innerHeight) {
+      bubble.hidden = true;
+      return;
+    }
+    pointerArrow.style.display = 'none';
+    bubble.toggleAttribute('data-below', below);
+    bubble.style.left = left + 'px';
+    bubble.style.top = (below ? rect.bottom + 16 : top) + 'px';
+    bubble.style.setProperty('--tail', Math.min(width - 10, Math.max(10, center - left)) + 'px');
   }
 
   function showScrollVisual(direction, label) {
@@ -339,6 +363,7 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
       return;
     }
     showTargetBox(rect.top, rect.left, rect.width, rect.height, target.label);
+    if (currentGuidance.fieldHelp && node.matches('input,textarea,select')) paintFieldBubble(rect, currentGuidance.fieldHelp);
     elements.hudStatus.textContent = currentGuidance.instruction || `Click "${target.label}"`;
   }
 
@@ -451,6 +476,8 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
       const state = stateOf(node);
       const blocked = state.invalid || scope?.getAttribute('aria-invalid') === 'true'
         || pageContext.currentAlerts(scope).some((alert) => !previous.alerts.includes(alert));
+      // For typing cues, focus leaves the bubble in place until the field is edited.
+      if (focused && cue.fieldHelp && !blocked) return;
       const verified = !blocked && Boolean(focused || opened || outcome || (cue.expected.kind === 'none' && expanded));
       const busy = state.busy || scope?.getAttribute('aria-busy') === 'true';
       if (!verified && !blocked && busy && performance.now() - start < 2400) {
@@ -590,7 +617,7 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
   }, true);
   window.addEventListener('change', (event) => {
     const cue = currentGuidance;
-    if (!isActive || isCompleted || !event.isTrusted || cue?.target?.role !== 'textbox') return;
+    if (!isActive || isCompleted || !event.isTrusted || !(cue?.fieldHelp || cue?.target?.role === 'textbox')) return;
     const node = pageContext.locate(cue.target);
     if (event.target !== node || stateOf(node).invalid) return;
     checkedProgress = true;

@@ -39,6 +39,7 @@ export function safeText(value, max = 100, strict = false) {
 }
 
 const roles = new Set(['button', 'link', 'textbox', 'combobox', 'tab', 'menuitem', 'checkbox', 'option', 'radio']);
+const fieldTypes = new Set(['text', 'email', 'tel', 'url', 'search', 'date', 'number', 'month', 'time', 'file', 'textarea', 'select']);
 const stateKeys = ['disabled', 'expanded', 'selected', 'checked', 'invalid', 'busy', 'required'];
 const alertPatterns = [
   ['file size limit', /file.{0,24}(too (large|big)|size limit|exceeds)|maximum file size/i],
@@ -62,6 +63,7 @@ export function projectContext(context, candidates, cloudEligible) {
     itemIndex: Number.isInteger(item.itemIndex) ? item.itemIndex : null,
     scope: Number.isInteger(item.scope) ? item.scope : null,
     position: ['visible', 'above', 'below'].includes(item.position) ? item.position : 'visible',
+    ...(fieldTypes.has(item.fieldType) ? { fieldType: item.fieldType, fieldHint: scrub(item.fieldHint, 74) } : {}),
     state: Object.fromEntries(stateKeys.filter((key) => [true, false, 'true', 'false'].includes(item.state?.[key]))
       .map((key) => [key, item.state[key]]))
   })).filter((item) => item.label);
@@ -77,8 +79,8 @@ export function projectContext(context, candidates, cloudEligible) {
 }
 
 export function stateFingerprint(context, candidates, localStatuses = []) {
-  const semantic = candidates.map(({ role, label, section, scope, itemIndex, state }) =>
-    JSON.stringify([role, label, section, scope, itemIndex, state])).sort();
+  const semantic = candidates.map(({ role, label, section, scope, itemIndex, fieldType, fieldHint, state }) =>
+    JSON.stringify([role, label, section, scope, itemIndex, fieldType, fieldHint, state])).sort();
   const scopes = new Set(candidates.map(({ scope }) => scope));
   const alertRevisions = localStatuses.filter(({ scope, kind, revision }) => scopes.has(scope)
     && kind === 'alert' && Number.isSafeInteger(revision)).map(({ scope, revision }) => [scope, revision]).sort();

@@ -68,7 +68,8 @@ export function compactContext(context, budget = 1700) {
       const header = ['Group ' + (item.scope ?? 'unassigned'), item.section].filter(Boolean).join(' / ');
       const states = Object.entries(item.state ?? {}).filter(([, value]) => value !== null && value !== false)
         .map(([kind, value]) => kind + '=' + value);
-      const details = [item.itemIndex && 'item #' + item.itemIndex, item.position !== 'visible' && item.position, ...states].filter(Boolean);
+      const details = [item.itemIndex && 'item #' + item.itemIndex, item.position !== 'visible' && item.position,
+        item.fieldType && 'type=' + item.fieldType, item.fieldHint && 'hint=' + JSON.stringify(item.fieldHint), ...states].filter(Boolean);
       const rows = groups.get(header) ?? [];
       rows.push(`[${item.id}] ${item.role} ${JSON.stringify(item.label)}${details.length ? ' (' + details.join(', ') + ')' : ''}`);
       groups.set(header, rows);
@@ -119,14 +120,31 @@ export function interpretCue(raw, candidates) {
   const direction = parsed.scroll_direction === 'up' || parsed.scroll_direction === 'down' ? parsed.scroll_direction : null;
   if (parsed.action === 'scroll' && !target && !direction) throw Error('A scroll cue needs a direction or a known target.');
 
+  const fieldHelp = parsed.action === 'click' && target?.fieldType ? fieldExplanation(target, parsed.field_help) : '';
   return {
     action: parsed.action, target: target && !target.state?.disabled ? target : null, target_label: target?.label ?? '',
     scroll_direction: direction ?? (target?.position === 'above' ? 'up' : 'down'),
     instruction: target && parsed.action === 'click' ? (target.role === 'textbox' ? 'Use the ' + target.label + ' field' : 'Select ' + target.label) : safeText(parsed.instruction, 220),
     reason: safeText(parsed.reason, 260),
+    ...(fieldHelp ? { fieldHelp } : {}),
     expected: {
       kind: ['expanded', 'activated', 'appears', 'navigated'].includes(parsed.expected_outcome) ? parsed.expected_outcome : 'none',
       label: safeText(parsed.outcome_label)
     }
   };
+}
+
+function fieldExplanation(field, explanation) {
+  const text = safeText(explanation, 155, true);
+  if (!text) return '';
+  const label = field.label.toLowerCase();
+  const expected = [
+    [/\be-?mail\b/, field.fieldType === 'email' || /e-?mail/.test(label)],
+    [/\b(phone|telephone|mobile number)\b/, field.fieldType === 'tel' || /phone|telephone|mobile/.test(label)],
+    [/\b(first|given|last|family|business|company|legal entity) name\b/, /name|entity/.test(label) && ['text', 'textarea'].includes(field.fieldType)]
+  ];
+  if (expected.some(([pattern, matches]) => pattern.test(text) && !matches)) {
+    return field.fieldHint || 'Enter the information requested by ' + field.label + '.';
+  }
+  return text;
 }

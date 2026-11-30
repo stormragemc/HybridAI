@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict';
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { chromium } from 'playwright';
+import { parseFirebaseConfig } from '../root/config.js';
+import { PRACTICE_URL } from '../root/practice-cloud.js';
+
+const developer = process.argv.includes('--private-cloud');
+const unavailable = process.argv.includes('--unavailable');
+const report = { commit: process.env.FIRELENS_BUILD_COMMIT ?? null, access: developer ? 'CI App Check' : 'judge App Check',
+  availability: null, completed: false, steps: [] };
+const extension = await mkdtemp(join(tmpdir(), 'firelens-eval-'));
+let context;
+try {
+  await cp(resolve('dist'), extension, { recursive: true });
+  const manifestFile = join(extension, 'manifest.json');
+  const manifest = JSON.parse(await readFile(manifestFile, 'utf8'));
+  // Headless Playwright has no access to Chrome's native site-permission dialog.
+  manifest.host_permissions.push(PRACTICE_URL + '*');
+  await writeFile(manifestFile, JSON.stringify(manifest));
+  context = await chromium.launchPersistentContext('', {
+    channel: 'chromium',
+    executablePath: process.env.FIRELENS_CHROMIUM || undefined,
+    args: ['--disable-extensions-except=' + extension, '--load-extension=' + extension]
+  });
+  const worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker', { timeout: 10_000 });
+  const extensionId = new URL(worker.url()).hostname;
+  if (developer) {
+    const config = parseFirebaseConfig(process.env.FIREBASE_CONFIG_JSON || '');
+    const token = process.env.FIREBASE_APPCHECK_DEBUG_TOKEN;
+    assert.ok(token, 'The private CI secret is missing');
+    await worker.evaluate(async ({ config, token }) => {
+      await chrome.storage.local.set({ firebaseConfig: config, mode: 'adaptive' });
+      await chrome.storage.session.set({ firelensAppCheckDebugToken: token });
+    }, { config, token });
+  }
+  const site = await context.newPage();
+  await site.goto(PRACTICE_URL, { waitUntil: 'domcontentloaded', timeout: 20_000 });
+  await site.getByRole('heading', { name: 'Business registration', exact: true }).waitFor({ timeout: 10_000 });
+  if (!developer && !unavailable) await site.getByText('Cloud Gemini is configured.', { exact: false }).waitFor({ timeout: 8_000 });
+  const panel = await context.newPage();
+  await panel.goto('chrome-extension://' + extensionId + '/popup.html');
+  await site.bringToFront();
+  await panel.reload();
+  report.availability = await panel.evaluate(async () => {
+    try { return await globalThis.LanguageModel?.availability() ?? 'unavailable'; }
+    catch { return 'unavailable'; }
+  });
+  if (unavailable) {
+    assert.equal(report.availability, 'unavailable');
+    await panel.getByRole('button', { name: 'Settings' }).click();
+    await panel.getByLabel('Inference mode').selectOption('local');
+  } else {
+    await panel.getByLabel('Allow redacted task context to go to cloud Gemini').check();
+  }
+  await panel.getByLabel('Continue guidance throughout').check();
+  await panel.getByRole('button', { name: 'Start guidance' }).click();
+  if (unavailable) {
+    await panel.getByText(/Local LanguageModel API not available|Gemini Nano is unavailable|On-device inference is unavailable/).first()
+      .waitFor({ timeout: 14_000 });
+    assert.equal(await panel.locator('#sourceBadge').isVisible(), false);
+    report.completed = true;
+  } else {
+    const overlay = site.locator('#gemini-visual-guide-host');
+    const highlight = overlay.locator('#highlightBox');
+    const fields = new Map([
+      ['name', { label: 'Legal business name', value: 'Apex Innovations LLC' }],
+      ['email', { label: 'Contact email', value: 'contact@example.com' }]
+    ]);
+    for (let index = 0; index < 3; index++) {
+      await highlight.waitFor({ state: 'visible', timeout: 30_000 });
+      await panel.getByText('Cloud Gemini', { exact: true }).first().waitFor({ timeout: 8_000 });
+      const rect = await highlight.boundingBox();
+      const point = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+      const targetId = await site.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('input,button')?.id, point);
+      if (index < 2) {
+        const field = fields.get(targetId);
+        assert.ok(field, 'The cue must point to a pending form field');
+        await overlay.locator('#fieldBubbleText').waitFor({ timeout: 8000 });
+        report.steps.push({ target: field.label, source: 'Cloud Gemini', fieldBubble: true });
+        fields.delete(targetId);
+        await site.mouse.click(point.x, point.y);
+        await site.keyboard.type(field.value);
+        await site.keyboard.press('Tab');
+        await highlight.waitFor({ state: 'hidden', timeout: 8000 });
+      } else {
+        assert.equal(targetId, 'submit');
+        await site.mouse.click(point.x, point.y);
+        await site.getByRole('heading', { name: 'Registration complete' }).waitFor({ timeout: 10_000 });
+        report.steps.push({ target: 'Submit registration', source: 'Cloud Gemini', result: 'Registration complete' });
+      }
+    }
+    report.completed = true;
+  }
+} catch (error) {
+  report.failure = String(error?.message || error).split('\n')[0].slice(0, 220);
+  process.exitCode = 1;
+} finally {
+  console.log(JSON.stringify(report));
+  if (process.env.FIRELENS_REPORT) await writeFile(process.env.FIRELENS_REPORT, JSON.stringify(report, null, 2));
+  await context?.close();
+  await rm(extension, { recursive: true, force: true });
+}

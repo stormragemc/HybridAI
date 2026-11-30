@@ -80,6 +80,40 @@ const stylesheet = `
           box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5);
           border: 1px solid rgba(255, 255, 255, 0.25);
         }
+        .field-bubble {
+          position: fixed;
+          z-index: 3;
+          width: max-content;
+          max-width: min(290px, calc(100vw - 20px));
+          padding: 11px 14px;
+          border-radius: 12px;
+          border: 1px solid #d5e3f4;
+          background: #f6fbff;
+          color: #132a41;
+          font: 600 14px/1.4 system-ui, sans-serif;
+          box-shadow: 0 10px 30px #0f304042;
+          pointer-events: none;
+          overflow-wrap: anywhere;
+        }
+        .field-bubble[hidden] { display: none }
+        .field-bubble::after {
+          content: '';
+          position: absolute;
+          left: var(--tail);
+          bottom: -6px;
+          width: 11px;
+          height: 11px;
+          background: inherit;
+          border: solid #d5e3f4;
+          border-width: 0 1px 1px 0;
+          transform: translateX(-50%) rotate(45deg);
+        }
+        .field-bubble[data-below]::after {
+          top: -6px;
+          bottom: auto;
+          transform: translateX(-50%) rotate(225deg);
+        }
+        .field-bubble-label { display: block; color: #31598c; margin-bottom: 3px; font-size: 11px }
         .scroll-edge-glow {
           position: fixed;
           left: 0;
@@ -314,6 +348,8 @@ export function overlayNodes() {
       div(null, 'offer-actions', button('acceptOffer', 'Show me', null, 'offer-button primary'),
         button('dismissOffer', 'Not now', null, 'offer-button'))),
     div('highlightBox', 'highlight-box'),
+    node('aside', { id: 'fieldBubble', class: 'field-bubble', hidden: '', 'aria-live': 'polite' },
+      node('span', { class: 'field-bubble-label' }, '✦ Firelens'), div('fieldBubbleText', 'field-bubble-text')),
     div('pointerArrow', 'pointer-arrow', div('pointerTag', 'pointer-tag'), arrow),
     div('scrollEdgeGlow', 'scroll-edge-glow'),
     div('scrollIndicator', 'scroll-indicator', div(null, 'chevrons', ...chevrons), div('scrollTag', 'scroll-tag')),

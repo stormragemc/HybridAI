@@ -86,6 +86,16 @@ function labelOf(node) {
   return publicLabel(shortText(node));
 }
 
+function fieldDetails(node) {
+  if (!node.matches('input,textarea,select') || (node instanceof HTMLInputElement
+    && !['text', 'email', 'tel', 'url', 'search', 'date', 'number', 'month', 'time', 'file'].includes(node.type))) return {};
+  const hint = (node.getAttribute('aria-describedby') ?? '').split(/\s+/).slice(0, 4)
+    .map((id) => document.getElementById(id))
+    .filter((element) => element && !element.matches('[role=alert],[role=status],[aria-live]'))
+    .map(shortText).join(' ');
+  return { fieldType: node.localName === 'input' ? node.type : node.localName, fieldHint: publicLabel(hint, 100, true) };
+}
+
 function sectionOf(node) {
   const area = node.form || node.closest(regions);
   if (!area) return '';
@@ -161,7 +171,7 @@ export function createPageContext(isOwnElement, getItemIndex) {
     if (!ids.has(node)) ids.set(node, ++sequence);
     return {
       id: ids.get(node), label, role: cached?.role ?? roleOf(node), section: cached?.section ?? sectionOf(node), scope: scopeId(node),
-      itemIndex: includeOrdinals ? getItemIndex(node) : null, state: stateOf(node),
+      itemIndex: includeOrdinals ? getItemIndex(node) : null, state: stateOf(node), ...fieldDetails(node),
       position: rect.bottom <= 0 ? 'above' : rect.top >= innerHeight ? 'below' : 'visible',
       distance: Math.max(0, -rect.bottom, rect.top - innerHeight)
     };

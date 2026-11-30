@@ -1,4 +1,4 @@
-export function installDetectorPanel({ button, status, reading }) {
+export function installDetectorPanel({ button, status, reading = null }) {
   let tab;
   let connecting = false;
   let port;
@@ -6,9 +6,11 @@ export function installDetectorPanel({ button, status, reading }) {
 
   function render(message) {
     status.textContent = message;
+    status.hidden = !message;
     button.disabled = !tab || connecting;
-    button.textContent = port && !connecting ? 'Stop detector' : 'Start detector';
-    if (!port) reading.textContent = '';
+    if (button.type === 'checkbox') button.checked = Boolean(port || connecting);
+    else button.textContent = port && !connecting ? 'Stop detector' : 'Start detector';
+    if (!port && reading) reading.textContent = '';
   }
 
   function reset(message, disconnected = false) {
@@ -53,11 +55,12 @@ export function installDetectorPanel({ button, status, reading }) {
         if (message.type === 'READY') {
           connecting = false;
           render('Detector running on this page.');
-        } else if (message.type === 'READING' && Number.isFinite(message.score)) {
+        } else if (reading && message.type === 'READING' && Number.isFinite(message.score)) {
           reading.textContent = message.paused ? 'Waiting for page response' : message.mood === 'away' ? 'Inactive'
             : 'Friction score ' + message.score.toFixed(2);
         }
       });
+      connection.postMessage?.({ type: 'SHOW_TRACE' });
     } catch (error) {
       if (revision === attempt) reset(error.message || 'Could not start the detector.');
     }
@@ -66,6 +69,6 @@ export function installDetectorPanel({ button, status, reading }) {
   return (next) => {
     if (tab?.id === next?.id && tab?.origin === next?.origin) return;
     tab = next;
-    reset('Detector is off.');
+    reset(button.type === 'checkbox' ? '' : 'Detector is off.');
   };
 }

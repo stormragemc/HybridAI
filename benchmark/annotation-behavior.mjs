@@ -125,6 +125,20 @@ try {
   await page.waitForFunction(() => window.events.some((event) => event.trigger === 'result'
     && event.verified && event.feedback.includes('field received focus')));
   console.log('PASS: a fixed header gets a scroll cue and focusing the uncovered field verifies progress');
+
+  const editable = await capture();
+  await respond(editable, { action: 'click', instruction: 'Use the Passport number field', target: fieldTarget,
+    fieldHelp: 'Use the number printed on your passport.', expected: { kind: 'none', label: '' } });
+  const bubble = overlay.locator('#fieldBubble');
+  await bubble.getByText('Use the number printed on your passport.').waitFor();
+  const [anchor, bubbleRect] = await Promise.all([field.boundingBox(), bubble.boundingBox()]);
+  assert.ok(bubbleRect.y + bubbleRect.height < anchor.y || bubbleRect.y > anchor.y + anchor.height);
+  await field.click();
+  assert.equal(await bubble.isVisible(), true);
+  await field.fill('TEST-SAMPLE');
+  await field.press('Tab');
+  await bubble.waitFor({ state: 'hidden' });
+  console.log('PASS: the field bubble stays clear of the input and advances after a committed edit');
 } finally {
   await browser?.close();
   server.close();

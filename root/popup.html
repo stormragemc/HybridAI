@@ -17,8 +17,11 @@
     <section id="pageCard" class="card page-card" aria-label="Page security">
       <div class="card-heading"><span class="indicator" aria-hidden="true"></span><h2>Page check</h2></div>
       <p id="scanStatus" role="status">Activate Firelens to check this page.</p>
+      <a id="practiceLink" class="secondary" href="https://firelens-practice.vercel.app/" target="_blank" rel="noopener">Open practice form</a>
       <button id="activateScan" class="secondary" type="button" disabled>Enable on this page</button>
       <label class="switch-row" for="offerEnabled"><span>Offer help when I’m stuck</span><input id="offerEnabled" type="checkbox" role="switch" disabled></label>
+      <label class="switch-row" for="showDetector"><span>Show confusion detection</span><input id="showDetector" type="checkbox" role="switch" disabled></label>
+      <p id="detectorStatus" role="status" hidden></p>
     </section>
 
     <section id="goalCard" class="card goal-card">
@@ -59,7 +62,7 @@
     <p id="errorMsg" class="error hidden" role="alert"></p>
     <div id="settings" hidden>
       <details class="card" id="setup">
-        <summary>Firebase setup</summary>
+        <summary>Developer Firebase settings</summary>
         <label for="firebaseConfig">Firebase Web app config</label>
         <textarea id="firebaseConfig" rows="6" spellcheck="false" placeholder="Paste the complete firebaseConfig block"></textarea>
         <label for="debugToken">App Check debug token</label>

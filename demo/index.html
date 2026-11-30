@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Business registration practice | Firelens</title>
+  <link rel="stylesheet" href="/practice.css">
+  <script type="module" src="/practice.js"></script>
+</head>
+<body>
+  <header><img src="/icon48.png" width="28" height="28" alt=""><strong>Firelens</strong><span>Practice workspace</span></header>
+  <main>
+    <article aria-labelledby="title">
+      <h1 id="title">Business registration</h1>
+      <p>Try completing a registration with Firelens. Use the sample details on this page.</p>
+      <form aria-label="Business registration">
+        <div>
+          <label for="name">Legal business name <small>Required</small></label>
+          <input id="name" name="business" type="text" required aria-describedby="name-help">
+          <p id="name-help">Enter the full name of the business, including its legal suffix.</p>
+        </div>
+        <div>
+          <label for="email">Contact email <small>Required</small></label>
+          <input id="email" name="email" type="email" required aria-describedby="email-help">
+          <p id="email-help">Use the email address for registration correspondence.</p>
+        </div>
+        <button id="submit" disabled>Submit registration</button>
+      </form>
+      <section id="success" hidden aria-labelledby="success-title">
+        <h2 id="success-title">Registration complete</h2>
+        <p>The practice form accepted the details.</p>
+        <button id="reset" type="button">Try again</button>
+      </section>
+    </article>
+    <aside>
+      <h2>Sample details</h2>
+      <dl><dt>Legal business name</dt><dd>Apex Innovations LLC</dd><dt>Contact email</dt><dd>contact@example.com</dd></dl>
+      <p>Open Firelens from the Chrome toolbar to start guidance.</p>
+      <p><a id="download" href="/Firelens-Evaluator.zip" hidden>Download Firelens and install instructions</a></p>
+      <p id="cloud-status" role="status">Checking Cloud Gemini access…</p>
+    </aside>
+  </main>
+</body>
+</html>

@@ -1,9 +1,13 @@
 import { InferenceSource } from 'firebase/ai';
 import { parseFirebaseConfig } from './config.js';
 import { createFirebaseGuide } from './firebase-guide.js';
+import { installDetectorPanel } from './detector-panel.js';
+import { generateOnPracticePage, isPracticePage, PRACTICE_URL } from './practice-cloud.js';
 import { BLOCKED_SITES_KEY, isSiteBlocked, normalizeSites } from './scan-policy.js';
 
 const byId = (id) => document.getElementById(id);
+byId('practiceLink').href = PRACTICE_URL;
+const setDetectorTab = installDetectorPanel({ button: byId('showDetector'), status: byId('detectorStatus') });
 const configInput = byId('firebaseConfig');
 const tokenInput = byId('debugToken');
 const modeInput = byId('mode');
@@ -24,6 +28,7 @@ let blockedSites = [];
 let preparedUrl;
 let currentUrl;
 let preparing = false;
+let savedMode;
 const offerEnabled = byId('offerEnabled');
 const allowVisual = byId('allowVisual');
 const stepTitle = byId('stepTitle');
@@ -122,10 +127,14 @@ async function refreshTab() {
   const origin = next ? new URL(next.url).origin : undefined;
   if (origin !== tabOrigin) offerEnabled.checked = false;
   tabOrigin = origin;
+  setDetectorTab(origin && !isSiteBlocked(new URL(origin).hostname, blockedSites) ? { id: tabId, origin } : undefined);
   if (currentUrl !== next?.url) {
     currentUrl = next?.url;
     preparedUrl = undefined;
     scanStatus.textContent = '';
+    byId('practiceLink').hidden = isPracticePage(currentUrl);
+    if (!savedMode && !active && !starting) modeInput.value = isPracticePage(currentUrl) ? 'adaptive' : 'local';
+    if (isPracticePage(currentUrl) && !goalInput.value) goalInput.value = 'Complete the sample business registration form.';
   }
   render();
 }
@@ -250,19 +259,14 @@ function bindConnection(guide) {
 action.addEventListener('click', async () => {
   showError('');
   if (active || completed || !tabId || starting) return;
-  if (!configInput.value || !tokenInput.value.trim()) {
-    showSettings(true);
-    setup.open = true;
-    configInput.focus();
-    showError('Add your Firebase configuration to start guidance.');
-    return;
-  }
   let config;
   try {
-    config = parseFirebaseConfig(configInput.value);
     const debugToken = tokenInput.value.trim();
-    if (!debugToken) throw new Error('Enter the App Check debug token registered for this Web app.');
     const mode = modeInput.value;
+    const target = tabId;
+    const practice = isPracticePage(currentUrl);
+    if (debugToken) config = parseFirebaseConfig(configInput.value);
+    if (!debugToken && !practice && mode !== 'local') throw Error('Cloud access is available on the practice form. Choose On-device only for this site.');
     if (mode !== 'local' && !cloudApproved.checked) throw new Error('Approve redacted cloud context or select On-device only.');
     const goal = goalInput.value.trim();
     if (!goal) throw new Error('Enter a goal so Firelens knows what you want to do.');
@@ -275,7 +279,14 @@ action.addEventListener('click', async () => {
     byId('smallCount').textContent = '0';
     byId('callCount').textContent = '0';
     // No await before the device initialization. It needs this click's user activation.
-    const guide = createFirebaseGuide({ config, debugToken, mode, onDeviceProgress: (progress) => {
+    const guide = createFirebaseGuide({ config, debugToken, mode,
+      cloudGenerate: practice && !debugToken && mode !== 'local' ? (prompt, signal) => generateOnPracticePage(target, prompt, signal) : undefined,
+      onDeviceStatus: (state) => {
+        if (!active && !starting) return;
+        if (state === 'unavailable' && mode === 'local') status.textContent = 'Gemini Nano is unavailable in this Chrome profile.';
+        else if (state === 'unavailable') status.textContent = 'Gemini Nano unavailable · approved cloud guidance is available.';
+        else if (state === 'ready' && !requests.size) status.textContent = 'Gemini Nano ready.';
+      }, onDeviceProgress: (progress) => {
       if (starting || (active && !requests.size)) {
         status.textContent = `Preparing on-device Gemini · ${Math.round(progress * 100)}%`;
       }
@@ -283,13 +294,12 @@ action.addEventListener('click', async () => {
     const permission = chrome.permissions.request({ origins: [origin + '/*'] });
     starting = true;
     render();
-    const target = tabId;
     const port = bindConnection(guide);
     if (!await permission) throw new Error('Allow Firelens to read the current site to start guidance.');
-    await Promise.all([
-      chrome.storage.local.set({ firebaseConfig: config, mode }),
-      chrome.storage.session.set({ firelensAppCheckDebugToken: debugToken })
-    ]);
+    savedMode = mode;
+    await chrome.storage.local.set(config ? { firebaseConfig: config, mode } : { mode });
+    if (debugToken) await chrome.storage.session.set({ firelensAppCheckDebugToken: debugToken });
+    else await chrome.storage.session.remove('firelensAppCheckDebugToken');
     if (connection !== port || tabId !== target || tabOrigin !== origin) return;
     port.postMessage({ type: 'START', tabId: target, goal, mode,
       cloudApproved: cloudApproved.checked, continueGuidance: continueGuidance.checked, allowVisual: allowVisual.checked });
@@ -424,7 +434,8 @@ async function init() {
   tokenInput.value = temporary.firelensAppCheckDebugToken || '';
   blockedSites = saved[BLOCKED_SITES_KEY] ?? [];
   blockedSitesInput.value = blockedSites.join('\n');
-  modeInput.value = saved.mode || 'local';
+  savedMode = saved.mode;
+  modeInput.value = savedMode || 'local';
   allowVisual.disabled = modeInput.value === 'cloud';
   setup.open = !configInput.value || !tokenInput.value;
   chrome.storage.onChanged.addListener((changes, area) => {

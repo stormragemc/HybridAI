@@ -9,4 +9,6 @@ Actions:
 - wait: only if the page is visibly waiting for a needed response or evidence is missing. Say what is missing.
 - done: only when the page shows evidence that the user's actual goal is achieved. Put the exact visible landmark or control label in outcome_label so the guide can check it.
 
-For a click, set expected_outcome to expanded, activated, appears, or navigated when observable, otherwise none. For appears, set outcome_label to the exact expected new visible landmark or control. Keep instruction a short, plain sentence. A click by itself is not evidence of completion. Use -1 for a target ID when there is no grounded control.`;
+For a click, set expected_outcome to expanded, activated, appears, or navigated when observable, otherwise none. For appears, set outcome_label to the exact expected new visible landmark or control. Keep instruction a short, plain sentence. A click by itself is not evidence of completion. Use -1 for a target ID when there is no grounded control.
+
+Use field_help for a click when the task requires entering information in a particular field. Give one short sentence describing what belongs there, grounded in that control's label, type, and hint. If those disagree, defer to the label and mention the ambiguity. Do not invent rules, examples of personal data, or tell the user to disclose credentials. Use an empty string for other actions and when the goal is only to focus the field.`;

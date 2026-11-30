@@ -2,6 +2,7 @@ import base from '../detector/model/interaction-friction-v2.json';
 import refinement from '../detector/model/interaction-friction-v3.json';
 import { createFrictionGate } from './friction-routing.js';
 import { createFrictionReader, MODEL_INTERVAL_MS } from '../detector/src/reader.js';
+import { createFrictionOverlay } from './friction-overlay.js';
 
 if (!globalThis.__firelensDetectorInstalled) {
   globalThis.__firelensDetectorInstalled = true;
@@ -88,18 +89,25 @@ if (!globalThis.__firelensDetectorInstalled) {
       session.port.disconnect();
     }
     let lastReadingAt = -Infinity;
+    let trace;
+    port.onMessage?.addListener(({ type }) => {
+      if (type === 'SHOW_TRACE' && !trace) trace = createFrictionOverlay();
+    });
     const reader = createFrictionReader({
       model: { ...base, refinement },
-      onReading({ mood, score, decisionPaused }) {
+      onReading(reading) {
         const now = performance.now();
         if (now - lastReadingAt < MODEL_INTERVAL_MS) return;
         lastReadingAt = now;
+        trace?.render(reading);
+        const { mood, score, decisionPaused } = reading;
         port.postMessage({ type: 'READING', mood, score, paused: decisionPaused });
       }
     });
     session = { port, reader };
     port.onDisconnect.addListener(() => {
       reader.stop();
+      trace?.dispose();
       if (session?.port === port) session = undefined;
     });
     reader.start();

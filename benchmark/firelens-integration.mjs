@@ -32,6 +32,7 @@ try {
       name: 'firelens-detector',
       sender: { url: panelUrl },
       postMessage(message) { readings.push(message); },
+      onMessage: { addListener(fn) { window.traceCommand = fn; } },
       onDisconnect: { addListener(fn) { window.stopDetector = fn; } }
     };
   `;
@@ -41,6 +42,7 @@ try {
   assert.equal(await page.evaluate(() => readings.length), 0);
   await page.evaluate(() => connectDetector(detectorPort));
   await page.waitForFunction(() => readings.some(({ type }) => type === 'READY'));
+  await page.evaluate(() => traceCommand({ type: 'SHOW_TRACE' }));
 
   const blocked = await page.getByRole('button', { name: 'Export report' }).boundingBox();
   const x = blocked.x + blocked.width / 2;
@@ -48,6 +50,7 @@ try {
   await page.mouse.click(x, y);
   await page.mouse.click(x, y);
   await page.waitForFunction(() => readings.some((reading) => reading.score >= 0.65));
+  await page.locator('#trace[data-high] #blocked').getByText('Disabled control').waitFor();
 
   const send = (message) => page.evaluate((message) =>
     new Promise((resolve) => {
@@ -69,6 +72,7 @@ try {
     window.stopDetector();
     return readings.length;
   });
+  await page.locator('#trace').waitFor({ state: 'detached' });
   const cue = await highlight.boundingBox();
   await page.mouse.click(cue.x + cue.width / 2, cue.y + cue.height / 2);
   await page.waitForFunction(() => guideEvents.some(({ trigger, verified }) => trigger === 'result' && verified));
