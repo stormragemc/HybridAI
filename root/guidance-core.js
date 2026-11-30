@@ -94,7 +94,7 @@ export function interpretCue(raw, candidates) {
   return {
     action: parsed.action, target: target && !target.state?.disabled ? target : null, target_label: target?.label ?? '',
     scroll_direction: direction ?? (target?.position === 'above' ? 'up' : 'down'),
-    instruction: target && parsed.action === 'click' ? 'Select ' + target.label : safeText(parsed.instruction, 220),
+    instruction: target && parsed.action === 'click' ? (target.role === 'textbox' ? 'Use the ' + target.label + ' field' : 'Select ' + target.label) : safeText(parsed.instruction, 220),
     reason: safeText(parsed.reason, 260),
     expected: {
       kind: ['expanded', 'activated', 'appears', 'navigated'].includes(parsed.expected_outcome) ? parsed.expected_outcome : 'none',

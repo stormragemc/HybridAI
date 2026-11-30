@@ -25,6 +25,7 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
   let waitingTimer;
   let waitingScope;
   let checkedProgress = false;
+  let offerId;
   const pageContext = createPageContext(
     (node) => host?.contains(node),
     (node) => getListItemMeta(node)?.index ?? null
@@ -65,8 +66,20 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
       wrongBtn: shadow.getElementById('wrongBtn'),
       confirmBtn: shadow.getElementById('confirmBtn'),
       reanalyzeBtn: shadow.getElementById('reanalyzeBtn'),
-      stopBtn: shadow.getElementById('stopBtn')
+      stopBtn: shadow.getElementById('stopBtn'),
+      helpOffer: shadow.getElementById('helpOffer'),
+      offerTitle: shadow.getElementById('offerTitle'),
+      offerText: shadow.getElementById('offerText'),
+      acceptOffer: shadow.getElementById('acceptOffer')
     };
+
+    for (const [id, type] of [['acceptOffer', 'ACCEPT_OFFER'], ['dismissOffer', 'DISMISS_OFFER'], ['closeOffer', 'DISMISS_OFFER']]) {
+      shadow.getElementById(id).addEventListener('click', (event) => {
+        if (!event.isTrusted || !offerId) return;
+        void chrome.runtime.sendMessage({ type, offerId }).catch(() => {});
+        elements.helpOffer.hidden = true;
+      });
+    }
 
     elements.infoBtn.addEventListener('click', () => {
       if (!elements.hudReason.textContent) return;
@@ -114,6 +127,7 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
     observer = undefined;
     clearTimers();
     checkedProgress = false;
+    offerId = undefined;
     pageContext.clear();
     if (host && host.parentNode) {
       host.parentNode.removeChild(host);
@@ -505,6 +519,40 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
       case 'CHECK_SCAN':
         respond({ ok: message.documentId === documentId && message.revision === revision, security: pageContext.security() });
         return false;
+      case 'SHOW_OFFER':
+        if (pageContext.security().challenge) { respond({ ok: false }); return false; }
+        ensureOverlay();
+        offerId = message.id;
+        elements.offerTitle.textContent = message.kind === 'recovery' ? 'Still need help?' : 'Need help?';
+        elements.offerText.textContent = message.kind === 'recovery'
+          ? 'Pick up where you left off.' : 'Firelens can guide you to the next step.';
+        elements.acceptOffer.textContent = message.kind === 'recovery' ? 'Resume guidance' : 'Show me';
+        elements.helpOffer.hidden = false;
+        break;
+      case 'HIDE_OFFER':
+        offerId = undefined;
+        if (elements) elements.helpOffer.hidden = true;
+        break;
+      case 'PREPARE_VISUAL': {
+        const security = pageContext.security();
+        if (message.documentId !== documentId || message.revision !== revision || security.sensitive || security.challenge) {
+          respond({ ok: false });
+          return false;
+        }
+        if (host) host.style.visibility = 'hidden';
+        const deadline = setTimeout(() => {
+          if (host && isActive) host.style.visibility = 'visible';
+          respond({ ok: false });
+        }, 180);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          clearTimeout(deadline);
+          respond({ ok: true });
+        }));
+        return true;
+      }
+      case 'RESTORE_VISUAL':
+        if (message.documentId === documentId && host && isActive) host.style.visibility = 'visible';
+        break;
       case 'SHOW_LOADING': showLoading(message.stepCount); break;
       case 'SHOW_ERROR': showError(message.message || 'Analysis failed.'); break;
       case 'RENDER_GUIDANCE':

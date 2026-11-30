@@ -1,7 +1,13 @@
 import { buildPrompt, clarificationFor, interpretCue, knownCue, retrieveContext, targetKey } from './guidance-core.js';
 import { BLOCKED_SITES_KEY, isSiteBlocked, projectContext, safeText, siteFor, stateFingerprint } from './scan-policy.js';
 
+import { CUE_WINDOW_MS, RECOVERY_WINDOW_MS, RECOVERY_OFFER_MS, chooseFrictionRoute } from './friction-routing.js';
+
 const sessions = new Map();
+const monitors = new Map();
+const offers = new Map();
+const optIn = new Map();
+const activeTabEpoch = new Map();
 const activations = new Map();
 const panelUrl = chrome.runtime.getURL('popup.html');
 
@@ -18,6 +24,89 @@ async function allowedSite(url) {
 
 async function send(tabId, payload) {
   try { return await chrome.tabs.sendMessage(tabId, payload, { frameId: 0 }); } catch { return null; }
+}
+
+function stopMonitor(tabId) {
+  if (!monitors.delete(tabId)) return;
+  void send(tabId, { type: 'FRICTION_MONITOR', mode: 'stop' });
+}
+
+async function monitor(tabId, origin, mode, duration) {
+  const record = { id: crypto.randomUUID(), origin, mode, until: Date.now() + duration };
+  monitors.set(tabId, record);
+  try {
+    const tab = await chrome.tabs.get(tabId);
+    if (!tab.active || tab.url == null || (await allowedSite(tab.url))?.origin !== origin) throw Error('Site access changed.');
+    const prepared = await prepareTab(tab);
+    if (!prepared.ok || prepared.security?.challenge || monitors.get(tabId) !== record) throw Error('The page needs verification.');
+    let result = await send(tabId, { type: 'FRICTION_MONITOR', id: record.id, mode, duration });
+    if (!result && monitors.get(tabId) === record) {
+      await chrome.scripting.executeScript({ target: { tabId }, files: ['detector.js'] });
+      if (monitors.get(tabId) === record) {
+        result = await send(tabId, { type: 'FRICTION_MONITOR', id: record.id, mode, duration });
+      }
+    }
+    if (!result?.ok || monitors.get(tabId) !== record) throw Error('Local monitoring is unavailable.');
+    return true;
+  } catch {
+    if (monitors.get(tabId) === record) monitors.delete(tabId);
+    return false;
+  }
+}
+
+function dropOffer(tabId) {
+  if (offers.delete(tabId)) void send(tabId, { type: 'HIDE_OFFER' });
+}
+
+async function offerHelp(tabId, origin, kind) {
+  const tab = await chrome.tabs.get(tabId);
+  if (!tab.active || (await allowedSite(tab.url))?.origin !== origin || offers.has(tabId)) return;
+  const session = sessions.get(tabId);
+  if (kind === 'recovery') {
+    if (!session?.done || session.recoveryOffered || Date.now() >= session.doneUntil) return;
+    session.recoveryOffered = true;
+    clearTimeout(session.doneTimer);
+    session.doneTimer = setTimeout(() => stop(tabId, 'Guidance completed.'), RECOVERY_OFFER_MS);
+    post(session.panel, { type: 'RECOVERY_OFFER' });
+  } else if (session || !optIn.get(tabId)?.enabled) return;
+  const entry = { kind, origin, id: crypto.randomUUID() };
+  offers.set(tabId, entry);
+  stopMonitor(tabId);
+  await send(tabId, { type: 'SHOW_OFFER', kind, id: entry.id });
+}
+
+function finishTask(session) {
+  if (session.done) return;
+  session.done = true;
+  session.doneUntil = Date.now() + RECOVERY_WINDOW_MS;
+  session.pending = null;
+  clearTimeout(session.timer);
+  session.controller?.abort();
+  void chrome.storage.session.remove('session_' + session.tabId).catch(() => {});
+  void send(session.tabId, { type: 'CLEAR_OVERLAY' });
+  post(session.panel, { type: 'DONE', steps: session.step });
+  void monitor(session.tabId, session.origin, 'recovery', RECOVERY_WINDOW_MS);
+  session.doneTimer = setTimeout(() => {
+    if (sessions.get(session.tabId) === session && session.done && !session.recoveryOffered) {
+      stop(session.tabId, 'Guidance completed.');
+    }
+  }, RECOVERY_WINDOW_MS + 120);
+}
+
+function resumeTask(session) {
+  if (!session.done || !session.recoveryOffered || !offers.has(session.tabId)) return;
+  dropOffer(session.tabId);
+  stopMonitor(session.tabId);
+  clearTimeout(session.doneTimer);
+  session.done = false;
+  session.paused = false;
+  session.attempts = 0;
+  session.step++;
+  session.rejected = [];
+  session.lastCue = null;
+  session.feedback = 'The user chose to resume. Recheck the current page before suggesting completion.';
+  post(session.panel, { type: 'RESUMED' });
+  schedule(session, 'resume');
 }
 
 async function prepareTab(tab) {
@@ -73,10 +162,16 @@ chrome.runtime.onConnect.addListener((port) => {
         .catch(() => ({ ok: false, error: 'Could not start guidance on this page.' }))
         .then((result) => post(panel, { type: 'START_RESULT', ...result }))
         .finally(() => { panel.starting = false; });
+    } else if (message.type === 'RESUME_RECOVERY') {
+      const session = sessions.get(panel.tabId);
+      if (session?.panel === panel) resumeTask(session);
+    } else if (message.type === 'DISMISS_RECOVERY') {
+      const session = sessions.get(panel.tabId);
+      if (session?.panel === panel && session.done) stop(panel.tabId, 'Guidance completed.');
     } else if (message.type === 'CLARIFY') {
       const session = sessions.get(panel.tabId);
       const answer = safeText(message.answer, 240);
-      if (session?.panel === panel && answer) {
+      if (session?.panel === panel && !session.done && answer) {
         session.goal = (session.goal + ' ' + answer).slice(0, 1200);
         session.step++;
         session.attempts = 0;
@@ -84,9 +179,16 @@ chrome.runtime.onConnect.addListener((port) => {
       }
     } else if (message.type === 'NEXT') {
       const session = sessions.get(panel.tabId);
-      if (session?.panel === panel && session.paused) {
-        session.paused = false;
-        schedule(session, 'next');
+      if (session?.panel === panel && !session.done && session.paused) {
+        void chrome.tabs.get(session.tabId).then((tab) => {
+          if (sessions.get(session.tabId) !== session || session.done) return;
+          if (!tab.active || siteFor(tab.url)?.origin !== session.origin) {
+            pause(session, 'Return to the approved site before requesting another cue.');
+            return;
+          }
+          session.paused = false;
+          schedule(session, 'next');
+        }).catch(() => {});
       }
     }
   });
@@ -147,7 +249,10 @@ async function start(message, panel) {
   const resume = saved?.origin === site.origin && saved.goal === goal && saved.mode === mode && saved.expires > Date.now();
   if (panel.closed || sessions.has(tabId)) return { ok: false, error: 'The active panel changed.' };
   panel.tabId = tabId;
-  const session = { panel, tabId, origin: site.origin, goal, mode, continueGuidance: message.continueGuidance !== false,
+  dropOffer(tabId);
+  stopMonitor(tabId);
+  const session = { panel, tabId, origin: site.origin, goal, mode, allowVisual: message.allowVisual === true,
+    visits: [tab.url], scans: { big: prepared.scan === 'big' ? 1 : 0, small: 0 }, calls: 0, continueGuidance: message.continueGuidance !== false,
     step: resume ? saved.step : 0, attempts: 0, expires: resume ? saved.expires : Date.now() + 30 * 60_000,
     rejected: [], feedback: '', seen: new Set(), cache: new Map(), payloads: new Set() };
   sessions.set(tabId, session);
@@ -160,7 +265,10 @@ function stop(tabId, message = 'Guidance stopped.') {
   const session = sessions.get(tabId);
   sessions.delete(tabId);
   activations.delete(tabId);
+  stopMonitor(tabId);
+  dropOffer(tabId);
   if (session) {
+    clearTimeout(session.doneTimer);
     clearTimeout(session.timer);
     session.controller?.abort();
     post(session.panel, { type: 'STOPPED', message });
@@ -170,6 +278,7 @@ function stop(tabId, message = 'Guidance stopped.') {
 }
 
 function pause(session, message, showOverlay = false) {
+  stopMonitor(session.tabId);
   session.paused = true;
   session.pending = null;
   clearTimeout(session.timer);
@@ -178,17 +287,49 @@ function pause(session, message, showOverlay = false) {
   void send(session.tabId, showOverlay ? { type: 'SHOW_ERROR', message } : { type: 'CLEAR_OVERLAY' });
 }
 
-chrome.tabs.onRemoved.addListener((tabId) => stop(tabId));
+chrome.tabs.onActivated?.addListener(({ windowId }) => {
+  activeTabEpoch.set(windowId, (activeTabEpoch.get(windowId) ?? 0) + 1);
+});
+chrome.tabs.onRemoved.addListener((tabId) => {
+  optIn.delete(tabId);
+  stop(tabId);
+});
 chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
-  if (change.url || change.status === 'loading') activations.delete(tabId);
+  if (change.url || change.status === 'loading') {
+    activations.delete(tabId);
+    stopMonitor(tabId);
+    if (offers.get(tabId)?.kind !== 'recovery') dropOffer(tabId);
+  }
+  const origin = siteFor(tab.url)?.origin;
+  const preference = optIn.get(tabId);
+  if (preference && preference.origin !== origin) optIn.delete(tabId);
   const session = sessions.get(tabId);
-  if (!session || (!change.url && !change.status)) return;
-  if (siteFor(tab.url)?.origin !== session.origin) {
-    pause(session, 'Guidance paused at a different site. Return to the approved site to continue.');
+  if (!session) {
+    if (preference?.enabled && preference.origin === origin && !preference.dismissed && change.status === 'complete') {
+      void monitor(tabId, origin, 'offer', 10 * 60_000);
+    }
     return;
   }
+  if (!change.url && !change.status) return;
+  if (origin !== session.origin) {
+    if (session.done) stop(tabId, 'Guidance completed.');
+    else pause(session, 'Guidance paused at a different site. Return to the approved site to continue.');
+    return;
+  }
+  if (session.done) {
+    if (change.status === 'complete' && Date.now() < session.doneUntil) {
+      if (tab.url !== session.completedUrl && session.visits.includes(tab.url)) {
+        void prepareTab(tab).then(({ ok, security }) => {
+          if (ok && !security?.challenge) return offerHelp(tabId, origin, 'recovery');
+        }).catch(() => {});
+      } else void monitor(tabId, origin, 'recovery', Math.max(100, session.doneUntil - Date.now()));
+    }
+    return;
+  }
+  if (!session.visits.includes(tab.url)) session.visits = [...session.visits.slice(-9), tab.url];
   if (change.url || change.status === 'loading') {
     session.controller?.abort();
+    session.lastCue = null;
     if (change.status === 'loading') return;
   }
   if (change.status === 'complete' && !session.paused) schedule(session, 'navigation');
@@ -197,12 +338,15 @@ chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
 chrome.permissions.onRemoved.addListener(({ origins }) => {
   for (const origin of origins ?? []) {
     for (const [tabId, session] of sessions) {
-      if (origin === session.origin + '/*') stop(tabId, 'Site access was removed.');
+      if (origin === session.origin + '/*') {
+        optIn.delete(tabId);
+        stop(tabId, 'Site access was removed.');
+      }
     }
     for (const [tabId, entry] of activations) {
       if (origin === siteFor(entry.url)?.origin + '/*') {
-        activations.delete(tabId);
-        void send(tabId, { type: 'CLEAR_OVERLAY' });
+        optIn.delete(tabId);
+        stop(tabId, 'Site access was removed.');
       }
     }
   }
@@ -214,7 +358,10 @@ chrome.storage.onChanged.addListener((changes, area) => {
   const tabIds = new Set([...sessions.keys(), ...activations.keys()]);
   for (const tabId of tabIds) {
     const url = sessions.get(tabId)?.origin ?? activations.get(tabId)?.url;
-    if (isSiteBlocked(siteFor(url)?.hostname ?? '', entries)) stop(tabId, 'Firelens is blocked on this site.');
+    if (isSiteBlocked(siteFor(url)?.hostname ?? '', entries)) {
+      optIn.delete(tabId);
+      stop(tabId, 'Firelens is blocked on this site.');
+    }
   }
 });
 
@@ -224,32 +371,84 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
       chrome.tabs.get(message.tabId).then(prepareTab).then(respond, () => respond({ ok: false }));
       return true;
     }
+    if (message.type === 'SET_HELP_OFFER') {
+      chrome.tabs.get(message.tabId).then(async (tab) => {
+        const site = await allowedSite(tab.url);
+        if (!tab.active || !site) return { ok: false };
+        optIn.set(tab.id, { origin: site.origin, enabled: message.enabled === true });
+        if (!sessions.has(tab.id)) {
+          if (message.enabled) {
+            if (!await monitor(tab.id, site.origin, 'offer', 10 * 60_000)) {
+              optIn.delete(tab.id);
+              return { ok: false };
+            }
+          } else { stopMonitor(tab.id); dropOffer(tab.id); }
+        }
+        return { ok: true };
+      }).then(respond, () => respond({ ok: false }));
+      return true;
+    }
     if (message.type === 'ACTIVATION_STATUS') {
       const entry = activations.get(message.tabId);
       if (!entry) { respond(null); return false; }
-      entry.work.then(respond, () => respond(null));
+      entry.work.then((result) => respond({ ...result, offerEnabled: optIn.get(message.tabId)?.enabled === true }),
+        () => respond(null));
       return true;
     }
   }
   const tabId = sender.tab?.id;
   if (!Number.isInteger(tabId) || (sender.frameId ?? 0) !== 0) return false;
   const session = sessions.get(tabId);
-  if (!session) return false;
+  const sourceOrigin = siteFor(sender.url ?? sender.tab.url)?.origin;
+  if (message?.type === 'FRICTION_SIGNAL') {
+    const record = monitors.get(tabId);
+    if (!record || record.id !== message.monitorId || record.origin !== sourceOrigin || Date.now() >= record.until) return false;
+    if (record.mode === 'offer' && !session && !optIn.get(tabId)?.dismissed) {
+      void offerHelp(tabId, sourceOrigin, 'initial').catch(() => {});
+    } else if (record.mode === 'recovery' && session?.done) {
+      void offerHelp(tabId, sourceOrigin, 'recovery').catch(() => {});
+    } else if (record.mode === 'cue' && session && !session.done && !session.paused && !session.modelInFlight && session.lastCue?.source === 'on-device'
+      && session.escalatedStep !== session.step) {
+      session.escalatedStep = session.step;
+      session.feedback = 'The user still appears stuck after the last cue. Check the relevant controls for a clearer way forward.';
+      schedule(session, 'friction');
+    }
+    return false;
+  }
+  if (['ACCEPT_OFFER', 'DISMISS_OFFER'].includes(message?.type)) {
+    const offer = offers.get(tabId);
+    if (!offer || offer.origin !== sourceOrigin || offer.id !== message.offerId) return false;
+    if (message.type === 'ACCEPT_OFFER') {
+      void chrome.sidePanel.open({ tabId }).catch(() => {});
+      if (offer.kind === 'recovery' && session) resumeTask(session);
+      else {
+        if (optIn.has(tabId)) optIn.get(tabId).dismissed = true;
+        dropOffer(tabId);
+      }
+    } else if (offer.kind === 'recovery') stop(tabId, 'Guidance completed.');
+    else {
+      if (optIn.has(tabId)) optIn.get(tabId).dismissed = true;
+      dropOffer(tabId);
+      stopMonitor(tabId);
+    }
+    return false;
+  }
+  if (!session || sourceOrigin !== session.origin) return false;
   if (message.type === 'STOP_GUIDANCE') stop(tabId);
   if (message.type === 'GUIDANCE_DONE') {
-    sessions.delete(tabId);
-    activations.delete(tabId);
-    clearTimeout(session.timer);
-    session.controller?.abort();
-    void chrome.storage.session.remove('session_' + tabId).catch(() => {});
-    post(session.panel, { type: 'DONE' });
+    session.completedUrl = sender.url ?? sender.tab.url;
+    finishTask(session);
+    return false;
   }
-  if (message.type !== 'REQUEST_ANALYSIS' || siteFor(sender.url ?? sender.tab.url)?.origin !== session.origin) return false;
+  if (message.type !== 'REQUEST_ANALYSIS' || session.done) return false;
   if (message.trigger === 'security') {
     pause(session, 'Complete the site verification before continuing.');
     return false;
   }
   if (message.trigger === 'result' && message.verified === true) {
+    stopMonitor(tabId);
+    session.lastCue = null;
+    session.pending = null;
     session.step++;
     session.attempts = 0;
     session.rejected = [];
@@ -271,10 +470,12 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
 });
 
 function schedule(session, trigger) {
-  if (sessions.get(session.tabId) !== session) return;
+  if (sessions.get(session.tabId) !== session || session.done) return;
   // A hidden or obsolete document invalidates pending inference immediately.
   if (trigger === 'navigation') session.controller?.abort();
-  session.pending = trigger;
+  if (session.pending !== 'friction' || ['friction', 'navigation', 'wrong-target', 'manual'].includes(trigger)) {
+    session.pending = trigger;
+  }
   if (session.controller) return;
   clearTimeout(session.timer);
   session.timer = setTimeout(() => void drain(session), trigger === 'initial' ? 0 : 130);
@@ -321,15 +522,23 @@ async function analyze(session, trigger, signal) {
     session.attempts = 0;
     session.cache.clear();
   }
-  const localOnly = session.mode === 'local' || context.security?.sensitive === true;
+  session.scans[context.scan === 'big' ? 'big' : 'small']++;
+  const route = trigger === 'friction' ? chooseFrictionRoute({
+    mode: session.mode, sensitive: context.security?.sensitive === true, allowVisual: session.allowVisual
+  }) : null;
+  const localOnly = session.mode === 'local' || context.security?.sensitive === true || ['visual', 'local'].includes(route);
+  const stage = { type: 'ACTIVITY', scan: context.scan, scans: session.scans, calls: session.calls,
+    step: session.step + 1, route };
+  post(panel, stage);
   const candidates = retrieveContext(context, session.goal, session.rejected);
   const projected = projectContext(context, candidates, !localOnly);
   const state = stateFingerprint(projected, projected.items);
-  const key = JSON.stringify([context.documentId, session.goal, session.step, state, session.rejected, localOnly]);
+  const key = JSON.stringify([context.documentId, session.goal, session.step, state, session.rejected, localOnly, route]);
   const grounded = candidates.filter((item) => projected.items.some((allowed) => allowed.id === item.id));
   const cached = session.cache.get(key);
-  const matches = cached?.target ? grounded.filter((item) => targetKey(item) === targetKey(cached.target) && !item.state?.disabled) : [];
-  let guidance = matches.length === 1 ? { ...cached, target: matches[0] } : null;
+  const matches = cached?.guidance.target ? grounded.filter((item) => targetKey(item) === targetKey(cached.guidance.target) && !item.state?.disabled) : [];
+  let guidance = matches.length === 1 ? { ...cached.guidance, target: matches[0] } : null;
+  let cueSource = guidance ? cached.source : 'local-rule';
   const retry = session.failedKey === key && ['manual', 'next'].includes(trigger) && session.attempts < 3;
   if (!guidance && session.seen.has(key) && !retry) {
     if (trigger === 'manual' || trigger === 'next') {
@@ -343,13 +552,13 @@ async function analyze(session, trigger, signal) {
   session.seen.add(key);
   const busy = grounded[0]?.state?.busy ? grounded[0] : null;
   guidance ||= busy ? { action: 'wait', target: busy, instruction: 'Waiting for the related part of the page…',
-    expected: { kind: 'none', label: '' } } : clarificationFor(session.goal, { items: grounded }) || knownCue(session.goal, grounded);
+    expected: { kind: 'none', label: '' } } : route ? null : clarificationFor(session.goal, { items: grounded }) || knownCue(session.goal, grounded);
   if (!guidance) {
     const goal = safeText(session.goal, 400, !localOnly);
     if (!goal) return pause(session, 'Describe the task without including personal details.', true);
     const prompt = buildPrompt({ goal, context: projected, candidates: projected.items,
       feedback: safeText(session.feedback, 180, !localOnly) });
-    const payloadKey = JSON.stringify([context.documentId, session.step, localOnly, prompt]);
+    const payloadKey = JSON.stringify([context.documentId, session.step, localOnly, route, prompt]);
     if (session.payloads.has(payloadKey) && !retry) return pause(session, 'No new context is available for another cue.', true);
     session.payloads.add(payloadKey);
     await send(tabId, { type: 'SHOW_LOADING', stepCount: session.step });
@@ -359,14 +568,47 @@ async function analyze(session, trigger, signal) {
       return pause(session, 'The page changed while checking it. Review this page before continuing.');
     }
     signal.throwIfAborted();
+    let screenshot;
+    if (route === 'visual' && !boundary.security.sensitive) {
+      const epoch = activeTabEpoch.get(tab.windowId);
+      const ready = await send(tabId, { type: 'PREPARE_VISUAL', documentId: context.documentId, revision: context.revision });
+      if (ready?.ok) {
+        try {
+          const active = (await chrome.tabs.query({ active: true, windowId: tab.windowId }))[0];
+          signal.throwIfAborted();
+          if (active?.id === tabId && active.url === tab.url && activeTabEpoch.get(tab.windowId) === epoch) {
+            const data = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'jpeg', quality: 55 });
+            const after = (await chrome.tabs.query({ active: true, windowId: tab.windowId }))[0];
+            const checked = await send(tabId, { type: 'CHECK_SCAN', documentId: context.documentId, revision: context.revision });
+            if (after?.id === tabId && after.url === tab.url && activeTabEpoch.get(tab.windowId) === epoch && checked?.ok && !checked.security.challenge
+              && !checked.security.sensitive && await allowedSite(after.url)
+              && data.startsWith('data:image/jpeg;base64,') && data.length <= 1_200_000) {
+              screenshot = data.slice('data:image/jpeg;base64,'.length);
+            }
+          }
+        } catch { /* A denied screen read can still replan from local text. */ }
+        finally { await send(tabId, { type: 'RESTORE_VISUAL', documentId: context.documentId }); }
+      }
+      signal.throwIfAborted();
+      if (!screenshot) post(panel, { ...stage, route: 'local' });
+    }
+    signal.throwIfAborted();
     session.attempts++;
+    session.calls++;
+    post(panel, { ...stage, calls: session.calls, route: route === 'visual' && !screenshot ? 'local' : route });
+    session.modelInFlight = true;
     try {
-      const response = await askPanel(panel, { prompt, localOnly }, signal);
+      const response = await askPanel(panel, { prompt, localOnly, forceCloud: route === 'cloud',
+        ...(screenshot ? { screenshot } : {}) }, signal);
+      cueSource = ['on_device', 'on-device'].includes(response.inferenceSource) ? 'on-device'
+        : ['in_cloud', 'cloud'].includes(response.inferenceSource) ? 'cloud' : 'unknown';
       guidance = interpretCue(response.text, grounded);
       session.failedKey = null;
     } catch (error) {
       if (!signal.aborted) session.failedKey = key;
       throw error;
+    } finally {
+      session.modelInFlight = false;
     }
   }
   signal.throwIfAborted();
@@ -379,6 +621,12 @@ async function analyze(session, trigger, signal) {
     if (rendered?.targetLost) schedule(session, 'target-lost');
     return;
   }
-  if (guidance.target && guidance.action === 'click') session.cache.set(key, guidance);
-  post(panel, { type: 'CUE', action: guidance.action, instruction: guidance.instruction });
+  if (guidance.target && guidance.action === 'click') session.cache.set(key, { guidance, source: cueSource });
+  const refreshedCue = session.lastCue?.key !== key;
+  session.lastCue = { source: cueSource, key };
+  if (cueSource === 'on-device' && guidance.target && guidance.action === 'click'
+    && session.escalatedStep !== session.step && !session.done) {
+    if (refreshedCue) void monitor(tabId, session.origin, 'cue', CUE_WINDOW_MS);
+  } else if (!session.done) stopMonitor(tabId);
+  post(panel, { type: 'CUE', action: guidance.action, instruction: guidance.instruction, source: cueSource, step: session.step + 1 });
 }

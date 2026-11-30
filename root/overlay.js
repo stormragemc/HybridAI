@@ -15,22 +15,22 @@ const stylesheet = `
         .highlight-box {
           position: fixed;
           display: none;
-          border: 3px solid #60a5fa;
+          border: 3px solid #6ee7c2;
           border-radius: 12px;
           background: rgba(96, 165, 250, 0.06);
           box-shadow:
             0 0 0 9999px rgba(2, 6, 23, 0.50),
-            0 0 0 4px rgba(96, 165, 250, 0.35),
-            0 0 26px rgba(96, 165, 250, 0.75);
+            0 0 0 4px rgba(71, 217, 170, 0.32),
+            0 0 26px rgba(71, 217, 170, 0.55);
           pointer-events: none;
         }
         .highlight-box::after {
           content: "";
           position: absolute;
           inset: -9px;
-          border: 2px solid rgba(167, 139, 250, 0.85);
+          border: 2px solid rgba(110, 231, 194, 0.62);
           border-radius: 16px;
-          animation: gemini-ring 1.5s ease-out infinite;
+
           pointer-events: none;
         }
         @keyframes gemini-ring {
@@ -53,12 +53,9 @@ const stylesheet = `
           transform: translateX(-50%);
           z-index: 2;
         }
-        .pointer-arrow.above {
-          animation: gemini-point-down 1s ease-in-out infinite;
-        }
         .pointer-arrow.below {
           flex-direction: column-reverse;
-          animation: gemini-point-up 1s ease-in-out infinite;
+
         }
         .pointer-arrow.below svg {
           transform: rotate(180deg);
@@ -72,8 +69,8 @@ const stylesheet = `
           50% { transform: translate(-50%, -6px); }
         }
         .pointer-tag {
-          background: linear-gradient(135deg, #2563eb, #7c3aed);
-          color: #ffffff;
+          background: #f8fafc;
+          color: #11253a;
           font-size: 12px;
           font-weight: 700;
           line-height: 1;
@@ -263,6 +260,27 @@ const stylesheet = `
           margin-top: 8px;
           display: none;
         }
+        [hidden] { display: none !important; }
+        .help-offer {
+          position: fixed; right: 24px; bottom: 24px; width: 296px;
+          max-width: calc(100vw - 32px); background: #f8fafc; color: #14263a;
+          pointer-events: auto; border: 1px solid #d6e2ec; border-radius: 18px;
+          padding: 16px; box-shadow: 0 12px 35px #10213533; font-size: 13px;
+        }
+        .help-offer:focus-within { outline: 2px solid #63b6ff; outline-offset: 2px; }
+        .offer-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .offer-title { color: #14263a; font-size: 16px; font-weight: 750; }
+        .offer-text { margin: 8px 0 14px; line-height: 1.4; color: #425770; }
+        .offer-actions { display: flex; gap: 8px; }
+        .offer-button, .offer-close {
+          border: 0; cursor: pointer; font: inherit; font-weight: 650; border-radius: 10px;
+          padding: 8px 12px; background: #e6eef7; color: #18314d;
+        }
+        .offer-button.primary { background: #165fd5; color: #fff; }
+        .offer-close { padding: 3px 7px; }
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
       `;
 
 function node(tag, attrs = {}, ...children) {
@@ -290,6 +308,11 @@ export function overlayNodes() {
   wrong.hidden = true;
   confirm.hidden = true;
   return [node('style', {}, stylesheet), div(null, 'layer',
+    node('section', { id: 'helpOffer', class: 'help-offer', hidden: '', 'aria-labelledby': 'offerTitle' },
+      div(null, 'offer-top', div('offerTitle', 'offer-title', 'Need help?'), button('closeOffer', '×', 'Dismiss help offer', 'offer-close')),
+      div('offerText', 'offer-text'),
+      div(null, 'offer-actions', button('acceptOffer', 'Show me', null, 'offer-button primary'),
+        button('dismissOffer', 'Not now', null, 'offer-button'))),
     div('highlightBox', 'highlight-box'),
     div('pointerArrow', 'pointer-arrow', div('pointerTag', 'pointer-tag'), arrow),
     div('scrollEdgeGlow', 'scroll-edge-glow'),
