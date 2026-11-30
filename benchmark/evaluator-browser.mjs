@@ -47,9 +47,9 @@ try {
   const requests = [];
   const observeProvider = (url, outcome) => {
     const { hostname, pathname } = new URL(url);
-    const service = pathname.includes('exchangeRecaptchaEnterpriseToken') ? 'App Check exchange'
+    const service = /:exchangeRecaptcha(?:Enterprise|V3)Token$/.test(pathname) ? 'App Check exchange'
       : pathname.includes(':generateContent') && hostname === 'firebasevertexai.googleapis.com' ? 'Firebase AI Logic'
-        : hostname === 'www.google.com' && pathname.startsWith('/recaptcha/enterprise/') ? 'reCAPTCHA' : null;
+        : hostname === 'www.google.com' && /^\/recaptcha\/(enterprise|api2)\//.test(pathname) ? 'reCAPTCHA' : null;
     if (service && requests.length < 20) {
       const receipt = { service, outcome };
       requests.push(receipt);

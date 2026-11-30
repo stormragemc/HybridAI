@@ -28,9 +28,9 @@ void fetch('/Firelens-Evaluator.zip', { method: 'HEAD' }).then((response) => {
 
 const ready = fetch('/api/cloud-config', { credentials: 'same-origin' }).then(async (response) => {
   if (!response.ok) return null;
-  const { config, siteKey } = await response.json();
+  const { config, siteKey, provider } = await response.json();
   if (!config || !siteKey) return null;
-  return createFirebaseGuide({ config, siteKey, mode: 'cloud' });
+  return createFirebaseGuide({ config, siteKey, recaptchaProvider: provider, mode: 'cloud' });
 }).catch(() => null);
 void ready.then((guide) => {
   status.textContent = guide ? 'Cloud Gemini is configured. Approve cloud guidance in Firelens to use it.'

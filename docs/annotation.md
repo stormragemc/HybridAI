@@ -17,7 +17,7 @@ npm test
 3. Enter a goal and press **Start guidance**. Approve access to the current site when Chrome asks. Choose **Continue guidance throughout** to follow subsequent cues or use **Next cue** after a verified step. Cloud-capable modes require explicit approval for each task.
 4. Keep the side panel open and follow the cue on the page. The panel reports the inference source returned by Firebase and the request duration. Keep the guided tab active while testing.
 
-At the [practice form](https://firelens-practice.vercel.app/), the hosted Cloud Gemini path uses Firebase App Check with reCAPTCHA Enterprise. On other supported HTTPS pages, on-device guidance is available without Firebase setup. Developers testing their own cloud project can enter a Firebase Web app config and registered debug token under **Developer Firebase settings**. Keep that token private and out of recordings. The token expires from extension session storage when Chrome closes.
+At the [practice form](https://firelens-practice.vercel.app/), the hosted Cloud Gemini path uses Firebase App Check with the configured reCAPTCHA provider. On other supported HTTPS pages, on-device guidance is available without Firebase setup. Developers testing their own cloud project can enter a Firebase Web app config and registered debug token under **Developer Firebase settings**. Keep that token private and out of recordings. The token expires from extension session storage when Chrome closes.
 
 ## Configure the hosted practice form
 
@@ -25,6 +25,8 @@ At the [practice form](https://firelens-practice.vercel.app/), the hosted Cloud 
 2. Register the evaluator Web app with reCAPTCHA Enterprise in **Firebase → App Check → Apps**. Keep App Check enforced for Firebase AI Logic.
 3. In the Vercel **firelens-practice** project, configure `FIRELENS_RECAPTCHA_SITE_KEY` and `FIRELENS_PUBLIC_FIREBASE_CONFIG` for Production, then deploy. These values identify the public Web client. GitHub’s CI debug token stays in repository secrets.
 4. Run `node benchmark/evaluator-browser.mjs` after building the extension to verify the hosted path in a new Chromium profile.
+
+For reCAPTCHA v3, choose the **reCAPTCHA v3** provider in Firebase App Check and enter the secret there. A score-based key created in Google Cloud has a legacy secret under **Key details → Integration → Use legacy key**. Set `FIRELENS_RECAPTCHA_PROVIDER=v3` on Vercel and use the corresponding public key as `FIRELENS_RECAPTCHA_SITE_KEY`. Keep the secret in Firebase. Both providers require App Check before Cloud Gemini is called. [Firebase App Check v3 setup](https://firebase.google.com/docs/app-check/web/recaptcha-provider)
 
 ## Verify the two paths
 

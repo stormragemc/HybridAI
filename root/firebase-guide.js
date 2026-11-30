@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { CustomProvider, ReCaptchaEnterpriseProvider, getToken, initializeAppCheck } from 'firebase/app-check';
+import { CustomProvider, ReCaptchaEnterpriseProvider, ReCaptchaV3Provider, getToken, initializeAppCheck } from 'firebase/app-check';
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode } from 'firebase/ai';
 import { SYSTEM_INSTRUCTION } from './guidance-prompt.js';
 
@@ -37,9 +37,9 @@ function waitForDevice(ready, signal) {
   });
 }
 
-function getFirebase(config, debugToken, siteKey) {
+function getFirebase(config, debugToken, siteKey, recaptchaProvider) {
   const name = debugToken ? 'firelens-dev' : siteKey ? 'firelens-practice' : 'firelens-local';
-  const signature = JSON.stringify([config, debugToken, siteKey]);
+  const signature = JSON.stringify([config, debugToken, siteKey, recaptchaProvider]);
   const existing = clients.get(name);
   if (existing) {
     if (existing.signature !== signature) {
@@ -56,7 +56,8 @@ function getFirebase(config, debugToken, siteKey) {
     });
     initializeAppCheck(app, { provider, isTokenAutoRefreshEnabled: false });
   } else if (siteKey) {
-    appCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(siteKey), isTokenAutoRefreshEnabled: true });
+    const provider = recaptchaProvider === 'v3' ? new ReCaptchaV3Provider(siteKey) : new ReCaptchaEnterpriseProvider(siteKey);
+    appCheck = initializeAppCheck(app, { provider, isTokenAutoRefreshEnabled: true });
   }
   const ai = getAI(app, { backend: new GoogleAIBackend() });
   const client = { signature, ai, appCheck };
@@ -64,9 +65,10 @@ function getFirebase(config, debugToken, siteKey) {
   return client;
 }
 
-export function createFirebaseGuide({ config, debugToken, siteKey, mode, onDeviceProgress, onDeviceStatus, cloudGenerate }) {
+export function createFirebaseGuide({ config, debugToken, siteKey, recaptchaProvider = 'enterprise', mode, onDeviceProgress, onDeviceStatus, cloudGenerate }) {
   if (mode !== 'local' && !debugToken && !siteKey && !cloudGenerate) throw Error('Cloud Gemini is unavailable for this site.');
-  const { ai: sdk, appCheck } = getFirebase(config, debugToken, siteKey);
+  if (siteKey && !['enterprise', 'v3'].includes(recaptchaProvider)) throw Error('Unsupported practice App Check provider.');
+  const { ai: sdk, appCheck } = getFirebase(config, debugToken, siteKey, recaptchaProvider);
   const createModel = (inferenceMode) => getGenerativeModel(sdk, {
     mode: inferenceMode,
     inCloudParams: {
