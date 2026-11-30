@@ -15,6 +15,7 @@ await writeFile(manifestFile, JSON.stringify(manifest));
 const fixture = 'https://www.youtube.com/firelens-extension-fixture';
 const context = await chromium.launchPersistentContext('', {
   channel: 'chromium',
+  executablePath: process.env.FIRELENS_CHROMIUM || undefined,
   args: ['--disable-extensions-except=' + extension, '--load-extension=' + extension]
 });
 try {
@@ -24,7 +25,7 @@ try {
   await panel.goto('chrome-extension://' + extensionId + '/popup.html');
   await context.route(fixture, (route) => route.fulfill({
     contentType: 'text/html',
-    body: '<!doctype html><button aria-disabled="true">Export report</button>'
+    body: '<!doctype html><button disabled>Export report</button>'
   }));
   const site = await context.newPage();
   await site.goto(fixture);
@@ -37,6 +38,11 @@ try {
   assert.ok(prepared.count > 0);
   assert.equal(prepared.items, undefined);
   assert.equal(await site.locator('#gemini-visual-guide-host').count(), 0);
+  const offerEnabled = await panel.evaluate(async (fixture) => {
+    const [tab] = await chrome.tabs.query({ url: fixture });
+    return chrome.runtime.sendMessage({ type: 'SET_HELP_OFFER', tabId: tab.id, enabled: true });
+  }, fixture);
+  assert.equal(offerEnabled.ok, true);
   await panel.evaluate(async (fixture) => {
     const [tab] = await chrome.tabs.query({ url: fixture });
     const [document] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['detector.js'] });
@@ -50,6 +56,8 @@ try {
   await site.mouse.click(rect.x + rect.width / 2, rect.y + rect.height / 2);
   await site.mouse.click(rect.x + rect.width / 2, rect.y + rect.height / 2);
   await panel.waitForFunction(() => window.readings.some(({ score }) => score >= 0.65), null, { timeout: 5_000 });
+  await site.getByRole('region', { name: 'Need help?' }).waitFor({ state: 'visible', timeout: 5_000 });
+  console.log('PASS: two attempts on a disabled button show the opted-in Need help? offer');
   await site.reload();
   await panel.waitForFunction(() => window.detectorDisconnected, null, { timeout: 5_000 });
   assert.equal(await site.evaluate(() => location.href), fixture);

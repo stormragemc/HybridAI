@@ -49,7 +49,25 @@ try {
   const wrong = snapshot.items.find((item) => item.label === 'Open billing');
   await respond(snapshot, { action: 'click', instruction: 'Open billing', target: wrong,
     expected: { kind: 'none', label: '' } });
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 240, height: viewport.height });
+  await overlay.locator('#hud').evaluate((hud) => {
+    const buttons = [...hud.querySelectorAll('button:not([hidden])')];
+    for (const [index, button] of buttons.entries()) {
+      const rect = button.getBoundingClientRect();
+      if (rect.right > innerWidth || rect.left < 0 || button.scrollWidth > button.clientWidth) {
+        throw Error(button.textContent + ' exceeds its available space');
+      }
+      for (const prior of buttons.slice(0, index)) {
+        const other = prior.getBoundingClientRect();
+        if (rect.left < other.right && rect.right > other.left && rect.top < other.bottom && rect.bottom > other.top) {
+          throw Error(button.textContent + ' overlaps ' + prior.textContent);
+        }
+      }
+    }
+  });
   await overlay.locator('#wrongBtn').click();
+  await page.setViewportSize(viewport);
   const rejection = await page.evaluate(() => window.events.at(-1));
   assert.equal(rejection.trigger, 'wrong-target');
   assert.ok(!rankContext(snapshot, 'open delivery', [rejection.rejected]).some(({ id }) => id === wrong.id));

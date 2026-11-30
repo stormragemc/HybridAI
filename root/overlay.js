@@ -220,8 +220,16 @@ const stylesheet = `
         }
         .hud-row {
           display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 6px 10px;
+        }
+        .hud-message {
+          display: flex;
+          flex: 1 1 auto;
           align-items: center;
           gap: 8px;
+          min-width: 0;
         }
         .dot {
           width: 9px;
@@ -248,23 +256,26 @@ const stylesheet = `
           font-size: 12px;
           font-weight: 600;
           color: #e2e8f0;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+          line-height: 1.35;
+          overflow-wrap: anywhere;
           max-width: 210px;
         }
         .hud-actions {
           display: flex;
+          flex-wrap: wrap;
+          justify-content: flex-end;
           align-items: center;
           gap: 5px;
+          min-width: 0;
           margin-left: auto;
         }
         .icon-btn {
           border: none;
           border-radius: 8px;
           width: 26px;
-          height: 26px;
+          min-height: 28px;
           display: inline-flex;
+          flex: 0 0 auto;
           align-items: center;
           justify-content: center;
           font-size: 13px;
@@ -273,6 +284,16 @@ const stylesheet = `
           background: rgba(51, 65, 85, 0.85);
           color: #e2e8f0;
           transition: background 120ms ease, opacity 120ms ease;
+        }
+        .icon-btn.text-btn {
+          width: auto;
+          padding: 0 8px;
+          white-space: nowrap;
+          font-size: 11px;
+        }
+        .icon-btn:focus-visible {
+          outline: 2px solid #93c5fd;
+          outline-offset: 1px;
         }
         .icon-btn:hover {
           background: rgba(71, 85, 105, 0.95);
@@ -337,8 +358,8 @@ export function overlayNodes() {
     node('path', { d: 'M4 11L14 3L24 11', stroke, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })));
   const tick = node('svg', { width: 16, height: 16, viewBox: '0 0 20 20', fill: 'none' },
     node('path', { d: 'M4 10.5L8 14.5L16 6', stroke: '#34D399', 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-  const wrong = button('wrongBtn', 'Wrong target');
-  const confirm = button('confirmBtn', 'Confirm done');
+  const wrong = button('wrongBtn', 'Wrong target', null, 'icon-btn text-btn');
+  const confirm = button('confirmBtn', 'Confirm done', null, 'icon-btn text-btn');
   wrong.hidden = true;
   confirm.hidden = true;
   return [node('style', {}, stylesheet), div(null, 'layer',
@@ -356,8 +377,8 @@ export function overlayNodes() {
     div('doneBadge', 'done-badge', tick, node('span', {}, 'Done')),
     div('hud', 'hud',
       div(null, 'hud-row',
-        node('span', { class: 'dot', id: 'statusDot' }),
-        node('span', { class: 'hud-status', id: 'hudStatus' }, 'Ready'),
+        div(null, 'hud-message', node('span', { class: 'dot', id: 'statusDot', 'aria-hidden': 'true' }),
+          node('span', { class: 'hud-status', id: 'hudStatus' }, 'Ready')),
         div(null, 'hud-actions', button('infoBtn', '?', 'Toggle details'), wrong, confirm,
           button('reanalyzeBtn', '↻', 'Re-analyze'), button('stopBtn', '✕', 'Stop', 'icon-btn stop'))),
       div('hudReason', 'hud-reason'))
