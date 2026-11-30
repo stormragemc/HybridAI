@@ -451,7 +451,7 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
       const state = stateOf(node);
       const blocked = state.invalid || scope?.getAttribute('aria-invalid') === 'true'
         || pageContext.currentAlerts(scope).some((alert) => !previous.alerts.includes(alert));
-      const verified = !blocked && (cue.expected.kind === 'none' ? Boolean(opened || expanded || focused) : Boolean(outcome || opened));
+      const verified = !blocked && Boolean(focused || opened || outcome || (cue.expected.kind === 'none' && expanded));
       const busy = state.busy || scope?.getAttribute('aria-busy') === 'true';
       if (!verified && !blocked && busy && performance.now() - start < 2400) {
         clickTimer = setTimeout(verify, 200);
@@ -467,7 +467,11 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
         return;
       }
       checkedProgress ||= verified;
-      if (verified) { currentGuidance = null; hideTargetBox(); }
+      if (verified) {
+        if (expanded || opened || cue.expected.kind === 'appears') pageContext.invalidate(node, { priority: true });
+        currentGuidance = null;
+        hideTargetBox();
+      }
       if (blocked && !verified) {
         elements.hudStatus.textContent = 'The form needs a correction.';
         pageContext.invalidate(scope);

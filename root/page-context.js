@@ -9,7 +9,7 @@ const landmarks = 'h1,h2,h3,h4,[role=heading],[role=dialog],[role=tabpanel],ytd-
 
 export const compact = (value) => String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, 100);
 const publicLabel = safeText;
-const regions = 'form,section,main,nav,aside,article,[role=dialog],[role=region],[role=tabpanel],ytd-engagement-panel-section-list-renderer';
+const regions = 'form,section,main,nav,aside,article,details,[role=dialog],[role=region],[role=tabpanel],ytd-watch-metadata,ytd-engagement-panel-section-list-renderer';
 const blocked = 'iframe,frame,script,style,template,noscript,object,embed,[hidden],[inert],[aria-hidden=true],[data-friction-ignore],[aria-label="Advertisement"],[data-ad-slot]';
 const sensitive = 'input[type=password],input[autocomplete^=cc-],input[autocomplete=one-time-code]';
 const challenge = 'iframe[src*="recaptcha"],iframe[src*="hcaptcha"],iframe[src*="challenges.cloudflare.com"],#challenge-form,[data-sitekey]';
@@ -138,6 +138,7 @@ export function createPageContext(isOwnElement, getItemIndex) {
   const indexed = new Map();
   const dirty = new Set();
   const inspected = new Set();
+  let priorityArea = null;
   let sequence = 0;
   let scopeSequence = 0;
   let alertSequence = 0;
@@ -172,9 +173,10 @@ export function createPageContext(isOwnElement, getItemIndex) {
     return element.closest(regions) || (element === document.body ? document.body : element);
   }
 
-  function invalidate(node) {
+  function invalidate(node, { priority = false } = {}) {
     const area = region(node);
-    if (area && dirty.size < 12) dirty.add(area);
+    if (area && priority) priorityArea = area;
+    else if (area && dirty.size < 12) dirty.add(area);
     return area;
   }
 
@@ -230,7 +232,7 @@ export function createPageContext(isOwnElement, getItemIndex) {
       const visibleRegions = [search, document.elementFromPoint(innerWidth / 2, innerHeight / 2), document.querySelector('main')];
       const roots = [...new Set(visibleRegions.map(region).filter(Boolean).concat(document.body || document.documentElement))];
       scan(roots, BIG);
-    } else if (dirty.size || reveal) {
+    } else if (priorityArea || dirty.size || reveal) {
       for (const [id, node] of handles) {
         if (!node.isConnected) {
           handles.delete(id);
@@ -238,8 +240,9 @@ export function createPageContext(isOwnElement, getItemIndex) {
         }
       }
       for (const node of inspected) if (!node.isConnected) inspected.delete(node);
-      const roots = [reveal && region(document.elementFromPoint(innerWidth / 2, innerHeight / 2)), ...dirty].filter(Boolean);
-      scan(roots, SMALL);
+      const roots = [priorityArea, reveal && region(document.elementFromPoint(innerWidth / 2, innerHeight / 2)), ...dirty];
+      scan([...new Set(roots.filter((node) => node?.isConnected))], SMALL);
+      priorityArea = null;
       dirty.clear();
     }
     const stage = full ? 'big' : 'small';
@@ -319,6 +322,7 @@ export function createPageContext(isOwnElement, getItemIndex) {
 
   function clear() {
     initialized = false;
+    priorityArea = null;
     handles.clear();
     indexed.clear();
     dirty.clear();

@@ -116,7 +116,7 @@ try {
   const underHeader = await capture();
   const fieldTarget = underHeader.items.find((item) => item.label === 'Passport number');
   await respond(underHeader, { action: 'click', instruction: 'Focus the field', target: fieldTarget,
-    expected: { kind: 'none', label: '' } });
+    expected: { kind: 'appears', label: 'A new form' } });
   assert.equal(await highlight.isVisible(), false);
   assert.match(await overlay.locator('#scrollTag').textContent(), /^Scroll up/);
   await page.evaluate(() => window.scrollBy(0, -100));
