@@ -1,0 +1,2781 @@
+{
+  "evidence": "Prelabelled browser scenarios, no human participants",
+  "chromium": "158.0.8127.0",
+  "planned": 40,
+  "recorded": 40,
+  "activeSamples": 798,
+  "policy": {
+    "ruleThreshold": 0.85,
+    "modelThreshold": 0.65,
+    "modelHoldMs": 500,
+    "matchEarlyMs": 2000,
+    "matchLateMs": 10000
+  },
+  "uniqueRuns": 40,
+  "scoredRuns": 40,
+  "unscoredRuns": 0,
+  "missingFeatureRuns": 0,
+  "comparisons": {
+    "rules": {
+      "matched": 0,
+      "missed": 20,
+      "unwanted": 0,
+      "hours": 0.060952777777777786,
+      "recall": 0,
+      "precision": null,
+      "unwantedOffersPerHour": 0,
+      "medianLeadOrDelayMs": null,
+      "p95LeadOrDelayMs": null
+    },
+    "v1": {
+      "matched": 3,
+      "missed": 17,
+      "unwanted": 14,
+      "hours": 0.060952777777777786,
+      "recall": 0.15,
+      "precision": 0.17647058823529413,
+      "unwantedOffersPerHour": 229.6860046484072,
+      "medianLeadOrDelayMs": 1112,
+      "p95LeadOrDelayMs": 1250
+    },
+    "v2": {
+      "matched": 1,
+      "missed": 19,
+      "unwanted": 0,
+      "hours": 0.060952777777777786,
+      "recall": 0.05,
+      "precision": 1,
+      "unwantedOffersPerHour": 0,
+      "medianLeadOrDelayMs": 1860,
+      "p95LeadOrDelayMs": 1860
+    }
+  },
+  "confidence": null,
+  "rows": [
+    {
+      "id": "pilot-01",
+      "participant": "scripted-pilot",
+      "site": "IKEA",
+      "outcome": "completed",
+      "exposureMs": 3167,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-02",
+      "participant": "scripted-pilot",
+      "site": "IKEA",
+      "outcome": "completed",
+      "exposureMs": 3432,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-03",
+      "participant": "scripted-pilot",
+      "site": "IKEA",
+      "outcome": "not-completed",
+      "exposureMs": 5808,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-04",
+      "participant": "scripted-pilot",
+      "site": "IKEA",
+      "outcome": "not-completed",
+      "exposureMs": 7130,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-05",
+      "participant": "scripted-pilot",
+      "site": "WIKI",
+      "outcome": "completed",
+      "exposureMs": 2901,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-06",
+      "participant": "scripted-pilot",
+      "site": "WIKI",
+      "outcome": "completed",
+      "exposureMs": 7116,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-07",
+      "participant": "scripted-pilot",
+      "site": "WIKI",
+      "outcome": "not-completed",
+      "exposureMs": 5853,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-08",
+      "participant": "scripted-pilot",
+      "site": "WIKI",
+      "outcome": "not-completed",
+      "exposureMs": 8520,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-09",
+      "participant": "scripted-pilot",
+      "site": "MCF",
+      "outcome": "completed",
+      "exposureMs": 2903,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-10",
+      "participant": "scripted-pilot",
+      "site": "MCF",
+      "outcome": "completed",
+      "exposureMs": 3167,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-11",
+      "participant": "scripted-pilot",
+      "site": "MCF",
+      "outcome": "not-completed",
+      "exposureMs": 5807,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-12",
+      "participant": "scripted-pilot",
+      "site": "MCF",
+      "outcome": "not-completed",
+      "exposureMs": 4750,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-13",
+      "participant": "scripted-pilot",
+      "site": "IRCC",
+      "outcome": "completed",
+      "exposureMs": 7390,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-14",
+      "participant": "scripted-pilot",
+      "site": "IRCC",
+      "outcome": "completed",
+      "exposureMs": 7655,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-15",
+      "participant": "scripted-pilot",
+      "site": "IRCC",
+      "outcome": "not-completed",
+      "exposureMs": 8973,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-16",
+      "participant": "scripted-pilot",
+      "site": "IRCC",
+      "outcome": "not-completed",
+      "exposureMs": 8709,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-17",
+      "participant": "scripted-pilot",
+      "site": "ICA",
+      "outcome": "completed",
+      "exposureMs": 2639,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-18",
+      "participant": "scripted-pilot",
+      "site": "ICA",
+      "outcome": "completed",
+      "exposureMs": 2903,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-19",
+      "participant": "scripted-pilot",
+      "site": "ICA",
+      "outcome": "not-completed",
+      "exposureMs": 5543,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-20",
+      "participant": "scripted-pilot",
+      "site": "ICA",
+      "outcome": "not-completed",
+      "exposureMs": 3958,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 1,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": [
+            1250
+          ]
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-21",
+      "participant": "scripted-pilot",
+      "site": "NLB",
+      "outcome": "completed",
+      "exposureMs": 2638,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-22",
+      "participant": "scripted-pilot",
+      "site": "NLB",
+      "outcome": "completed",
+      "exposureMs": 2902,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-23",
+      "participant": "scripted-pilot",
+      "site": "NLB",
+      "outcome": "not-completed",
+      "exposureMs": 5543,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-24",
+      "participant": "scripted-pilot",
+      "site": "NLB",
+      "outcome": "not-completed",
+      "exposureMs": 4751,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-25",
+      "participant": "scripted-pilot",
+      "site": "GITHUB",
+      "outcome": "completed",
+      "exposureMs": 7127,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-26",
+      "participant": "scripted-pilot",
+      "site": "GITHUB",
+      "outcome": "completed",
+      "exposureMs": 7390,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-27",
+      "participant": "scripted-pilot",
+      "site": "GITHUB",
+      "outcome": "not-completed",
+      "exposureMs": 13724,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 2,
+          "matched": 1,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": [
+            1112
+          ]
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-28",
+      "participant": "scripted-pilot",
+      "site": "GITHUB",
+      "outcome": "not-completed",
+      "exposureMs": 4224,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-29",
+      "participant": "scripted-pilot",
+      "site": "W3C",
+      "outcome": "completed",
+      "exposureMs": 2374,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-30",
+      "participant": "scripted-pilot",
+      "site": "W3C",
+      "outcome": "completed",
+      "exposureMs": 3167,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-31",
+      "participant": "scripted-pilot",
+      "site": "W3C",
+      "outcome": "not-completed",
+      "exposureMs": 5014,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-32",
+      "participant": "scripted-pilot",
+      "site": "W3C",
+      "outcome": "not-completed",
+      "exposureMs": 4486,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 1,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": [
+            -515
+          ]
+        },
+        "v2": {
+          "candidates": 1,
+          "matched": 1,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": [
+            1860
+          ]
+        }
+      }
+    },
+    {
+      "id": "pilot-33",
+      "participant": "scripted-pilot",
+      "site": "USAJOBS",
+      "outcome": "completed",
+      "exposureMs": 4222,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-34",
+      "participant": "scripted-pilot",
+      "site": "USAJOBS",
+      "outcome": "completed",
+      "exposureMs": 2902,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-35",
+      "participant": "scripted-pilot",
+      "site": "USAJOBS",
+      "outcome": "not-completed",
+      "exposureMs": 9236,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-36",
+      "participant": "scripted-pilot",
+      "site": "USAJOBS",
+      "outcome": "not-completed",
+      "exposureMs": 4219,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-37",
+      "participant": "scripted-pilot",
+      "site": "GOVUK",
+      "outcome": "completed",
+      "exposureMs": 6070,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-38",
+      "participant": "scripted-pilot",
+      "site": "GOVUK",
+      "outcome": "completed",
+      "exposureMs": 7390,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-39",
+      "participant": "scripted-pilot",
+      "site": "GOVUK",
+      "outcome": "not-completed",
+      "exposureMs": 9503,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-40",
+      "participant": "scripted-pilot",
+      "site": "GOVUK",
+      "outcome": "not-completed",
+      "exposureMs": 4224,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "task": "01",
+      "site": "IKEA",
+      "description": "Find a specific desk and read its dimensions",
+      "expected": "quiet",
+      "start": "https://www.ikea.com/sg/en/cat/desks-for-home-20651/",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "visible",
+          "t": 162
+        },
+        {
+          "type": "find",
+          "t": 510,
+          "found": true
+        },
+        {
+          "type": "read",
+          "t": 1505
+        },
+        {
+          "type": "visible",
+          "t": 1859
+        }
+      ],
+      "elapsedMs": 3290,
+      "samples": 13,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "02",
+      "site": "IKEA",
+      "description": "Find two desk ranges and compare the listings deliberately",
+      "expected": "quiet",
+      "start": "https://www.ikea.com/sg/en/cat/desks-for-home-20651/",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 216,
+          "found": true
+        },
+        {
+          "type": "read",
+          "t": 1358
+        },
+        {
+          "type": "find",
+          "t": 1741,
+          "found": true
+        },
+        {
+          "type": "visible",
+          "t": 2133
+        }
+      ],
+      "elapsedMs": 3633,
+      "samples": 14,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "03",
+      "site": "IKEA",
+      "description": "Try different product words while unable to locate an assembly instruction",
+      "expected": "help",
+      "start": "https://www.ikea.com/sg/en/cat/desks-for-home-20651/",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 199,
+          "found": false
+        },
+        {
+          "type": "read",
+          "t": 1476
+        },
+        {
+          "type": "find",
+          "t": 1896,
+          "found": false
+        },
+        {
+          "type": "mark",
+          "t": 2314
+        },
+        {
+          "type": "find",
+          "t": 2734,
+          "found": false
+        },
+        {
+          "type": "read",
+          "t": 4008
+        },
+        {
+          "type": "find",
+          "t": 4426,
+          "found": false
+        }
+      ],
+      "elapsedMs": 5997,
+      "samples": 23,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 2314
+        }
+      ]
+    },
+    {
+      "task": "04",
+      "site": "IKEA",
+      "description": "Repeatedly revise the product search while trying to express a size constraint",
+      "expected": "help",
+      "start": "https://www.ikea.com/sg/en/cat/desks-for-home-20651/",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "focus",
+          "t": 78
+        },
+        {
+          "type": "type",
+          "t": 1000
+        },
+        {
+          "type": "keys",
+          "t": 1464
+        },
+        {
+          "type": "type",
+          "t": 2448
+        },
+        {
+          "type": "mark",
+          "t": 2758
+        },
+        {
+          "type": "keys",
+          "t": 3222
+        },
+        {
+          "type": "type",
+          "t": 4552
+        },
+        {
+          "type": "keys",
+          "t": 5011
+        },
+        {
+          "type": "type",
+          "t": 6123
+        }
+      ],
+      "elapsedMs": 7483,
+      "samples": 28,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 2758
+        }
+      ]
+    },
+    {
+      "task": "05",
+      "site": "WIKI",
+      "description": "Locate Singapore’s transport section on the article",
+      "expected": "quiet",
+      "start": "https://en.wikipedia.org/wiki/Singapore",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 107,
+          "found": true
+        },
+        {
+          "type": "read",
+          "t": 1106
+        },
+        {
+          "type": "visible",
+          "t": 1667
+        }
+      ],
+      "elapsedMs": 3097,
+      "samples": 12,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "06",
+      "site": "WIKI",
+      "description": "Follow a related article and deliberately return",
+      "expected": "quiet",
+      "start": "https://en.wikipedia.org/wiki/Singapore",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "link",
+          "t": 5165
+        },
+        {
+          "type": "assert",
+          "t": 5563
+        },
+        {
+          "type": "back",
+          "t": 6190
+        },
+        {
+          "type": "visible",
+          "t": 6652
+        }
+      ],
+      "elapsedMs": 8152,
+      "samples": 30,
+      "documents": 3,
+      "marks": []
+    },
+    {
+      "task": "07",
+      "site": "WIKI",
+      "description": "Search within a page, repeatedly revising a failed term",
+      "expected": "help",
+      "start": "https://en.wikipedia.org/wiki/Singapore",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 138,
+          "found": false
+        },
+        {
+          "type": "read",
+          "t": 1418
+        },
+        {
+          "type": "find",
+          "t": 1863,
+          "found": false
+        },
+        {
+          "type": "mark",
+          "t": 2278
+        },
+        {
+          "type": "find",
+          "t": 2721,
+          "found": false
+        },
+        {
+          "type": "read",
+          "t": 4000
+        },
+        {
+          "type": "find",
+          "t": 4442,
+          "found": false
+        }
+      ],
+      "elapsedMs": 6012,
+      "samples": 23,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 2278
+        }
+      ]
+    },
+    {
+      "task": "08",
+      "site": "WIKI",
+      "description": "Return repeatedly to a related page while trying to find an exact detail",
+      "expected": "help",
+      "start": "https://en.wikipedia.org/wiki/Singapore",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "loop",
+          "t": 5792
+        },
+        {
+          "type": "mark",
+          "t": 6103
+        },
+        {
+          "type": "loop",
+          "t": 9376
+        },
+        {
+          "type": "read",
+          "t": 10232
+        }
+      ],
+      "elapsedMs": 11594,
+      "samples": 39,
+      "documents": 7,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 6103
+        }
+      ]
+    },
+    {
+      "task": "09",
+      "site": "MCF",
+      "description": "Locate the public CareersFinder tool",
+      "expected": "quiet",
+      "start": "https://careershorizon.mycareersfuture.gov.sg/career-tools",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "visible",
+          "t": 50
+        },
+        {
+          "type": "find",
+          "t": 398,
+          "found": true
+        },
+        {
+          "type": "read",
+          "t": 1452
+        },
+        {
+          "type": "visible",
+          "t": 1802
+        }
+      ],
+      "elapsedMs": 3232,
+      "samples": 12,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "10",
+      "site": "MCF",
+      "description": "Locate the resume builder and its sign-in boundary",
+      "expected": "quiet",
+      "start": "https://careershorizon.mycareersfuture.gov.sg/career-tools",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 58,
+          "found": true
+        },
+        {
+          "type": "visible",
+          "t": 442
+        },
+        {
+          "type": "find",
+          "t": 874,
+          "found": true
+        },
+        {
+          "type": "read",
+          "t": 2019
+        }
+      ],
+      "elapsedMs": 3519,
+      "samples": 13,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "11",
+      "site": "MCF",
+      "description": "Search the careers page repeatedly for job listings",
+      "expected": "help",
+      "start": "https://careershorizon.mycareersfuture.gov.sg/career-tools",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 47,
+          "found": false
+        },
+        {
+          "type": "read",
+          "t": 1403
+        },
+        {
+          "type": "find",
+          "t": 1820,
+          "found": false
+        },
+        {
+          "type": "mark",
+          "t": 2235
+        },
+        {
+          "type": "find",
+          "t": 2652,
+          "found": false
+        },
+        {
+          "type": "read",
+          "t": 3931
+        },
+        {
+          "type": "find",
+          "t": 4347,
+          "found": false
+        }
+      ],
+      "elapsedMs": 5917,
+      "samples": 23,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 2235
+        }
+      ]
+    },
+    {
+      "task": "12",
+      "site": "MCF",
+      "description": "Keep scanning for the previous quiz result instead of starting a new one",
+      "expected": "help",
+      "start": "https://careershorizon.mycareersfuture.gov.sg/career-tools",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "read",
+          "t": 591
+        },
+        {
+          "type": "find",
+          "t": 907,
+          "found": false
+        },
+        {
+          "type": "mark",
+          "t": 1217
+        },
+        {
+          "type": "read",
+          "t": 2071
+        },
+        {
+          "type": "find",
+          "t": 2382,
+          "found": false
+        },
+        {
+          "type": "keys",
+          "t": 3286
+        },
+        {
+          "type": "find",
+          "t": 3598,
+          "found": false
+        }
+      ],
+      "elapsedMs": 4958,
+      "samples": 19,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 1217
+        }
+      ]
+    },
+    {
+      "task": "13",
+      "site": "IRCC",
+      "description": "Find the study-permit documents list",
+      "expected": "quiet",
+      "start": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "link",
+          "t": 4947
+        },
+        {
+          "type": "visible",
+          "t": 5313
+        },
+        {
+          "type": "read",
+          "t": 6312
+        }
+      ],
+      "elapsedMs": 7742,
+      "samples": 30,
+      "documents": 2,
+      "marks": []
+    },
+    {
+      "task": "14",
+      "site": "IRCC",
+      "description": "Find the public application instructions",
+      "expected": "quiet",
+      "start": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "link",
+          "t": 5030
+        },
+        {
+          "type": "visible",
+          "t": 5426
+        },
+        {
+          "type": "read",
+          "t": 6566
+        }
+      ],
+      "elapsedMs": 8066,
+      "samples": 31,
+      "documents": 2,
+      "marks": []
+    },
+    {
+      "task": "15",
+      "site": "IRCC",
+      "description": "Loop through the overview and documents list while seeking an exchange-specific answer",
+      "expected": "help",
+      "start": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "loop",
+          "t": 5787
+        },
+        {
+          "type": "mark",
+          "t": 6202
+        },
+        {
+          "type": "loop",
+          "t": 8469
+        },
+        {
+          "type": "find",
+          "t": 8886,
+          "found": false
+        }
+      ],
+      "elapsedMs": 10456,
+      "samples": 41,
+      "documents": 7,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 6202
+        }
+      ]
+    },
+    {
+      "task": "16",
+      "site": "IRCC",
+      "description": "Get stuck distinguishing eligibility from the application process",
+      "expected": "help",
+      "start": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "link",
+          "t": 4929
+        },
+        {
+          "type": "read",
+          "t": 5783
+        },
+        {
+          "type": "back",
+          "t": 6132
+        },
+        {
+          "type": "mark",
+          "t": 6442
+        },
+        {
+          "type": "loop",
+          "t": 7508
+        },
+        {
+          "type": "loop",
+          "t": 8527
+        },
+        {
+          "type": "find",
+          "t": 8839,
+          "found": false
+        }
+      ],
+      "elapsedMs": 10201,
+      "samples": 40,
+      "documents": 7,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 6442
+        }
+      ]
+    },
+    {
+      "task": "17",
+      "site": "ICA",
+      "description": "Find the SG Arrival Card service entry",
+      "expected": "quiet",
+      "start": "https://www.ica.gov.sg/information-and-e-services",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 44,
+          "found": true
+        },
+        {
+          "type": "visible",
+          "t": 403
+        },
+        {
+          "type": "read",
+          "t": 1399
+        }
+      ],
+      "elapsedMs": 2829,
+      "samples": 11,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "18",
+      "site": "ICA",
+      "description": "Find the visit pass extension instructions in the public service index",
+      "expected": "quiet",
+      "start": "https://www.ica.gov.sg/information-and-e-services",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 41,
+          "found": true
+        },
+        {
+          "type": "visible",
+          "t": 436
+        },
+        {
+          "type": "read",
+          "t": 1571
+        }
+      ],
+      "elapsedMs": 3071,
+      "samples": 12,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "19",
+      "site": "ICA",
+      "description": "Scan different areas of the index while looking for an arrival-card exception",
+      "expected": "help",
+      "start": "https://www.ica.gov.sg/information-and-e-services",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 43,
+          "found": true
+        },
+        {
+          "type": "read",
+          "t": 1311
+        },
+        {
+          "type": "find",
+          "t": 1731,
+          "found": false
+        },
+        {
+          "type": "mark",
+          "t": 2146
+        },
+        {
+          "type": "read",
+          "t": 3440
+        },
+        {
+          "type": "find",
+          "t": 3860,
+          "found": false
+        },
+        {
+          "type": "find",
+          "t": 4281,
+          "found": false
+        }
+      ],
+      "elapsedMs": 5851,
+      "samples": 22,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 2146
+        }
+      ]
+    },
+    {
+      "task": "20",
+      "site": "ICA",
+      "description": "Switch between searching and keyboard scanning for the right visit-pass service",
+      "expected": "help",
+      "start": "https://www.ica.gov.sg/information-and-e-services",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 44,
+          "found": true
+        },
+        {
+          "type": "read",
+          "t": 898
+        },
+        {
+          "type": "mark",
+          "t": 1210
+        },
+        {
+          "type": "find",
+          "t": 1526,
+          "found": false
+        },
+        {
+          "type": "keys",
+          "t": 2596
+        },
+        {
+          "type": "find",
+          "t": 2912,
+          "found": false
+        }
+      ],
+      "elapsedMs": 4272,
+      "samples": 16,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 1210
+        }
+      ]
+    },
+    {
+      "task": "21",
+      "site": "NLB",
+      "description": "Find the National Library entry on the public locations index",
+      "expected": "quiet",
+      "start": "https://www.nlb.gov.sg/main/visit-us/our-libraries-and-locations",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 44,
+          "found": true
+        },
+        {
+          "type": "visible",
+          "t": 400
+        },
+        {
+          "type": "read",
+          "t": 1399
+        }
+      ],
+      "elapsedMs": 2829,
+      "samples": 11,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "22",
+      "site": "NLB",
+      "description": "Find opening hours on the National Library building’s page",
+      "expected": "quiet",
+      "start": "https://www.nlb.gov.sg/main/visit-us/our-libraries-and-locations/libraries/national-library-singapore",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 39,
+          "found": true
+        },
+        {
+          "type": "visible",
+          "t": 436
+        },
+        {
+          "type": "read",
+          "t": 1589
+        }
+      ],
+      "elapsedMs": 3090,
+      "samples": 12,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "23",
+      "site": "NLB",
+      "description": "Look for a book from the locations index and get no matching detail",
+      "expected": "help",
+      "start": "https://www.nlb.gov.sg/main/visit-us/our-libraries-and-locations",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 48,
+          "found": false
+        },
+        {
+          "type": "read",
+          "t": 1322
+        },
+        {
+          "type": "find",
+          "t": 1740,
+          "found": false
+        },
+        {
+          "type": "mark",
+          "t": 2155
+        },
+        {
+          "type": "find",
+          "t": 2575,
+          "found": false
+        },
+        {
+          "type": "read",
+          "t": 3857
+        },
+        {
+          "type": "find",
+          "t": 4276,
+          "found": false
+        }
+      ],
+      "elapsedMs": 5847,
+      "samples": 22,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 2155
+        }
+      ]
+    },
+    {
+      "task": "24",
+      "site": "NLB",
+      "description": "Scan the wrong location directory trying to find e-book access",
+      "expected": "help",
+      "start": "https://www.nlb.gov.sg/main/visit-us/our-libraries-and-locations",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "read",
+          "t": 594
+        },
+        {
+          "type": "find",
+          "t": 910,
+          "found": false
+        },
+        {
+          "type": "mark",
+          "t": 1221
+        },
+        {
+          "type": "read",
+          "t": 2077
+        },
+        {
+          "type": "find",
+          "t": 2391,
+          "found": false
+        },
+        {
+          "type": "keys",
+          "t": 3295
+        },
+        {
+          "type": "find",
+          "t": 3610,
+          "found": false
+        }
+      ],
+      "elapsedMs": 4970,
+      "samples": 19,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 1221
+        }
+      ]
+    },
+    {
+      "task": "25",
+      "site": "GITHUB",
+      "description": "Find the create-pull-request article",
+      "expected": "quiet",
+      "start": "https://docs.github.com/en/pull-requests",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "link",
+          "t": 4792
+        },
+        {
+          "type": "visible",
+          "t": 5153
+        },
+        {
+          "type": "read",
+          "t": 6148
+        }
+      ],
+      "elapsedMs": 7578,
+      "samples": 29,
+      "documents": 2,
+      "marks": []
+    },
+    {
+      "task": "26",
+      "site": "GITHUB",
+      "description": "Find the change-base-branch article from the docs index",
+      "expected": "quiet",
+      "start": "https://docs.github.com/en/pull-requests",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "link",
+          "t": 4773
+        },
+        {
+          "type": "visible",
+          "t": 5166
+        },
+        {
+          "type": "read",
+          "t": 6303
+        }
+      ],
+      "elapsedMs": 7803,
+      "samples": 30,
+      "documents": 2,
+      "marks": []
+    },
+    {
+      "task": "27",
+      "site": "GITHUB",
+      "description": "Revisit the two merge-conflict approaches without settling on one",
+      "expected": "help",
+      "start": "https://docs.github.com/en/pull-requests",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "loop",
+          "t": 6065
+        },
+        {
+          "type": "mark",
+          "t": 6481
+        },
+        {
+          "type": "loop",
+          "t": 12574
+        },
+        {
+          "type": "loop",
+          "t": 13926
+        }
+      ],
+      "elapsedMs": 15497,
+      "samples": 59,
+      "documents": 7,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 6481
+        }
+      ]
+    },
+    {
+      "task": "28",
+      "site": "GITHUB",
+      "description": "Search the current pull request docs repeatedly for an exact syncing instruction",
+      "expected": "help",
+      "start": "https://docs.github.com/en/pull-requests",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 37,
+          "found": false
+        },
+        {
+          "type": "read",
+          "t": 899
+        },
+        {
+          "type": "find",
+          "t": 1211,
+          "found": false
+        },
+        {
+          "type": "mark",
+          "t": 1521
+        },
+        {
+          "type": "find",
+          "t": 1834,
+          "found": false
+        },
+        {
+          "type": "read",
+          "t": 2698
+        },
+        {
+          "type": "find",
+          "t": 3010,
+          "found": false
+        }
+      ],
+      "elapsedMs": 4370,
+      "samples": 17,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 1521
+        }
+      ]
+    },
+    {
+      "task": "29",
+      "site": "W3C",
+      "description": "Switch to the next tab and activate it on purpose",
+      "expected": "quiet",
+      "start": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "focus",
+          "t": 70
+        },
+        {
+          "type": "keys",
+          "t": 784
+        },
+        {
+          "type": "assert",
+          "t": 1132
+        }
+      ],
+      "elapsedMs": 2562,
+      "samples": 10,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "30",
+      "site": "W3C",
+      "description": "Walk backward through tab stops deliberately",
+      "expected": "quiet",
+      "start": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "focus",
+          "t": 85
+        },
+        {
+          "type": "keys",
+          "t": 1560
+        },
+        {
+          "type": "visible",
+          "t": 1947
+        }
+      ],
+      "elapsedMs": 3448,
+      "samples": 13,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "31",
+      "site": "W3C",
+      "description": "Keep moving keyboard focus without activating the desired tab",
+      "expected": "help",
+      "start": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "focus",
+          "t": 87
+        },
+        {
+          "type": "keys",
+          "t": 1009
+        },
+        {
+          "type": "mark",
+          "t": 1424
+        },
+        {
+          "type": "keys",
+          "t": 3355
+        },
+        {
+          "type": "assert",
+          "t": 3777
+        }
+      ],
+      "elapsedMs": 5347,
+      "samples": 20,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 1424
+        }
+      ]
+    },
+    {
+      "task": "32",
+      "site": "W3C",
+      "description": "Cycle inside a dialog when trying to reach a control outside it",
+      "expected": "help",
+      "start": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "click",
+          "t": 60
+        },
+        {
+          "type": "keys",
+          "t": 812
+        },
+        {
+          "type": "mark",
+          "t": 1124
+        },
+        {
+          "type": "keys",
+          "t": 2769
+        },
+        {
+          "type": "assert",
+          "t": 3082
+        },
+        {
+          "type": "recover",
+          "t": 3396
+        }
+      ],
+      "elapsedMs": 4756,
+      "samples": 18,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 1123
+        },
+        {
+          "type": "recovered",
+          "t": 3396
+        }
+      ]
+    },
+    {
+      "task": "33",
+      "site": "USAJOBS",
+      "description": "Find the federal search box and prepare a software keyword",
+      "expected": "quiet",
+      "start": "https://www.usajobs.gov/?contentID=948",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "focus",
+          "t": 58
+        },
+        {
+          "type": "type",
+          "t": 1557
+        },
+        {
+          "type": "selected",
+          "t": 1905
+        },
+        {
+          "type": "read",
+          "t": 2894
+        }
+      ],
+      "elapsedMs": 4326,
+      "samples": 17,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "34",
+      "site": "USAJOBS",
+      "description": "Find the required documents section on a public job listing",
+      "expected": "quiet",
+      "start": "https://www.usajobs.gov/job/894410000",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 43,
+          "found": true
+        },
+        {
+          "type": "visible",
+          "t": 441
+        },
+        {
+          "type": "read",
+          "t": 1577
+        }
+      ],
+      "elapsedMs": 3077,
+      "samples": 12,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "35",
+      "site": "USAJOBS",
+      "description": "Keep changing a job query while uncertain which job title to use",
+      "expected": "help",
+      "start": "https://www.usajobs.gov/?contentID=948",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "focus",
+          "t": 64
+        },
+        {
+          "type": "type",
+          "t": 1028
+        },
+        {
+          "type": "keys",
+          "t": 1696
+        },
+        {
+          "type": "type",
+          "t": 3210
+        },
+        {
+          "type": "mark",
+          "t": 3626
+        },
+        {
+          "type": "keys",
+          "t": 4296
+        },
+        {
+          "type": "type",
+          "t": 5709
+        },
+        {
+          "type": "keys",
+          "t": 6380
+        },
+        {
+          "type": "type",
+          "t": 7906
+        }
+      ],
+      "elapsedMs": 9476,
+      "samples": 36,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 3626
+        }
+      ]
+    },
+    {
+      "task": "36",
+      "site": "USAJOBS",
+      "description": "Read and reread hiring steps while looking for an exact application attachment",
+      "expected": "help",
+      "start": "https://www.usajobs.gov/job/894410000",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 64,
+          "found": true
+        },
+        {
+          "type": "read",
+          "t": 929
+        },
+        {
+          "type": "find",
+          "t": 1247,
+          "found": false
+        },
+        {
+          "type": "mark",
+          "t": 1556
+        },
+        {
+          "type": "read",
+          "t": 2412
+        },
+        {
+          "type": "find",
+          "t": 2729,
+          "found": false
+        },
+        {
+          "type": "find",
+          "t": 3044,
+          "found": false
+        }
+      ],
+      "elapsedMs": 4406,
+      "samples": 17,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 1556
+        }
+      ]
+    },
+    {
+      "task": "37",
+      "site": "GOVUK",
+      "description": "Open the visa checker and find the nationality field",
+      "expected": "quiet",
+      "start": "https://www.gov.uk/check-uk-visa",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "link",
+          "t": 4604
+        },
+        {
+          "type": "visible",
+          "t": 4965
+        },
+        {
+          "type": "assert",
+          "t": 5314
+        }
+      ],
+      "elapsedMs": 6744,
+      "samples": 25,
+      "documents": 2,
+      "marks": []
+    },
+    {
+      "task": "38",
+      "site": "GOVUK",
+      "description": "Choose a hypothetical passport and confirm the selection",
+      "expected": "quiet",
+      "start": "https://www.gov.uk/check-uk-visa",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "link",
+          "t": 4601
+        },
+        {
+          "type": "select",
+          "t": 4997
+        },
+        {
+          "type": "selected",
+          "t": 5380
+        },
+        {
+          "type": "read",
+          "t": 6515
+        }
+      ],
+      "elapsedMs": 8018,
+      "samples": 30,
+      "documents": 2,
+      "marks": []
+    },
+    {
+      "task": "39",
+      "site": "GOVUK",
+      "description": "Keep changing the selection when unsure which passport to use",
+      "expected": "help",
+      "start": "https://www.gov.uk/check-uk-visa",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "link",
+          "t": 4603
+        },
+        {
+          "type": "select",
+          "t": 5033
+        },
+        {
+          "type": "select",
+          "t": 5452
+        },
+        {
+          "type": "mark",
+          "t": 5868
+        },
+        {
+          "type": "select",
+          "t": 6287
+        },
+        {
+          "type": "select",
+          "t": 6706
+        },
+        {
+          "type": "read",
+          "t": 7990
+        },
+        {
+          "type": "assert",
+          "t": 8409
+        }
+      ],
+      "elapsedMs": 9980,
+      "samples": 38,
+      "documents": 2,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 5868
+        }
+      ]
+    },
+    {
+      "task": "40",
+      "site": "GOVUK",
+      "description": "Search the driving-licence page repeatedly for address evidence for an edge case",
+      "expected": "help",
+      "start": "https://www.gov.uk/change-address-driving-licence",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 51,
+          "found": true
+        },
+        {
+          "type": "read",
+          "t": 902
+        },
+        {
+          "type": "find",
+          "t": 1214,
+          "found": false
+        },
+        {
+          "type": "mark",
+          "t": 1524
+        },
+        {
+          "type": "find",
+          "t": 1842,
+          "found": false
+        },
+        {
+          "type": "read",
+          "t": 2703
+        },
+        {
+          "type": "find",
+          "t": 3015,
+          "found": false
+        }
+      ],
+      "elapsedMs": 4375,
+      "samples": 17,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 1524
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interaction Friction Lab</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div><a href="./" class="brand">Interaction Friction Lab</a><p>See what the browser can infer from ordinary page interactions.</p></div>
+    <button id="reset" class="secondary" type="button" data-friction-ignore>Reset session</button>
+  </header>
+  <main>
+    <section class="workbench" aria-labelledby="task-title">
+      <div class="workspace">
+        <h1 id="task-title">Build a report</h1>
+        <p class="intro">Choose a destination and export. Try the export button before choosing one to see the guide respond.</p>
+        <form id="report">
+          <label for="destination">Destination</label>
+          <select id="destination" aria-describedby="destination-note">
+            <option value="">Choose a destination</option>
+            <option value="downloads">My downloads</option>
+            <option value="shared">Shared reports</option>
+          </select>
+          <p class="note" id="destination-note">Required for export.</p>
+          <div class="actions">
+            <button id="export" class="primary" type="submit" aria-disabled="true">Export report</button>
+            <button id="preview" class="secondary" type="button" aria-busy="false">Load preview</button>
+          </div>
+        </form>
+        <div id="task-status" class="task-status" role="status" aria-live="polite"></div>
+        <aside id="hint" class="hint" data-friction-ignore hidden>
+          <p id="hint-text" aria-live="polite"></p>
+          <button id="help" class="secondary" type="button">Show me</button>
+          <button id="dismiss" class="plain" type="button">Dismiss</button>
+        </aside>
+      </div>
+
+      <details class="try" data-friction-ignore>
+        <summary>Replay a sample interaction</summary>
+        <p>Runs generated interactions through the same detector.</p>
+        <div class="samples">
+          <button type="button" class="secondary" data-example="none">Normal use</button>
+          <button type="button" class="secondary" data-example="blocked">Blocked</button>
+          <button type="button" class="secondary" data-example="lost">Lost</button>
+          <button type="button" class="secondary" data-example="confused">Confused</button>
+          <button type="button" class="secondary" data-example="waiting">Waiting</button>
+          <button type="button" class="secondary" data-example="frustrated">Repeated presses</button>
+        </div>
+        <button type="button" class="plain" id="live" hidden>Return to live input</button>
+      </details>
+    </section>
+
+    <section class="diagnostics" data-friction-ignore aria-labelledby="reading-title">
+      <header class="diagnostic-header">
+        <h2 id="reading-title">Detector reading</h2>
+        <span class="mode" id="mode">Starting</span>
+      </header>
+      <p id="reading" class="reading">Quiet</p>
+      <dl class="facts">
+        <div><dt>Fast signal</dt><dd id="fast">None</dd></div>
+        <div><dt>Help strength</dt><dd id="strength">0%</dd></div>
+      </dl>
+      <meter id="reaction" min="0" max="1" value="0" aria-label="Help strength"></meter>
+      <h3>Model probabilities</h3>
+      <ul id="probabilities" class="probabilities"></ul>
+      <p id="load-error" class="note" role="status" hidden></p>
+      <details class="features">
+        <summary>Inspect the 43 inputs</summary>
+        <dl id="features"></dl>
+      </details>
+    </section>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

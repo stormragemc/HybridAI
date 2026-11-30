@@ -1,0 +1,33 @@
+name: Firelens checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: node benchmark/native-extension.mjs
+      - name: Replay detector benchmarks
+        run: |
+          npm --prefix detector run bench:offline --silent > "$RUNNER_TEMP/detector-offline.json"
+          npm --prefix detector run bench:browser --silent -- --local-only > "$RUNNER_TEMP/detector-browser.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: detector-replay
+          path: ${{ runner.temp }}/detector-*.json

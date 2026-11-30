@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Friction research recorder</title>
+  <link rel="stylesheet" href="./popup.css">
+</head>
+<body>
+  <header>
+    <h1>Friction research recorder</h1>
+    <p id="status" role="status">Loading…</p>
+  </header>
+  <form id="start" hidden>
+    <label for="site">Site code</label>
+    <input id="site" name="site" required maxlength="28" pattern="[A-Za-z0-9][A-Za-z0-9_-]{0,27}" placeholder="IKEA" autocomplete="off">
+    <label for="task">Task code</label>
+    <input id="task" name="task" required maxlength="28" pattern="[A-Za-z0-9][A-Za-z0-9_-]{0,27}" placeholder="A01" autocomplete="off">
+    <p class="note">Use codes you can share. Capture applies to this tab and starting site.</p>
+    <button type="submit" class="primary">Start run</button>
+  </form>
+  <section id="active" hidden aria-label="Active run">
+    <dl>
+      <div><dt>Elapsed</dt><dd id="elapsed">0:00</dd></div>
+      <div><dt>Samples saved</dt><dd id="samples">0</dd></div>
+      <div><dt>Help marks</dt><dd id="marks">0</dd></div>
+    </dl>
+    <div class="actions">
+      <button type="button" data-marker="need-help">Need help</button>
+      <button type="button" data-marker="recovered">Recovered</button>
+      <button type="button" data-marker="audio-sync">Audio sync</button>
+    </div>
+    <p class="note" id="sync-note"></p>
+    <details>
+      <summary>Live detector comparison</summary>
+      <p class="note" id="detector"></p>
+      <p class="note">Keep this closed while testing if you want to label independently.</p>
+    </details>
+    <form id="finish">
+      <label for="label">Did you want help?</label>
+      <select id="label" required>
+        <option value="">Choose one</option>
+        <option value="no-help">Never needed help</option>
+        <option value="marked">Needed help and marked it</option>
+        <option value="unreviewed">Review with audio</option>
+      </select>
+      <label for="outcome">Task outcome</label>
+      <select id="outcome" required>
+        <option value="">Choose one</option>
+        <option value="completed">Completed</option>
+        <option value="stopped">Stopped early</option>
+      </select>
+      <button type="submit" class="primary">Save and stop</button>
+    </form>
+  </section>
+  <p id="error" role="alert" hidden></p>
+  <footer><button id="export" type="button" hidden>Export saved runs</button></footer>
+  <script type="module" src="./popup.js"></script>
+</body>
+</html>

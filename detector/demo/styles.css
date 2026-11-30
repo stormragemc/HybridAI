@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #18212e;
+  background: #eef2f7;
+  --ink: #18212e;
+  --muted: #47586d;
+  --blue: #174c8f;
+  --line: #d4dde8;
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 1140px; padding: 34px 32px; }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+.brand { color: var(--ink); font-size: 1.32rem; font-weight: 740; text-decoration: none; letter-spacing: -.02em; }
+.masthead p { margin: 8px 0 0; color: var(--muted); }
+main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr); gap: 22px; align-items: start; }
+.workbench, .diagnostics { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.workspace, .diagnostics { padding: 28px; }
+h1, h2, h3 { margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.65rem); letter-spacing: -.045em; }
+h2 { font-size: 1.22rem; }
+h3 { font-size: .9rem; margin: 24px 0 10px; }
+p { line-height: 1.55; }
+.intro { color: var(--muted); margin: 13px 0 30px; max-width: 38ch; }
+form label { font-weight: 650; display: block; margin-bottom: 8px; }
+select { width: 100%; max-width: 345px; min-height: 45px; color: var(--ink); font: inherit; border: 1px solid #8d9eb3; border-radius: 8px; background: #fff; padding: 8px 12px; }
+select[data-highlighted] { outline: 3px solid #c47525; outline-offset: 4px; }
+.note, .mode { font-size: .86rem; color: var(--muted); }
+.note { margin: 10px 0 18px; }
+.actions, .samples { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+button { cursor: pointer; font: inherit; font-weight: 630; border-radius: 8px; padding: 9px 13px; min-height: 42px; }
+button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid #c47525; outline-offset: 4px; }
+.primary { background: var(--blue); border: 1px solid var(--blue); color: #fff; }
+.primary[aria-disabled="true"] { background: #dae1ea; border-color: #c6d1df; color: #46566c; cursor: not-allowed; }
+.secondary { border: 1px solid var(--line); background: #fff; color: var(--blue); }
+.secondary:hover { background: #eff5fe; }
+.plain { color: var(--blue); background: transparent; border: 0; }
+.task-status { min-height: 25px; margin-top: 14px; color: var(--muted); }
+.hint { margin-top: 14px; padding: 14px; background: #fff5e4; border-left: 3px solid #c47525; border-radius: 0 6px 6px 0; }
+.hint p { margin: 0 0 8px; }
+.try { padding: 18px 28px; border-top: 1px solid var(--line); }
+summary { cursor: pointer; color: var(--blue); font-weight: 650; }
+.try p { color: var(--muted); font-size: .9rem; margin: 9px 0; }
+.samples button { min-height: 34px; font-size: .84rem; padding: 6px 9px; }
+.diagnostic-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+.reading { font-size: 2rem; font-weight: 750; letter-spacing: -.04em; margin: 14px 0 10px; }
+.facts { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
+dt { color: var(--muted); }
+dd { margin: 2px 0 0; font-weight: 650; }
+meter, progress { appearance: none; width: 100%; height: 7px; border: 0; color: var(--blue); accent-color: var(--blue); }
+meter::-webkit-meter-bar, progress::-webkit-progress-bar { background: #e7eef6; border: none; border-radius: 5px; }
+meter::-webkit-meter-optimum-value, progress::-webkit-progress-value { background: #2461a5; border-radius: 5px; }
+.probabilities { list-style: none; padding: 0; margin: 0; }
+.probabilities li { display: grid; grid-template-columns: 88px 1fr 38px; gap: 10px; align-items: center; margin: 8px 0; font-size: .87rem; }
+.probabilities output { text-align: right; font-variant-numeric: tabular-nums; }
+.features { margin-top: 24px; }
+.features dl { max-height: 260px; overflow: auto; }
+.features dl div { display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #e5ebf2; padding: 4px 0; font-size: .82rem; }
+@media (max-width: 730px) {
+  body { padding: 20px 16px; }
+  .masthead { margin-bottom: 24px; align-items: start; }
+  .masthead button { flex: 0 0 auto; padding: 7px; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  .workspace, .diagnostics { padding: 20px; }
+  .try { padding: 16px 20px; }
+}

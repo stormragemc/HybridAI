@@ -1,0 +1,79 @@
+{
+  "simulatedProvider": false,
+  "directBrowserNavigation": true,
+  "base": "0c434b342aec555848ac100c14a21747fb18d672",
+  "chromium": "151.0.7922.34",
+  "summary": {
+    "legacy": {
+      "reachedPage": 0,
+      "completed": 0,
+      "intended": 1,
+      "firstCorrectCueMedianMs": null,
+      "modelCalls": 0,
+      "promptCharacters": 0,
+      "screenshotBytes": 0
+    },
+    "refined": {
+      "reachedPage": 1,
+      "completed": 1,
+      "intended": 1,
+      "firstCorrectCueMedianMs": 2234,
+      "modelCalls": 2,
+      "promptCharacters": 5531,
+      "screenshotBytes": 0
+    }
+  },
+  "trials": [
+    {
+      "trial": "youtube",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 0,
+      "promptCharacters": 0,
+      "screenshotBytes": 0,
+      "steps": [],
+      "transcriptResponses": [],
+      "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+      "environmentBlocker": "page.evaluate: TypeError: Failed to set the 'innerHTML' property on 'ShadowRoot': This document requires 'TrustedHTML' assignment.",
+      "wallMs": 3450
+    },
+    {
+      "trial": "youtube",
+      "variant": "refined",
+      "completed": true,
+      "modelCalls": 2,
+      "promptCharacters": 5531,
+      "screenshotBytes": 0,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "more",
+          "targetRole": "button",
+          "msFromPreviousAction": 2234,
+          "modelAndRenderMs": 2062,
+          "throttleMs": 4957,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true,
+          "localVerification": true
+        },
+        {
+          "action": "scroll",
+          "source": "in_cloud",
+          "target": "Show transcript",
+          "targetRole": "button",
+          "msFromPreviousAction": 1778,
+          "modelAndRenderMs": 1336,
+          "throttleMs": 10386,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true,
+          "localVerification": false
+        }
+      ],
+      "transcriptResponses": [],
+      "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+      "firstCorrectCueMs": 2234,
+      "wallMs": 24381
+    }
+  ]
+}

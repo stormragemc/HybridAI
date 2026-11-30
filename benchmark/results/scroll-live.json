@@ -1,0 +1,412 @@
+{
+  "simulatedProvider": false,
+  "directBrowserNavigation": true,
+  "base": "0c434b342aec555848ac100c14a21747fb18d672",
+  "chromium": "151.0.7922.34",
+  "summary": {
+    "legacy": {
+      "reachedPage": 5,
+      "completed": 1,
+      "intended": 7,
+      "firstCorrectCueMedianMs": 3698,
+      "modelCalls": 5,
+      "promptCharacters": 10404,
+      "screenshotBytes": 607812
+    },
+    "refined": {
+      "reachedPage": 7,
+      "completed": 6,
+      "intended": 7,
+      "firstCorrectCueMedianMs": 1378,
+      "modelCalls": 12,
+      "promptCharacters": 22859,
+      "screenshotBytes": 0
+    }
+  },
+  "trials": [
+    {
+      "trial": "youtube",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 0,
+      "promptCharacters": 0,
+      "screenshotBytes": 0,
+      "steps": [],
+      "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+      "environmentBlocker": "page.evaluate: TypeError: Failed to set the 'innerHTML' property on 'ShadowRoot': This document requires 'TrustedHTML' assignment.",
+      "wallMs": 2992
+    },
+    {
+      "trial": "youtube",
+      "variant": "refined",
+      "completed": false,
+      "modelCalls": 4,
+      "promptCharacters": 9762,
+      "screenshotBytes": 0,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "more",
+          "targetRole": "button",
+          "msFromPreviousAction": 1851,
+          "modelAndRenderMs": 1721,
+          "throttleMs": 6354,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true,
+          "localVerification": true
+        },
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Show transcript",
+          "targetRole": "button",
+          "msFromPreviousAction": 1422,
+          "modelAndRenderMs": 1160,
+          "throttleMs": 10965,
+          "outcome": "wrong or missing actionable highlight",
+          "availableControls": 1,
+          "hud": "Click the 'Show transcript' button."
+        },
+        {
+          "action": "scroll",
+          "source": "in_cloud",
+          "target": "",
+          "targetRole": null,
+          "msFromPreviousAction": 1569,
+          "modelAndRenderMs": 1506,
+          "throttleMs": 11545,
+          "outcome": "followed scroll cue"
+        },
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Show less",
+          "targetRole": "button",
+          "msFromPreviousAction": 1267,
+          "modelAndRenderMs": 1220,
+          "throttleMs": 11416,
+          "outcome": "wrong or missing actionable highlight",
+          "availableControls": 1,
+          "hud": "Checking page…"
+        }
+      ],
+      "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+      "firstCorrectCueMs": 1851,
+      "wallMs": 49446
+    },
+    {
+      "trial": "youtube-search",
+      "variant": "refined",
+      "completed": true,
+      "modelCalls": 2,
+      "promptCharacters": 693,
+      "screenshotBytes": 0,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Search",
+          "targetRole": "button",
+          "msFromPreviousAction": 1136,
+          "modelAndRenderMs": 1122,
+          "throttleMs": 10474,
+          "outcome": "wrong or missing actionable highlight",
+          "availableControls": 1,
+          "hud": "Click the Search button to focus the search box."
+        },
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Search",
+          "targetRole": "combobox",
+          "msFromPreviousAction": 1328,
+          "modelAndRenderMs": 1323,
+          "throttleMs": 11771,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true,
+          "localVerification": true
+        }
+      ],
+      "url": "https://www.youtube.com/",
+      "firstCorrectCueMs": 1328,
+      "wallMs": 26186
+    },
+    {
+      "trial": "youtube-search",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 0,
+      "promptCharacters": 0,
+      "screenshotBytes": 0,
+      "steps": [],
+      "url": "https://www.youtube.com/",
+      "environmentBlocker": "page.evaluate: TypeError: Failed to set the 'innerHTML' property on 'ShadowRoot': This document requires 'TrustedHTML' assignment.",
+      "wallMs": 1295
+    },
+    {
+      "trial": "tabs",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 1,
+      "promptCharacters": 1821,
+      "screenshotBytes": 115224,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Carl Andersen",
+          "targetRole": null,
+          "msFromPreviousAction": 1878,
+          "modelAndRenderMs": 1838,
+          "throttleMs": 9713,
+          "outcome": "wrong or missing actionable highlight",
+          "availableControls": 1,
+          "hud": "Step 1 · Carl Andersen"
+        }
+      ],
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/",
+      "wallMs": 11874
+    },
+    {
+      "trial": "tabs",
+      "variant": "refined",
+      "completed": true,
+      "modelCalls": 1,
+      "promptCharacters": 2110,
+      "screenshotBytes": 0,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Carl Andersen",
+          "targetRole": "tab",
+          "msFromPreviousAction": 1308,
+          "modelAndRenderMs": 1293,
+          "throttleMs": 10881,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true,
+          "localVerification": true
+        }
+      ],
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/",
+      "firstCorrectCueMs": 1308,
+      "wallMs": 12703
+    },
+    {
+      "trial": "dialog",
+      "variant": "refined",
+      "completed": true,
+      "modelCalls": 1,
+      "promptCharacters": 1740,
+      "screenshotBytes": 0,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Add Delivery Address",
+          "targetRole": "button",
+          "msFromPreviousAction": 1482,
+          "modelAndRenderMs": 1469,
+          "throttleMs": 11095,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true,
+          "localVerification": true
+        }
+      ],
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/",
+      "firstCorrectCueMs": 1482,
+      "wallMs": 13017
+    },
+    {
+      "trial": "dialog",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 1,
+      "promptCharacters": 1602,
+      "screenshotBytes": 106062,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Add Delivery Address",
+          "targetRole": null,
+          "msFromPreviousAction": 1964,
+          "modelAndRenderMs": 1923,
+          "throttleMs": 10953,
+          "outcome": "wrong or missing actionable highlight",
+          "availableControls": 1,
+          "hud": "Step 1 · Add Delivery Address"
+        }
+      ],
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/",
+      "wallMs": 13200
+    },
+    {
+      "trial": "python",
+      "variant": "legacy",
+      "completed": true,
+      "modelCalls": 1,
+      "promptCharacters": 1394,
+      "screenshotBytes": 162906,
+      "steps": [
+        {
+          "action": "scroll",
+          "source": "in_cloud",
+          "target": "More Control Flow Tools",
+          "targetRole": null,
+          "msFromPreviousAction": 3698,
+          "modelAndRenderMs": 3657,
+          "throttleMs": 10784,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true
+        }
+      ],
+      "url": "https://docs.python.org/3/tutorial/index.html",
+      "firstCorrectCueMs": 3698,
+      "wallMs": 14945
+    },
+    {
+      "trial": "python",
+      "variant": "refined",
+      "completed": true,
+      "modelCalls": 1,
+      "promptCharacters": 2254,
+      "screenshotBytes": 0,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "4. More Control Flow Tools",
+          "targetRole": "link",
+          "msFromPreviousAction": 1109,
+          "modelAndRenderMs": 1064,
+          "throttleMs": 8817,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true
+        }
+      ],
+      "url": "https://docs.python.org/3/tutorial/index.html",
+      "firstCorrectCueMs": 1109,
+      "wallMs": 10345
+    },
+    {
+      "trial": "mdn",
+      "variant": "refined",
+      "completed": true,
+      "modelCalls": 2,
+      "promptCharacters": 4169,
+      "screenshotBytes": 0,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Grammar and types",
+          "targetRole": "link",
+          "msFromPreviousAction": 3903,
+          "modelAndRenderMs": 3829,
+          "throttleMs": 11292,
+          "outcome": "wrong or missing actionable highlight",
+          "availableControls": 2,
+          "hud": "Click on the 'Grammar and types' link to open the chapter."
+        },
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Grammar and types",
+          "targetRole": "link",
+          "msFromPreviousAction": 3546,
+          "modelAndRenderMs": 3515,
+          "throttleMs": 9071,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true
+        }
+      ],
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "firstCorrectCueMs": 3546,
+      "wallMs": 28328
+    },
+    {
+      "trial": "mdn",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 1,
+      "promptCharacters": 3788,
+      "screenshotBytes": 108396,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Grammar and types",
+          "targetRole": null,
+          "msFromPreviousAction": 31123,
+          "modelAndRenderMs": 31071,
+          "throttleMs": 8838,
+          "outcome": "wrong or missing actionable highlight",
+          "availableControls": 2,
+          "hud": "Step 1 · Grammar and types"
+        }
+      ],
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "wallMs": 40242
+    },
+    {
+      "trial": "clarify",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 1,
+      "promptCharacters": 1799,
+      "screenshotBytes": 115224,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Carl Andersen",
+          "targetRole": null,
+          "msFromPreviousAction": 2182,
+          "modelAndRenderMs": 2146,
+          "throttleMs": 0,
+          "outcome": "assumed unspecified goal"
+        }
+      ],
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/",
+      "wallMs": 2400
+    },
+    {
+      "trial": "clarify",
+      "variant": "refined",
+      "completed": true,
+      "modelCalls": 1,
+      "promptCharacters": 2131,
+      "screenshotBytes": 0,
+      "steps": [
+        {
+          "action": "clarify",
+          "source": "local clarification",
+          "target": "",
+          "targetRole": null,
+          "msFromPreviousAction": 17,
+          "modelAndRenderMs": 3,
+          "throttleMs": 0,
+          "outcome": "useful clarification"
+        },
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Carl Andersen",
+          "targetRole": "tab",
+          "msFromPreviousAction": 1378,
+          "modelAndRenderMs": 1373,
+          "throttleMs": 10619,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true,
+          "localVerification": true
+        }
+      ],
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/",
+      "clarified": true,
+      "firstCorrectCueMs": 1378,
+      "wallMs": 12499
+    }
+  ]
+}

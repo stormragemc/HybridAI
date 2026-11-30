@@ -1,0 +1,1165 @@
+{
+  "evidence": "Prelabelled browser scenarios, no human participants",
+  "chromium": "158.0.8127.0",
+  "planned": 16,
+  "recorded": 16,
+  "activeSamples": 405,
+  "policy": {
+    "ruleThreshold": 0.85,
+    "modelThreshold": 0.65,
+    "modelHoldMs": 500,
+    "matchEarlyMs": 2000,
+    "matchLateMs": 10000
+  },
+  "uniqueRuns": 16,
+  "scoredRuns": 16,
+  "unscoredRuns": 0,
+  "missingFeatureRuns": 0,
+  "comparisons": {
+    "rules": {
+      "matched": 0,
+      "missed": 7,
+      "unwanted": 0,
+      "hours": 0.029391388888888887,
+      "recall": 0,
+      "precision": null,
+      "unwantedOffersPerHour": 0,
+      "medianLeadOrDelayMs": null,
+      "p95LeadOrDelayMs": null
+    },
+    "v1": {
+      "matched": 0,
+      "missed": 7,
+      "unwanted": 10,
+      "hours": 0.029391388888888887,
+      "recall": 0,
+      "precision": 0,
+      "unwantedOffersPerHour": 340.2357077375271,
+      "medianLeadOrDelayMs": null,
+      "p95LeadOrDelayMs": null
+    },
+    "v2": {
+      "matched": 1,
+      "missed": 6,
+      "unwanted": 0,
+      "hours": 0.029391388888888887,
+      "recall": 0.14285714285714285,
+      "precision": 1,
+      "unwantedOffersPerHour": 0,
+      "medianLeadOrDelayMs": 2829,
+      "p95LeadOrDelayMs": 2829
+    },
+    "v3": {
+      "matched": 5,
+      "missed": 2,
+      "unwanted": 1,
+      "hours": 0.029391388888888887,
+      "recall": 0.7142857142857143,
+      "precision": 0.8333333333333334,
+      "unwantedOffersPerHour": 34.02357077375271,
+      "medianLeadOrDelayMs": 2198,
+      "p95LeadOrDelayMs": 2829
+    }
+  },
+  "confidence": null,
+  "rows": [
+    {
+      "id": "pilot-H01",
+      "participant": "scripted-pilot",
+      "site": "PYDOC",
+      "outcome": "completed",
+      "exposureMs": 8711,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v3": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-H02",
+      "participant": "scripted-pilot",
+      "site": "PYDOC",
+      "outcome": "completed",
+      "exposureMs": 9768,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v3": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-H03",
+      "participant": "scripted-pilot",
+      "site": "PYDOC",
+      "outcome": "not-completed",
+      "exposureMs": 11082,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v3": {
+          "candidates": 1,
+          "matched": 1,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": [
+            2493
+          ]
+        }
+      }
+    },
+    {
+      "id": "pilot-H04",
+      "participant": "scripted-pilot",
+      "site": "PYDOC",
+      "outcome": "not-completed",
+      "exposureMs": 9232,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 1,
+          "matched": 1,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": [
+            2829
+          ]
+        },
+        "v3": {
+          "candidates": 1,
+          "matched": 1,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": [
+            2829
+          ]
+        }
+      }
+    },
+    {
+      "id": "pilot-H05",
+      "participant": "scripted-pilot",
+      "site": "PYDOC",
+      "outcome": "completed",
+      "exposureMs": 9763,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v3": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-H06",
+      "participant": "scripted-pilot",
+      "site": "MDN",
+      "outcome": "completed",
+      "exposureMs": 7908,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v3": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-H07",
+      "participant": "scripted-pilot",
+      "site": "MDN",
+      "outcome": "completed",
+      "exposureMs": 7391,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v3": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-H08",
+      "participant": "scripted-pilot",
+      "site": "MDN",
+      "outcome": "not-completed",
+      "exposureMs": 8439,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v3": {
+          "candidates": 1,
+          "matched": 1,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": [
+            2198
+          ]
+        }
+      }
+    },
+    {
+      "id": "pilot-H09",
+      "participant": "scripted-pilot",
+      "site": "MDN",
+      "outcome": "not-completed",
+      "exposureMs": 4223,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v3": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-H10",
+      "participant": "scripted-pilot",
+      "site": "W3C",
+      "outcome": "completed",
+      "exposureMs": 3694,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v3": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-H11",
+      "participant": "scripted-pilot",
+      "site": "W3C",
+      "outcome": "completed",
+      "exposureMs": 4222,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 1,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 1,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v3": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-H12",
+      "participant": "scripted-pilot",
+      "site": "W3C",
+      "outcome": "not-completed",
+      "exposureMs": 3694,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v3": {
+          "candidates": 1,
+          "matched": 1,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": [
+            1452
+          ]
+        }
+      }
+    },
+    {
+      "id": "pilot-H13",
+      "participant": "scripted-pilot",
+      "site": "W3C",
+      "outcome": "not-completed",
+      "exposureMs": 4223,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v3": {
+          "candidates": 1,
+          "matched": 1,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": [
+            1514
+          ]
+        }
+      }
+    },
+    {
+      "id": "pilot-H14",
+      "participant": "scripted-pilot",
+      "site": "W3C",
+      "outcome": "completed",
+      "exposureMs": 5014,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v3": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-H15",
+      "participant": "scripted-pilot",
+      "site": "W3C",
+      "outcome": "completed",
+      "exposureMs": 4230,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v3": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 0,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    },
+    {
+      "id": "pilot-H16",
+      "participant": "scripted-pilot",
+      "site": "W3C",
+      "outcome": "not-completed",
+      "exposureMs": 4215,
+      "scores": {
+        "rules": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v1": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v2": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        },
+        "v3": {
+          "candidates": 0,
+          "matched": 0,
+          "missed": 1,
+          "unmatched": 0,
+          "leadOrDelayMs": []
+        }
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "task": "H01",
+      "site": "PYDOC",
+      "description": "Open the tutorial introduction and return to the index",
+      "expected": "quiet",
+      "start": "https://docs.python.org/3/tutorial/index.html",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "loop",
+          "t": 6945
+        },
+        {
+          "type": "read",
+          "t": 7938
+        }
+      ],
+      "elapsedMs": 9368,
+      "samples": 36,
+      "documents": 3,
+      "marks": []
+    },
+    {
+      "task": "H02",
+      "site": "PYDOC",
+      "description": "Deliberately compare the introduction and control-flow pages",
+      "expected": "quiet",
+      "start": "https://docs.python.org/3/tutorial/index.html",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "loop",
+          "t": 7028
+        },
+        {
+          "type": "loop",
+          "t": 8262
+        },
+        {
+          "type": "read",
+          "t": 9405
+        }
+      ],
+      "elapsedMs": 10905,
+      "samples": 42,
+      "documents": 5,
+      "marks": []
+    },
+    {
+      "task": "H03",
+      "site": "PYDOC",
+      "description": "Keep returning to the same tutorial section while lost",
+      "expected": "help",
+      "start": "https://docs.python.org/3/tutorial/index.html",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "loop",
+          "t": 7114
+        },
+        {
+          "type": "mark",
+          "t": 7529
+        },
+        {
+          "type": "loop",
+          "t": 9823
+        },
+        {
+          "type": "read",
+          "t": 11105
+        }
+      ],
+      "elapsedMs": 12677,
+      "samples": 49,
+      "documents": 7,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 7529
+        }
+      ]
+    },
+    {
+      "task": "H04",
+      "site": "PYDOC",
+      "description": "Revisit the flow chapter several times without finding a next step",
+      "expected": "help",
+      "start": "https://docs.python.org/3/tutorial/index.html",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "loop",
+          "t": 6950
+        },
+        {
+          "type": "mark",
+          "t": 7260
+        },
+        {
+          "type": "loop",
+          "t": 9783
+        },
+        {
+          "type": "read",
+          "t": 10639
+        }
+      ],
+      "elapsedMs": 11999,
+      "samples": 44,
+      "documents": 9,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 7260
+        }
+      ]
+    },
+    {
+      "task": "H05",
+      "site": "PYDOC",
+      "description": "Intentionally compare the same chapter against the index several times",
+      "expected": "quiet",
+      "start": "https://docs.python.org/3/tutorial/index.html",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "loop",
+          "t": 8606
+        },
+        {
+          "type": "read",
+          "t": 9601
+        }
+      ],
+      "elapsedMs": 11032,
+      "samples": 44,
+      "documents": 7,
+      "marks": []
+    },
+    {
+      "task": "H06",
+      "site": "MDN",
+      "description": "Read a guide chapter, then return to the guide",
+      "expected": "quiet",
+      "start": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "loop",
+          "t": 5755
+        },
+        {
+          "type": "read",
+          "t": 6903
+        }
+      ],
+      "elapsedMs": 8403,
+      "samples": 33,
+      "documents": 3,
+      "marks": []
+    },
+    {
+      "task": "H07",
+      "site": "MDN",
+      "description": "Intentionally navigate from the guide to a different topic",
+      "expected": "quiet",
+      "start": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "link",
+          "t": 4920
+        },
+        {
+          "type": "read",
+          "t": 6234
+        }
+      ],
+      "elapsedMs": 7819,
+      "samples": 30,
+      "documents": 2,
+      "marks": []
+    },
+    {
+      "task": "H08",
+      "site": "MDN",
+      "description": "Keep returning to the same grammar chapter while searching for a detail",
+      "expected": "help",
+      "start": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "loop",
+          "t": 5567
+        },
+        {
+          "type": "mark",
+          "t": 5877
+        },
+        {
+          "type": "loop",
+          "t": 7763
+        },
+        {
+          "type": "read",
+          "t": 8628
+        }
+      ],
+      "elapsedMs": 9989,
+      "samples": 39,
+      "documents": 7,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 5877
+        }
+      ]
+    },
+    {
+      "task": "H09",
+      "site": "MDN",
+      "description": "Search the guide for a detail with little visible interaction",
+      "expected": "help",
+      "start": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "find",
+          "t": 90,
+          "found": false
+        },
+        {
+          "type": "read",
+          "t": 1095
+        },
+        {
+          "type": "mark",
+          "t": 1440
+        },
+        {
+          "type": "find",
+          "t": 1790,
+          "found": false
+        },
+        {
+          "type": "read",
+          "t": 2796
+        },
+        {
+          "type": "find",
+          "t": 3147,
+          "found": false
+        }
+      ],
+      "elapsedMs": 4578,
+      "samples": 17,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 1440
+        }
+      ]
+    },
+    {
+      "task": "H10",
+      "site": "W3C",
+      "description": "Choose specific tabs deliberately in a manual activation widget",
+      "expected": "quiet",
+      "start": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "focus",
+          "t": 57
+        },
+        {
+          "type": "keys",
+          "t": 876
+        },
+        {
+          "type": "keys",
+          "t": 1712
+        },
+        {
+          "type": "keys",
+          "t": 2531
+        }
+      ],
+      "elapsedMs": 4031,
+      "samples": 15,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "H11",
+      "site": "W3C",
+      "description": "Reverse the focus direction once before choosing a tab",
+      "expected": "quiet",
+      "start": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "focus",
+          "t": 84
+        },
+        {
+          "type": "keys",
+          "t": 1515
+        },
+        {
+          "type": "read",
+          "t": 2788
+        }
+      ],
+      "elapsedMs": 4358,
+      "samples": 17,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "H12",
+      "site": "W3C",
+      "description": "Cycle backward through the focus ring without activating anything",
+      "expected": "help",
+      "start": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "focus",
+          "t": 90
+        },
+        {
+          "type": "keys",
+          "t": 996
+        },
+        {
+          "type": "mark",
+          "t": 1307
+        },
+        {
+          "type": "keys",
+          "t": 2652
+        }
+      ],
+      "elapsedMs": 4012,
+      "samples": 15,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 1307
+        }
+      ]
+    },
+    {
+      "task": "H13",
+      "site": "W3C",
+      "description": "Keep cycling and reversing among tab labels without opening them",
+      "expected": "help",
+      "start": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "focus",
+          "t": 61
+        },
+        {
+          "type": "keys",
+          "t": 1139
+        },
+        {
+          "type": "mark",
+          "t": 1484
+        },
+        {
+          "type": "keys",
+          "t": 3112
+        }
+      ],
+      "elapsedMs": 4542,
+      "samples": 17,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 1484
+        }
+      ]
+    },
+    {
+      "task": "H14",
+      "site": "W3C",
+      "description": "Cycle through automatically activated tabs to compare panels",
+      "expected": "quiet",
+      "start": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-automatic/",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "focus",
+          "t": 124
+        },
+        {
+          "type": "keys",
+          "t": 2694
+        },
+        {
+          "type": "read",
+          "t": 3829
+        }
+      ],
+      "elapsedMs": 5330,
+      "samples": 20,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "H15",
+      "site": "W3C",
+      "description": "Choose first and last panels with Home and End",
+      "expected": "quiet",
+      "start": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-automatic/",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "focus",
+          "t": 127
+        },
+        {
+          "type": "keys",
+          "t": 1559
+        },
+        {
+          "type": "read",
+          "t": 2833
+        }
+      ],
+      "elapsedMs": 4403,
+      "samples": 17,
+      "documents": 1,
+      "marks": []
+    },
+    {
+      "task": "H16",
+      "site": "W3C",
+      "description": "Look for wording that is absent even though the tabs work",
+      "expected": "help",
+      "start": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-automatic/",
+      "transport": "fresh public HTML via HTTPS",
+      "actions": [
+        {
+          "type": "focus",
+          "t": 142
+        },
+        {
+          "type": "keys",
+          "t": 755
+        },
+        {
+          "type": "find",
+          "t": 1069,
+          "found": false
+        },
+        {
+          "type": "mark",
+          "t": 1380
+        },
+        {
+          "type": "keys",
+          "t": 1987
+        },
+        {
+          "type": "read",
+          "t": 2842
+        },
+        {
+          "type": "find",
+          "t": 3155,
+          "found": false
+        }
+      ],
+      "elapsedMs": 4516,
+      "samples": 17,
+      "documents": 1,
+      "marks": [
+        {
+          "type": "need-help",
+          "t": 1380
+        }
+      ]
+    }
+  ]
+}

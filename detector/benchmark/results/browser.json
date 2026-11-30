@@ -1,0 +1,2177 @@
+{
+  "evidence": "scripted browser checks",
+  "hardware": {
+    "platform": "linux",
+    "arch": "x64",
+    "kernel": "6.18.57",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "availableParallelism": 9,
+    "chromium": "158.0.8127.0",
+    "node": "v24.22.3",
+    "viewport": [
+      1200,
+      850
+    ]
+  },
+  "browserCases": 18,
+  "counts": {
+    "v1": {
+      "misses": [
+        "Lab · repeated dialog cycling without exit",
+        "Lab · three unresponsive horizontal drags"
+      ],
+      "falseOffers": [
+        "W3C · deliberate tab comparison",
+        "Wikipedia · deliberate editing",
+        "Lab · normal dialog navigation and dismissal",
+        "Lab · related loading finishes"
+      ]
+    },
+    "v2": {
+      "misses": [],
+      "falseOffers": []
+    }
+  },
+  "observations": [
+    {
+      "case": "IKEA · double-check a control",
+      "expected": "quiet",
+      "v1": {
+        "class": "waiting",
+        "modelHelp": 0.129,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.129,
+        "reaction": 0
+      },
+      "v2": {
+        "class": "none",
+        "modelHelp": 0.003,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.003,
+        "reaction": 0
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 2,
+          "tabBackward": 1,
+          "widgetArrows": 0,
+          "focusRevisits": 1,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 0
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 0,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 0,
+          "revisits": 0,
+          "backtracks": 0
+        },
+        "pointer": {
+          "mousePresses": 0,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "none",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 0
+      }
+    },
+    {
+      "case": "W3C · deliberate tab comparison",
+      "expected": "quiet",
+      "v1": {
+        "class": "blocked",
+        "modelHelp": 0.988,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": true,
+        "score": 0.988,
+        "reaction": 0.963
+      },
+      "v2": {
+        "class": "none",
+        "modelHelp": 0.002,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.002,
+        "reaction": 0
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 1,
+          "tabBackward": 1,
+          "widgetArrows": 4,
+          "focusRevisits": 0,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 4,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 0
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 0,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 4,
+          "revisits": 2,
+          "backtracks": 2
+        },
+        "pointer": {
+          "mousePresses": 0,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "no-response",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 0
+      }
+    },
+    {
+      "case": "Wikipedia · deliberate editing",
+      "expected": "quiet",
+      "v1": {
+        "class": "blocked",
+        "modelHelp": 0.979,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": true,
+        "score": 0.979,
+        "reaction": 0.999
+      },
+      "v2": {
+        "class": "none",
+        "modelHelp": 0.001,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.001,
+        "reaction": 0
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 0,
+          "tabBackward": 0,
+          "widgetArrows": 0,
+          "focusRevisits": 0,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 0
+        },
+        "edits": {
+          "insertions": 13,
+          "deletions": 1,
+          "pastes": 1,
+          "undo": 1,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 0,
+          "revisits": 0,
+          "backtracks": 0
+        },
+        "pointer": {
+          "mousePresses": 1,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "no-response",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 0
+      }
+    },
+    {
+      "case": "IRCC · keyboard after intentional backtrack",
+      "expected": "quiet",
+      "v1": {
+        "class": "waiting",
+        "modelHelp": 0.37,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.37,
+        "reaction": 0.161
+      },
+      "v2": {
+        "class": "none",
+        "modelHelp": 0.044,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.044,
+        "reaction": 0
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 2,
+          "tabBackward": 0,
+          "widgetArrows": 0,
+          "focusRevisits": 0,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 0
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 0,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 0,
+          "revisits": 0,
+          "backtracks": 0
+        },
+        "pointer": {
+          "mousePresses": 0,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "none",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 0
+      }
+    },
+    {
+      "case": "Lab · normal dialog navigation and dismissal",
+      "expected": "quiet",
+      "v1": {
+        "class": "blocked",
+        "modelHelp": 0.978,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": true,
+        "score": 0.978,
+        "reaction": 0.963
+      },
+      "v2": {
+        "class": "none",
+        "modelHelp": 0.006,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.006,
+        "reaction": 0
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 3,
+          "tabBackward": 1,
+          "widgetArrows": 0,
+          "focusRevisits": 2,
+          "dialogTabReturns": 1
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 1,
+          "escapeInWidget": 1,
+          "widgetClosesAfterEscape": 1,
+          "heldKeys": 0,
+          "formSubmits": 0
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 0,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 0,
+          "revisits": 0,
+          "backtracks": 0
+        },
+        "pointer": {
+          "mousePresses": 1,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "no-response",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 2
+      }
+    },
+    {
+      "case": "Lab · repeated dialog cycling without exit",
+      "expected": "help",
+      "v1": {
+        "class": "none",
+        "modelHelp": 0.053,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.053,
+        "reaction": 0
+      },
+      "v2": {
+        "class": "confused",
+        "modelHelp": 0.997,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": true,
+        "score": 0.997,
+        "reaction": 1
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 10,
+          "tabBackward": 0,
+          "widgetArrows": 0,
+          "focusRevisits": 8,
+          "dialogTabReturns": 8
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 0
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 0,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 0,
+          "revisits": 0,
+          "backtracks": 0
+        },
+        "pointer": {
+          "mousePresses": 1,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "no-response",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 1
+      }
+    },
+    {
+      "case": "Lab · newline, submit and arrow",
+      "expected": "quiet",
+      "v1": {
+        "class": "none",
+        "modelHelp": 0.111,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.111,
+        "reaction": 0
+      },
+      "v2": {
+        "class": "none",
+        "modelHelp": 0,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0,
+        "reaction": 0
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 0,
+          "tabBackward": 0,
+          "widgetArrows": 1,
+          "focusRevisits": 0,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 1,
+          "enterSubmit": 1,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 1
+        },
+        "edits": {
+          "insertions": 1,
+          "deletions": 0,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 1,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 0,
+          "revisits": 0,
+          "backtracks": 0
+        },
+        "pointer": {
+          "mousePresses": 0,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "no-response",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 1
+      }
+    },
+    {
+      "case": "Lab · fixes validation and submits",
+      "expected": "quiet",
+      "v1": {
+        "class": "none",
+        "modelHelp": 0.236,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.236,
+        "reaction": 0
+      },
+      "v2": {
+        "class": "frustrated",
+        "modelHelp": 0.74,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0,
+        "reaction": 0
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 0,
+          "tabBackward": 0,
+          "widgetArrows": 0,
+          "focusRevisits": 0,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 1
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 0,
+          "pastes": 1,
+          "undo": 1,
+          "redo": 1,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 1,
+          "submittedAfterCorrection": 1,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 0,
+          "revisits": 0,
+          "backtracks": 0
+        },
+        "pointer": {
+          "mousePresses": 3,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "no-response",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 1
+      }
+    },
+    {
+      "case": "Lab · repeated validation failure",
+      "expected": "help",
+      "v1": {
+        "class": "frustrated",
+        "modelHelp": 0.975,
+        "fastKind": "rage",
+        "fast": 0.55,
+        "offerSignal": true,
+        "score": 0.975,
+        "reaction": 0.998
+      },
+      "v2": {
+        "class": "blocked",
+        "modelHelp": 0.999,
+        "fastKind": "rage",
+        "fast": 0.55,
+        "offerSignal": true,
+        "score": 0.999,
+        "reaction": 0.998
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 0,
+          "tabBackward": 0,
+          "widgetArrows": 0,
+          "focusRevisits": 0,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 0
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 1,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 0,
+          "revisits": 0,
+          "backtracks": 0
+        },
+        "pointer": {
+          "mousePresses": 3,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "validation",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 1,
+        "relatedChanges": 0,
+        "unrelatedChanges": 0
+      }
+    },
+    {
+      "case": "Lab · intentional comparison backtrack",
+      "expected": "quiet",
+      "v1": {
+        "class": "none",
+        "modelHelp": 0.266,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.266,
+        "reaction": 0
+      },
+      "v2": {
+        "class": "frustrated",
+        "modelHelp": 0.571,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.571,
+        "reaction": 0.517
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 0,
+          "tabBackward": 0,
+          "widgetArrows": 0,
+          "focusRevisits": 0,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 0
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 0,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 3,
+          "revisits": 1,
+          "backtracks": 1
+        },
+        "pointer": {
+          "mousePresses": 3,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "no-response",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 0
+      }
+    },
+    {
+      "case": "Lab · intentional URL backtrack",
+      "expected": "quiet",
+      "v1": {
+        "class": "none",
+        "modelHelp": 0.236,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.236,
+        "reaction": 0
+      },
+      "v2": {
+        "class": "none",
+        "modelHelp": 0.454,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.454,
+        "reaction": 0.356
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 0,
+          "tabBackward": 0,
+          "widgetArrows": 0,
+          "focusRevisits": 0,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 0
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 0,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 3,
+          "sectionChanges": 0,
+          "revisits": 1,
+          "backtracks": 1
+        },
+        "pointer": {
+          "mousePresses": 3,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "no-response",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 0
+      }
+    },
+    {
+      "case": "Lab · repeated URL loop without progress",
+      "expected": "help",
+      "v1": {
+        "class": "frustrated",
+        "modelHelp": 0.976,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": true,
+        "score": 0.976,
+        "reaction": 1
+      },
+      "v2": {
+        "class": "lost",
+        "modelHelp": 0.999,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": true,
+        "score": 0.999,
+        "reaction": 0.996
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 0,
+          "tabBackward": 0,
+          "widgetArrows": 0,
+          "focusRevisits": 0,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 0
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 0,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 8,
+          "sectionChanges": 0,
+          "revisits": 6,
+          "backtracks": 6
+        },
+        "pointer": {
+          "mousePresses": 8,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "no-response",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 0
+      }
+    },
+    {
+      "case": "Lab · working horizontal drag",
+      "expected": "quiet",
+      "v1": {
+        "class": "none",
+        "modelHelp": 0.016,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.016,
+        "reaction": 0
+      },
+      "v2": {
+        "class": "none",
+        "modelHelp": 0,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0,
+        "reaction": 0
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 0,
+          "tabBackward": 0,
+          "widgetArrows": 0,
+          "focusRevisits": 0,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 0
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 0,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 0,
+          "revisits": 0,
+          "backtracks": 0
+        },
+        "pointer": {
+          "mousePresses": 0,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 1,
+          "mouseDrags": 1,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 1,
+          "horizontalDragsWithScroll": 1,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 3
+        }
+      },
+      "response": {
+        "state": "none",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 0
+      }
+    },
+    {
+      "case": "Lab · three unresponsive horizontal drags",
+      "expected": "help",
+      "v1": {
+        "class": "none",
+        "modelHelp": 0.016,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.016,
+        "reaction": 0
+      },
+      "v2": {
+        "class": "frustrated",
+        "modelHelp": 0.999,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": true,
+        "score": 0.999,
+        "reaction": 0.979
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 0,
+          "tabBackward": 0,
+          "widgetArrows": 0,
+          "focusRevisits": 0,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 0
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 0,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 0,
+          "revisits": 0,
+          "backtracks": 0
+        },
+        "pointer": {
+          "mousePresses": 0,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 3,
+          "mouseDrags": 3,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 3,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 3,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "none",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 0
+      }
+    },
+    {
+      "case": "Lab · emulated touch, pen, held key and IME",
+      "expected": "quiet",
+      "v1": {
+        "class": "none",
+        "modelHelp": 0.19,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.19,
+        "reaction": 0
+      },
+      "v2": {
+        "class": "none",
+        "modelHelp": 0.478,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.478,
+        "reaction": 0.41
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 0,
+          "tabBackward": 0,
+          "widgetArrows": 2,
+          "focusRevisits": 0,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 1,
+          "formSubmits": 0
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 0,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 2,
+          "compositionEnds": 1,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 1,
+          "withoutRecentKey": 2,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 0,
+          "revisits": 0,
+          "backtracks": 0
+        },
+        "pointer": {
+          "mousePresses": 0,
+          "touchPresses": 1,
+          "penPresses": 1,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "no-response",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 0
+      }
+    },
+    {
+      "case": "Lab · retries during related loading",
+      "expected": "quiet",
+      "v1": {
+        "class": "frustrated",
+        "modelHelp": 0.999,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0,
+        "reaction": 0
+      },
+      "v2": {
+        "class": "waiting",
+        "modelHelp": 0,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0,
+        "reaction": 0
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 0,
+          "tabBackward": 0,
+          "widgetArrows": 0,
+          "focusRevisits": 0,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 3
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 0,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 0,
+          "revisits": 0,
+          "backtracks": 0
+        },
+        "pointer": {
+          "mousePresses": 3,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "loading",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 0
+      }
+    },
+    {
+      "case": "Lab · related loading finishes",
+      "expected": "quiet",
+      "v1": {
+        "class": "frustrated",
+        "modelHelp": 0.999,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": true,
+        "score": 0.999,
+        "reaction": 0.999
+      },
+      "v2": {
+        "class": "none",
+        "modelHelp": 0.474,
+        "fastKind": null,
+        "fast": 0,
+        "offerSignal": false,
+        "score": 0.474,
+        "reaction": 0.497
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 0,
+          "tabBackward": 0,
+          "widgetArrows": 0,
+          "focusRevisits": 0,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 3
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 0,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 0,
+          "revisits": 0,
+          "backtracks": 0
+        },
+        "pointer": {
+          "mousePresses": 3,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "changed",
+        "loadingStarts": 0,
+        "loadingEnds": 1,
+        "validation": 0,
+        "relatedChanges": 1,
+        "unrelatedChanges": 0
+      }
+    },
+    {
+      "case": "Lab · retries with unrelated activity",
+      "expected": "help",
+      "v1": {
+        "class": "frustrated",
+        "modelHelp": 0.994,
+        "fastKind": "rage",
+        "fast": 0.78,
+        "offerSignal": true,
+        "score": 0.994,
+        "reaction": 1
+      },
+      "v2": {
+        "class": "frustrated",
+        "modelHelp": 0.996,
+        "fastKind": "rage",
+        "fast": 0.78,
+        "offerSignal": true,
+        "score": 0.996,
+        "reaction": 0.999
+      },
+      "interaction": {
+        "keyboard": {
+          "tabForward": 0,
+          "tabBackward": 0,
+          "widgetArrows": 0,
+          "focusRevisits": 0,
+          "dialogTabReturns": 0
+        },
+        "keyIntent": {
+          "enterNewline": 0,
+          "enterSubmit": 0,
+          "enterActivate": 0,
+          "escape": 0,
+          "escapeInWidget": 0,
+          "widgetClosesAfterEscape": 0,
+          "heldKeys": 0,
+          "formSubmits": 7
+        },
+        "edits": {
+          "insertions": 0,
+          "deletions": 0,
+          "pastes": 0,
+          "undo": 0,
+          "redo": 0,
+          "composing": 0,
+          "compositionEnds": 0,
+          "replacements": 0,
+          "autofills": 0,
+          "unclassified": 0,
+          "withoutRecentKey": 0,
+          "afterValidation": 0,
+          "submittedAfterCorrection": 0,
+          "rejectedAfterCorrection": 0
+        },
+        "navigation": {
+          "routeChanges": 0,
+          "sectionChanges": 0,
+          "revisits": 0,
+          "backtracks": 0
+        },
+        "pointer": {
+          "mousePresses": 7,
+          "touchPresses": 0,
+          "penPresses": 0,
+          "drags": 0,
+          "mouseDrags": 0,
+          "touchDrags": 0,
+          "penDrags": 0,
+          "horizontalDrags": 0,
+          "horizontalDragsWithScroll": 0,
+          "horizontalDragsWithoutScroll": 0,
+          "horizontalScrolls": 0
+        }
+      },
+      "response": {
+        "state": "no-response",
+        "loadingStarts": 0,
+        "loadingEnds": 0,
+        "validation": 0,
+        "relatedChanges": 0,
+        "unrelatedChanges": 3
+      }
+    }
+  ],
+  "facts": [
+    {
+      "site": "IRCC",
+      "navigated": true,
+      "path": "A → B → A",
+      "transport": "fresh public HTML rendered in Chromium"
+    }
+  ],
+  "limitations": [],
+  "localPerformance": {
+    "unit": "milliseconds per operation, distribution over 40 batch averages",
+    "distribution": {
+      "warmModelParseAndValidateMs": {
+        "n": 40,
+        "p50": 0.33750000002328306,
+        "p95": 0.5250000000232831
+      },
+      "v1PredictionMs": {
+        "n": 40,
+        "p50": 0.0225,
+        "p95": 0.02599999999627471
+      },
+      "v2PredictionMs": {
+        "n": 40,
+        "p50": 0.038999999999068675,
+        "p95": 0.04100000000093132
+      },
+      "v2FeaturesAndPredictionMs": {
+        "n": 40,
+        "p50": 0.14833333333954216,
+        "p95": 0.16999999998758236
+      }
+    },
+    "overhead": {
+      "method": "Three paired two-second target-renderer probes. TaskDuration is a proxy for renderer work. Heap changes include GC and are not retained memory.",
+      "withoutReader": [
+        {
+          "taskMs": 4.246,
+          "heapChangeBytes": 25688,
+          "readings": 0
+        },
+        {
+          "taskMs": 4.699000000000005,
+          "heapChangeBytes": 8828,
+          "readings": 0
+        },
+        {
+          "taskMs": 3.4989999999999952,
+          "heapChangeBytes": 10324,
+          "readings": 0
+        }
+      ],
+      "withReader": [
+        {
+          "taskMs": 14.717,
+          "heapChangeBytes": 3089112,
+          "readings": 30
+        },
+        {
+          "taskMs": 13.303,
+          "heapChangeBytes": -3958348,
+          "readings": 30
+        },
+        {
+          "taskMs": 10.097999999999999,
+          "heapChangeBytes": 2609328,
+          "readings": 30
+        }
+      ]
+    },
+    "demoNavigationToModelReadyMs": {
+      "n": 12,
+      "p50": 31.40000000037253,
+      "p95": 46.10000000055879,
+      "context": "fresh browser context, warm Chromium process, local HTTP"
+    }
+  },
+  "endToEnd": {
+    "path": "Two blocked presses → local rules offer help → user accepts → preset destination cue → select destination → exported",
+    "mode": "local rules and preset cue, no live Gemini",
+    "trials": 20,
+    "correctCues": 20,
+    "completions": 20,
+    "acceptToFirstFrameMs": {
+      "n": 20,
+      "p50": 15.100000000558794,
+      "p95": 15.399999999441206
+    },
+    "trialSummary": {
+      "arms": {
+        "manual": {
+          "trials": 0,
+          "completed": 0,
+          "accepted": 0,
+          "unsolicited": 0,
+          "correctCue": 0,
+          "incorrectCue": 0,
+          "timedOut": 0,
+          "fallback": 0,
+          "durationMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "acceptToContextMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "requestMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "acceptToHighlightMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "highlightToProgressMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        "proactive": {
+          "trials": 20,
+          "completed": 20,
+          "accepted": 20,
+          "unsolicited": 0,
+          "correctCue": 20,
+          "incorrectCue": 0,
+          "timedOut": 0,
+          "fallback": 0,
+          "durationMs": {
+            "n": 20,
+            "p50": 152.09999999962747,
+            "p95": 154.40000000037253
+          },
+          "acceptToContextMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "requestMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "acceptToHighlightMs": {
+            "n": 20,
+            "p50": 15.100000000558794,
+            "p95": 15.399999999441206
+          },
+          "highlightToProgressMs": {
+            "n": 20,
+            "p50": 39.299999999813735,
+            "p95": 41.90000000037253
+          }
+        }
+      },
+      "runtime": {
+        "local-preset/fresh-context": {
+          "trials": 1,
+          "completed": 1,
+          "accepted": 1,
+          "unsolicited": 0,
+          "correctCue": 1,
+          "incorrectCue": 0,
+          "timedOut": 0,
+          "fallback": 0,
+          "durationMs": {
+            "n": 1,
+            "p50": 150.59999999962747,
+            "p95": 150.59999999962747
+          },
+          "acceptToContextMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "requestMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "acceptToHighlightMs": {
+            "n": 1,
+            "p50": 13.200000000186265,
+            "p95": 13.200000000186265
+          },
+          "highlightToProgressMs": {
+            "n": 1,
+            "p50": 38.799999999813735,
+            "p95": 38.799999999813735
+          }
+        },
+        "local-preset/warm": {
+          "trials": 19,
+          "completed": 19,
+          "accepted": 19,
+          "unsolicited": 0,
+          "correctCue": 19,
+          "incorrectCue": 0,
+          "timedOut": 0,
+          "fallback": 0,
+          "durationMs": {
+            "n": 19,
+            "p50": 152.09999999962747,
+            "p95": 155.3999999994412
+          },
+          "acceptToContextMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "requestMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "acceptToHighlightMs": {
+            "n": 19,
+            "p50": 15.100000000558794,
+            "p95": 15.400000000372529
+          },
+          "highlightToProgressMs": {
+            "n": 19,
+            "p50": 39.299999999813735,
+            "p95": 43.09999999962747
+          }
+        }
+      },
+      "pairs": {
+        "complete": 0,
+        "incomplete": 0,
+        "completionWinsProactive": 0,
+        "completionWinsManual": 0,
+        "proactiveMinusManualMsAmongJointCompletions": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        }
+      }
+    },
+    "observations": [
+      {
+        "id": "local-1",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "fresh-context",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 104.20000000018626,
+          "accepted": 202.79999999981374,
+          "highlightFrame": 216,
+          "progress": 254.79999999981374,
+          "taskEnded": 254.79999999981374
+        }
+      },
+      {
+        "id": "local-2",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 286.90000000037253,
+          "accepted": 384.09999999962747,
+          "highlightFrame": 399.29999999981374,
+          "progress": 438.70000000018626,
+          "taskEnded": 438.70000000018626
+        }
+      },
+      {
+        "id": "local-3",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 469,
+          "accepted": 567.4000000003725,
+          "highlightFrame": 582.7000000001863,
+          "progress": 622.9000000003725,
+          "taskEnded": 622.9000000003725
+        }
+      },
+      {
+        "id": "local-4",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 653.7999999998137,
+          "accepted": 750.9000000003725,
+          "highlightFrame": 766,
+          "progress": 806.5,
+          "taskEnded": 806.5
+        }
+      },
+      {
+        "id": "local-5",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 836.9000000003725,
+          "accepted": 934.2000000001863,
+          "highlightFrame": 949.2000000001863,
+          "progress": 990.0999999996275,
+          "taskEnded": 990.0999999996275
+        }
+      },
+      {
+        "id": "local-6",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 1020.4000000003725,
+          "accepted": 1117.9000000003725,
+          "highlightFrame": 1132.7000000001863,
+          "progress": 1175.7999999998137,
+          "taskEnded": 1175.7999999998137
+        }
+      },
+      {
+        "id": "local-7",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 1204.0999999996275,
+          "accepted": 1300.7000000001863,
+          "highlightFrame": 1315.9000000003725,
+          "progress": 1355.2000000001863,
+          "taskEnded": 1355.2000000001863
+        }
+      },
+      {
+        "id": "local-8",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 1388.2000000001863,
+          "accepted": 1484.0999999996275,
+          "highlightFrame": 1499.2000000001863,
+          "progress": 1539.7000000001863,
+          "taskEnded": 1539.7000000001863
+        }
+      },
+      {
+        "id": "local-9",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 1569.5999999996275,
+          "accepted": 1667.2000000001863,
+          "highlightFrame": 1682.5999999996275,
+          "progress": 1721.4000000003725,
+          "taskEnded": 1721.4000000003725
+        }
+      },
+      {
+        "id": "local-10",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 1752.5,
+          "accepted": 1850.7000000001863,
+          "highlightFrame": 1865.9000000003725,
+          "progress": 1905.2000000001863,
+          "taskEnded": 1905.2000000001863
+        }
+      },
+      {
+        "id": "local-11",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 1936.4000000003725,
+          "accepted": 2033.7999999998137,
+          "highlightFrame": 2049.2000000001863,
+          "progress": 2088.5,
+          "taskEnded": 2088.5
+        }
+      },
+      {
+        "id": "local-12",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 2119.9000000003725,
+          "accepted": 2217.2999999998137,
+          "highlightFrame": 2232.5,
+          "progress": 2270.4000000003725,
+          "taskEnded": 2270.4000000003725
+        }
+      },
+      {
+        "id": "local-13",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 2302.7999999998137,
+          "accepted": 2400.7000000001863,
+          "highlightFrame": 2415.9000000003725,
+          "progress": 2454.9000000003725,
+          "taskEnded": 2454.9000000003725
+        }
+      },
+      {
+        "id": "local-14",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 2486.5999999996275,
+          "accepted": 2584.2000000001863,
+          "highlightFrame": 2599.0999999996275,
+          "progress": 2641,
+          "taskEnded": 2641
+        }
+      },
+      {
+        "id": "local-15",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 2670,
+          "accepted": 2767.4000000003725,
+          "highlightFrame": 2782.4000000003725,
+          "progress": 2822.2000000001863,
+          "taskEnded": 2822.2000000001863
+        }
+      },
+      {
+        "id": "local-16",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 2853.0999999996275,
+          "accepted": 2950.5999999996275,
+          "highlightFrame": 2965.7999999998137,
+          "progress": 3004.7000000001863,
+          "taskEnded": 3004.7000000001863
+        }
+      },
+      {
+        "id": "local-17",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 3035.9000000003725,
+          "accepted": 3134.0999999996275,
+          "highlightFrame": 3149.0999999996275,
+          "progress": 3188,
+          "taskEnded": 3188
+        }
+      },
+      {
+        "id": "local-18",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 3219.2999999998137,
+          "accepted": 3317.2999999998137,
+          "highlightFrame": 3332.4000000003725,
+          "progress": 3371.4000000003725,
+          "taskEnded": 3371.4000000003725
+        }
+      },
+      {
+        "id": "local-19",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 3402.5999999996275,
+          "accepted": 3501,
+          "highlightFrame": 3515.7999999998137,
+          "progress": 3554.2000000001863,
+          "taskEnded": 3554.2000000001863
+        }
+      },
+      {
+        "id": "local-20",
+        "arm": "proactive",
+        "source": "local-preset",
+        "start": "warm",
+        "completed": true,
+        "accepted": true,
+        "unsolicited": false,
+        "timedOut": false,
+        "fallback": false,
+        "correctCue": true,
+        "times": {
+          "taskStarted": 3586.7000000001863,
+          "accepted": 3684.0999999996275,
+          "highlightFrame": 3699.0999999996275,
+          "progress": 3737.5,
+          "taskEnded": 3737.5
+        }
+      }
+    ]
+  }
+}

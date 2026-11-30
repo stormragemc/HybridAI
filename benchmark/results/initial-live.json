@@ -1,0 +1,232 @@
+{
+  "simulatedProvider": false,
+  "directBrowserNavigation": true,
+  "base": "0c434b342aec555848ac100c14a21747fb18d672",
+  "chromium": "151.0.7922.34",
+  "summary": {
+    "legacy": {
+      "reachedPage": 4,
+      "completed": 1,
+      "intended": 6,
+      "firstCorrectCueMedianMs": 1855,
+      "modelCalls": 4,
+      "promptCharacters": 6616,
+      "screenshotBytes": 499416
+    },
+    "refined": {
+      "reachedPage": 4,
+      "completed": 2,
+      "intended": 6,
+      "firstCorrectCueMedianMs": 1211,
+      "modelCalls": 6,
+      "promptCharacters": 13142,
+      "screenshotBytes": 0
+    }
+  },
+  "trials": [
+    {
+      "trial": "youtube",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 0,
+      "promptCharacters": 0,
+      "screenshotBytes": 0,
+      "steps": [],
+      "environmentBlocker": "page.evaluate: TypeError: Failed to set the 'innerHTML' property on 'ShadowRoot': This document requires 'TrustedHTML' assignment.",
+      "wallMs": 3334
+    },
+    {
+      "trial": "youtube",
+      "variant": "refined",
+      "completed": false,
+      "modelCalls": 0,
+      "promptCharacters": 0,
+      "screenshotBytes": 0,
+      "steps": [],
+      "environmentBlocker": "page.evaluate: TypeError: Failed to set the 'innerHTML' property on 'ShadowRoot': This document requires 'TrustedHTML' assignment.",
+      "wallMs": 3007
+    },
+    {
+      "trial": "tabs",
+      "variant": "refined",
+      "completed": false,
+      "modelCalls": 2,
+      "promptCharacters": 4449,
+      "screenshotBytes": 0,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Carl Andersen",
+          "msFromPreviousAction": 1545,
+          "modelAndRenderMs": 1524,
+          "outcome": "wrong or missing actionable highlight"
+        },
+        {
+          "action": "scroll",
+          "source": "in_cloud",
+          "target": "",
+          "msFromPreviousAction": 1634,
+          "modelAndRenderMs": 1627,
+          "outcome": "wrong or missing actionable highlight"
+        }
+      ],
+      "wallMs": 6558
+    },
+    {
+      "trial": "tabs",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 1,
+      "promptCharacters": 1821,
+      "screenshotBytes": 115224,
+      "steps": [],
+      "providerError": {
+        "error": "fetch-error",
+        "status": 429
+      },
+      "wallMs": 651
+    },
+    {
+      "trial": "dialog",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 1,
+      "promptCharacters": 1602,
+      "screenshotBytes": 106062,
+      "steps": [],
+      "providerError": {
+        "error": "fetch-error",
+        "status": 429
+      },
+      "wallMs": 624
+    },
+    {
+      "trial": "dialog",
+      "variant": "refined",
+      "completed": false,
+      "modelCalls": 1,
+      "promptCharacters": 1835,
+      "screenshotBytes": 0,
+      "steps": [],
+      "providerError": {
+        "error": "fetch-error",
+        "status": 429
+      },
+      "wallMs": 559
+    },
+    {
+      "trial": "python",
+      "variant": "refined",
+      "completed": true,
+      "modelCalls": 1,
+      "promptCharacters": 2420,
+      "screenshotBytes": 0,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "4. More Control Flow Tools",
+          "msFromPreviousAction": 1321,
+          "modelAndRenderMs": 1281,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true
+        }
+      ],
+      "firstCorrectCueMs": 1321,
+      "wallMs": 1959
+    },
+    {
+      "trial": "python",
+      "variant": "legacy",
+      "completed": true,
+      "modelCalls": 1,
+      "promptCharacters": 1394,
+      "screenshotBytes": 162906,
+      "steps": [
+        {
+          "action": "scroll",
+          "source": "in_cloud",
+          "target": "More Control Flow Tools",
+          "msFromPreviousAction": 1855,
+          "modelAndRenderMs": 1824,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true
+        }
+      ],
+      "firstCorrectCueMs": 1855,
+      "wallMs": 2427
+    },
+    {
+      "trial": "github",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 0,
+      "promptCharacters": 0,
+      "screenshotBytes": 0,
+      "steps": [],
+      "environmentBlocker": "locator.waitFor: Timeout 6000ms exceeded.",
+      "wallMs": 6455
+    },
+    {
+      "trial": "github",
+      "variant": "refined",
+      "completed": false,
+      "modelCalls": 0,
+      "promptCharacters": 0,
+      "screenshotBytes": 0,
+      "steps": [],
+      "environmentBlocker": "locator.waitFor: Timeout 6000ms exceeded.",
+      "wallMs": 6537
+    },
+    {
+      "trial": "clarify",
+      "variant": "refined",
+      "completed": true,
+      "modelCalls": 2,
+      "promptCharacters": 4438,
+      "screenshotBytes": 0,
+      "steps": [
+        {
+          "action": "clarify",
+          "source": "in_cloud",
+          "target": "",
+          "msFromPreviousAction": 1052,
+          "modelAndRenderMs": 1033,
+          "outcome": "useful clarification"
+        },
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Carl Andersen",
+          "msFromPreviousAction": 1211,
+          "modelAndRenderMs": 1201,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true
+        }
+      ],
+      "clarified": true,
+      "firstCorrectCueMs": 1211,
+      "wallMs": 2881
+    },
+    {
+      "trial": "clarify",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 1,
+      "promptCharacters": 1799,
+      "screenshotBytes": 115224,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Carl Andersen",
+          "msFromPreviousAction": 1515,
+          "modelAndRenderMs": 1478,
+          "outcome": "assumed unspecified goal"
+        }
+      ],
+      "wallMs": 1780
+    }
+  ]
+}

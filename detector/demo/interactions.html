@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interaction Signal Lab</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./interactions.css">
+</head>
+<body>
+  <header class="masthead">
+    <div><a class="brand" href="./">Interaction Friction Lab</a><p>Keyboard, edits, navigation, and pointer inputs</p></div>
+  </header>
+  <main>
+    <div class="labs">
+      <section class="workbench workspace" aria-labelledby="keys-title">
+        <h1 id="keys-title">Keyboard and key intent</h1>
+        <p>Open the dialog. Press Tab three times, then Shift+Tab and Escape.</p>
+        <button type="button" id="open-dialog" class="secondary">Open two-control dialog</button>
+        <dialog id="keyboard-dialog" aria-labelledby="dialog-title">
+          <h2 id="dialog-title">Keyboard loop</h2>
+          <p>Tab and Shift+Tab move between these controls. Escape exits.</p>
+          <button type="button" class="secondary">First control</button>
+          <button type="button" id="close-dialog" class="secondary">Close dialog</button>
+        </dialog>
+        <p>Focus the dropdown and use an arrow. Type in the notes field and press Enter. Focus the submit button and press Enter again.</p>
+        <label for="choice">Report category</label>
+        <select id="choice"><option>Operations</option><option>Sales</option><option>Support</option></select>
+        <form id="notes">
+          <label for="notes-field">Notes</label>
+          <textarea id="notes-field" rows="2" placeholder="Press Enter to add a new line"></textarea>
+          <button type="submit" class="secondary">Submit notes</button>
+        </form>
+      </section>
+      <section class="workbench workspace" aria-labelledby="edit-title">
+        <h2 id="edit-title">Field edits</h2>
+        <p>Submit an empty title to trigger validation. Paste a title, undo it, then redo it. Try composing text with an IME if you use one.</p>
+        <form id="edit-form">
+          <label for="edit-field">Required title</label>
+          <input id="edit-field" required>
+          <button type="submit" class="secondary">Check title</button>
+        </form>
+        <p id="edit-result" role="status"></p>
+        <label for="autofill-name">Optional browser autofill check</label>
+        <input id="autofill-name" autocomplete="given-name" placeholder="Given name">
+      </section>
+      <section class="workbench workspace" aria-labelledby="nav-title">
+        <h2 id="nav-title">Navigation loops</h2>
+        <p>Switch Eligibility → Documents → Eligibility using either tabs or links.</p>
+        <div role="tablist" aria-label="Application sections" class="actions">
+          <button type="button" class="secondary" role="tab" aria-selected="false" aria-controls="section-content">Eligibility</button>
+          <button type="button" class="secondary" role="tab" aria-selected="false" aria-controls="section-content">Documents</button>
+        </div>
+        <p id="section-content" role="tabpanel">Choose a section.</p>
+        <div class="actions">
+          <a href="#eligibility">Eligibility link</a>
+          <a href="#documents">Documents link</a>
+        </div>
+      </section>
+      <section class="workbench workspace" aria-labelledby="pointer-title">
+        <h2 id="pointer-title">Pointer and horizontal movement</h2>
+        <p>Click or tap the sample button. Drag the strip left partway. Then lock it and drag again to compare.</p>
+        <div class="actions">
+          <button type="button" class="secondary">Sample press</button>
+          <label><input type="checkbox" id="lock"> Lock dragging</label>
+        </div>
+        <div id="strip" tabindex="0" aria-label="Horizontal sample strip">
+          <span>January</span><span>February</span><span>March</span><span>April</span><span>May</span>
+        </div>
+        <small>Mouse, touch, and pen are counted separately when present.</small>
+      </section>
+    </div>
+    <aside class="diagnostics interaction-diagnostics" data-friction-ignore aria-labelledby="counter-title">
+      <h2 id="counter-title">New signals</h2>
+      <p id="model-reading" class="note">Waiting for input.</p>
+      <p>The highest count seen in the rolling eight-second window stays visible until Reset.</p>
+      <button type="button" id="reset-signals" class="secondary">Reset readings</button>
+      <div id="signal-groups"></div>
+    </aside>
+  </main>
+  <script type="module" src="./interactions.js"></script>
+</body>
+</html>

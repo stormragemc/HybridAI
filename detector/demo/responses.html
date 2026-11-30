@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Response Lab</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div><a class="brand" href="./">Interaction Friction Lab</a><p>Page response test</p></div>
+  </header>
+  <main>
+    <section class="workbench">
+      <div class="workspace">
+        <h1>Did the page respond?</h1>
+        <p class="intro">Try each case. The detector watches browser events from this page.</p>
+        <form id="scenario" data-friction-ignore>
+          <label for="case">Test case</label>
+          <select id="case">
+            <option value="unrelated">Unrelated activity</option>
+            <option value="loading">Related loading</option>
+            <option value="validation">Validation feedback</option>
+          </select>
+          <p id="instructions"></p>
+        </form>
+        <form id="task">
+          <div id="field" hidden>
+            <label for="name">Report name</label>
+            <input id="name" type="text" pattern="[A-Za-z][A-Za-z0-9 ]*">
+            <p class="note">Use a name beginning with a letter.</p>
+          </div>
+          <button class="primary" type="submit" aria-controls="result">Attempt step</button>
+          <p id="result" role="status" aria-busy="false">Ready.</p>
+        </form>
+        <p class="note" id="ambient" role="status">Background widget ready.</p>
+      </div>
+    </section>
+    <section class="diagnostics" data-friction-ignore aria-labelledby="diagnostic-title">
+      <h2 id="diagnostic-title">Detector reading</h2>
+      <p id="reading" class="reading">Try a step</p>
+      <p id="model-reading" class="note">Waiting for input.</p>
+      <dl>
+        <div><dt>Peak repeated-click score</dt><dd id="retry">0.00</dd></div>
+        <div><dt>Unrelated updates after your latest attempt</dt><dd id="unrelated">0</dd></div>
+        <div><dt>Related changes after your latest attempt</dt><dd id="related">0</dd></div>
+      </dl>
+      <p class="note">Switch cases to reset the measurements.</p>
+    </section>
+  </main>
+  <script type="module" src="./responses.js"></script>
+</body>
+</html>

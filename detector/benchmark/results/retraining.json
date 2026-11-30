@@ -1,0 +1,275 @@
+{
+  "source": "Generated traces with both ordinary and friction cases",
+  "trainProfiles": 60,
+  "testProfiles": 20,
+  "trainExamples": 7320,
+  "testExamples": 1920,
+  "threshold": 0.65,
+  "results": {
+    "frozenV1": {
+      "correctClass": 658,
+      "unwanted": 436,
+      "missed": 327,
+      "helpCases": 960,
+      "quietCases": 960
+    },
+    "legacyInputsOnly": {
+      "correctClass": 1641,
+      "unwanted": 36,
+      "missed": 210,
+      "helpCases": 960,
+      "quietCases": 960
+    },
+    "v2": {
+      "correctClass": 1919,
+      "unwanted": 0,
+      "missed": 0,
+      "helpCases": 960,
+      "quietCases": 960
+    }
+  },
+  "families": {
+    "edits": {
+      "frozenV1": {
+        "correctClass": 120,
+        "unwanted": 120,
+        "missed": 0,
+        "helpCases": 120,
+        "quietCases": 120
+      },
+      "legacyInputsOnly": {
+        "correctClass": 240,
+        "unwanted": 0,
+        "missed": 0,
+        "helpCases": 120,
+        "quietCases": 120
+      },
+      "v2": {
+        "correctClass": 240,
+        "unwanted": 0,
+        "missed": 0,
+        "helpCases": 120,
+        "quietCases": 120
+      }
+    },
+    "intent": {
+      "frozenV1": {
+        "correctClass": 71,
+        "unwanted": 0,
+        "missed": 120,
+        "helpCases": 120,
+        "quietCases": 120
+      },
+      "legacyInputsOnly": {
+        "correctClass": 240,
+        "unwanted": 0,
+        "missed": 0,
+        "helpCases": 120,
+        "quietCases": 120
+      },
+      "v2": {
+        "correctClass": 240,
+        "unwanted": 0,
+        "missed": 0,
+        "helpCases": 120,
+        "quietCases": 120
+      }
+    },
+    "keyboard": {
+      "frozenV1": {
+        "correctClass": 0,
+        "unwanted": 0,
+        "missed": 120,
+        "helpCases": 120,
+        "quietCases": 120
+      },
+      "legacyInputsOnly": {
+        "correctClass": 190,
+        "unwanted": 8,
+        "missed": 42,
+        "helpCases": 120,
+        "quietCases": 120
+      },
+      "v2": {
+        "correctClass": 240,
+        "unwanted": 0,
+        "missed": 0,
+        "helpCases": 120,
+        "quietCases": 120
+      }
+    },
+    "legacy": {
+      "frozenV1": {
+        "correctClass": 343,
+        "unwanted": 4,
+        "missed": 16,
+        "helpCases": 240,
+        "quietCases": 120
+      },
+      "legacyInputsOnly": {
+        "correctClass": 359,
+        "unwanted": 0,
+        "missed": 0,
+        "helpCases": 240,
+        "quietCases": 120
+      },
+      "v2": {
+        "correctClass": 359,
+        "unwanted": 0,
+        "missed": 0,
+        "helpCases": 240,
+        "quietCases": 120
+      }
+    },
+    "navigation": {
+      "frozenV1": {
+        "correctClass": 28,
+        "unwanted": 42,
+        "missed": 14,
+        "helpCases": 120,
+        "quietCases": 120
+      },
+      "legacyInputsOnly": {
+        "correctClass": 210,
+        "unwanted": 2,
+        "missed": 12,
+        "helpCases": 120,
+        "quietCases": 120
+      },
+      "v2": {
+        "correctClass": 240,
+        "unwanted": 0,
+        "missed": 0,
+        "helpCases": 120,
+        "quietCases": 120
+      }
+    },
+    "ordinary": {
+      "frozenV1": {
+        "correctClass": 4,
+        "unwanted": 92,
+        "missed": 0,
+        "helpCases": 0,
+        "quietCases": 120
+      },
+      "legacyInputsOnly": {
+        "correctClass": 109,
+        "unwanted": 10,
+        "missed": 0,
+        "helpCases": 0,
+        "quietCases": 120
+      },
+      "v2": {
+        "correctClass": 120,
+        "unwanted": 0,
+        "missed": 0,
+        "helpCases": 0,
+        "quietCases": 120
+      }
+    },
+    "pointer": {
+      "frozenV1": {
+        "correctClass": 13,
+        "unwanted": 62,
+        "missed": 56,
+        "helpCases": 120,
+        "quietCases": 120
+      },
+      "legacyInputsOnly": {
+        "correctClass": 137,
+        "unwanted": 0,
+        "missed": 87,
+        "helpCases": 120,
+        "quietCases": 120
+      },
+      "v2": {
+        "correctClass": 240,
+        "unwanted": 0,
+        "missed": 0,
+        "helpCases": 120,
+        "quietCases": 120
+      }
+    },
+    "response": {
+      "frozenV1": {
+        "correctClass": 79,
+        "unwanted": 116,
+        "missed": 1,
+        "helpCases": 120,
+        "quietCases": 120
+      },
+      "legacyInputsOnly": {
+        "correctClass": 156,
+        "unwanted": 16,
+        "missed": 69,
+        "helpCases": 120,
+        "quietCases": 120
+      },
+      "v2": {
+        "correctClass": 240,
+        "unwanted": 0,
+        "missed": 0,
+        "helpCases": 120,
+        "quietCases": 120
+      }
+    }
+  },
+  "matrix": [
+    [
+      780,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      300,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      180,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      180,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      179,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      300
+    ]
+  ],
+  "newGroupSplitCounts": {
+    "edits": 69,
+    "keyIntent": 16,
+    "keyboard": 116,
+    "navigation": 190,
+    "pointer": 115,
+    "response": 268
+  }
+}

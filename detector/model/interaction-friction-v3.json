@@ -1,0 +1,39 @@
+{
+  "format": "interaction-friction-refinement-v3",
+  "source": "Scripted browser pilot and paired synthetic interactions",
+  "reservedSites": [
+    "USAJOBS",
+    "GOVUK"
+  ],
+  "navigation": {
+    "intercept": -12.66740507,
+    "weights": [
+      1.55314428,
+      -2.10895694,
+      1.81135959
+    ]
+  },
+  "keyboard": {
+    "intercept": -7.49693443,
+    "weights": [
+      0.94666913,
+      0.24922348,
+      -3.67235374,
+      -3.67235374,
+      -1.10657983,
+      -0.00012197
+    ]
+  },
+  "fitRows": {
+    "navigation": {
+      "browser-help": 24,
+      "simulated-help": 130,
+      "simulated-quiet": 390
+    },
+    "keyboard": {
+      "browser-help": 12,
+      "simulated-help": 130,
+      "simulated-quiet": 469
+    }
+  }
+}

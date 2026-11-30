@@ -1,0 +1,242 @@
+{
+  "simulatedProvider": false,
+  "directBrowserNavigation": true,
+  "base": "0c434b342aec555848ac100c14a21747fb18d672",
+  "chromium": "151.0.7922.34",
+  "summary": {
+    "legacy": {
+      "reachedPage": 4,
+      "completed": 1,
+      "intended": 6,
+      "firstCorrectCueMedianMs": 1719,
+      "modelCalls": 4,
+      "promptCharacters": 6616,
+      "screenshotBytes": 499416
+    },
+    "refined": {
+      "reachedPage": 4,
+      "completed": 3,
+      "intended": 6,
+      "firstCorrectCueMedianMs": 1086,
+      "modelCalls": 4,
+      "promptCharacters": 8192,
+      "screenshotBytes": 0
+    }
+  },
+  "trials": [
+    {
+      "trial": "youtube",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 0,
+      "promptCharacters": 0,
+      "screenshotBytes": 0,
+      "steps": [],
+      "environmentBlocker": "Public page unavailable",
+      "wallMs": 480
+    },
+    {
+      "trial": "youtube",
+      "variant": "refined",
+      "completed": false,
+      "modelCalls": 0,
+      "promptCharacters": 0,
+      "screenshotBytes": 0,
+      "steps": [],
+      "environmentBlocker": "Public page unavailable",
+      "wallMs": 501
+    },
+    {
+      "trial": "tabs",
+      "variant": "refined",
+      "completed": true,
+      "modelCalls": 1,
+      "promptCharacters": 2110,
+      "screenshotBytes": 0,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Carl Andersen",
+          "msFromPreviousAction": 2200,
+          "modelAndRenderMs": 2184,
+          "throttleMs": 10938,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true,
+          "localVerification": true
+        }
+      ],
+      "firstCorrectCueMs": 2200,
+      "wallMs": 13754
+    },
+    {
+      "trial": "tabs",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 1,
+      "promptCharacters": 1821,
+      "screenshotBytes": 115224,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Carl Andersen",
+          "msFromPreviousAction": 2084,
+          "modelAndRenderMs": 2046,
+          "throttleMs": 10112,
+          "outcome": "wrong or missing actionable highlight"
+        }
+      ],
+      "wallMs": 12477
+    },
+    {
+      "trial": "dialog",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 1,
+      "promptCharacters": 1602,
+      "screenshotBytes": 106062,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Add Delivery Address",
+          "msFromPreviousAction": 2009,
+          "modelAndRenderMs": 1968,
+          "throttleMs": 10531,
+          "outcome": "wrong or missing actionable highlight"
+        }
+      ],
+      "wallMs": 12879
+    },
+    {
+      "trial": "dialog",
+      "variant": "refined",
+      "completed": true,
+      "modelCalls": 1,
+      "promptCharacters": 1740,
+      "screenshotBytes": 0,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Add Delivery Address",
+          "msFromPreviousAction": 1086,
+          "modelAndRenderMs": 1072,
+          "throttleMs": 10697,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true,
+          "localVerification": false
+        }
+      ],
+      "firstCorrectCueMs": 1086,
+      "wallMs": 13363
+    },
+    {
+      "trial": "python",
+      "variant": "refined",
+      "completed": true,
+      "modelCalls": 1,
+      "promptCharacters": 2254,
+      "screenshotBytes": 0,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "4. More Control Flow Tools",
+          "msFromPreviousAction": 974,
+          "modelAndRenderMs": 928,
+          "throttleMs": 10341,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true
+        }
+      ],
+      "firstCorrectCueMs": 974,
+      "wallMs": 11811
+    },
+    {
+      "trial": "python",
+      "variant": "legacy",
+      "completed": true,
+      "modelCalls": 1,
+      "promptCharacters": 1394,
+      "screenshotBytes": 162906,
+      "steps": [
+        {
+          "action": "scroll",
+          "source": "in_cloud",
+          "target": "More Control Flow Tools",
+          "msFromPreviousAction": 1719,
+          "modelAndRenderMs": 1681,
+          "throttleMs": 11465,
+          "outcome": "correct usable cue",
+          "verifiedProgress": true
+        }
+      ],
+      "firstCorrectCueMs": 1719,
+      "wallMs": 13656
+    },
+    {
+      "trial": "github",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 0,
+      "promptCharacters": 0,
+      "screenshotBytes": 0,
+      "steps": [],
+      "environmentBlocker": "locator.waitFor: Timeout 6000ms exceeded.",
+      "wallMs": 6420
+    },
+    {
+      "trial": "github",
+      "variant": "refined",
+      "completed": false,
+      "modelCalls": 0,
+      "promptCharacters": 0,
+      "screenshotBytes": 0,
+      "steps": [],
+      "environmentBlocker": "locator.waitFor: Timeout 6000ms exceeded.",
+      "wallMs": 6313
+    },
+    {
+      "trial": "clarify",
+      "variant": "refined",
+      "completed": false,
+      "modelCalls": 1,
+      "promptCharacters": 2088,
+      "screenshotBytes": 0,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Carl Andersen",
+          "msFromPreviousAction": 2236,
+          "modelAndRenderMs": 2215,
+          "throttleMs": 0,
+          "outcome": "assumed unspecified goal"
+        }
+      ],
+      "wallMs": 2467
+    },
+    {
+      "trial": "clarify",
+      "variant": "legacy",
+      "completed": false,
+      "modelCalls": 1,
+      "promptCharacters": 1799,
+      "screenshotBytes": 115224,
+      "steps": [
+        {
+          "action": "click",
+          "source": "in_cloud",
+          "target": "Carl Andersen",
+          "msFromPreviousAction": 2507,
+          "modelAndRenderMs": 2470,
+          "throttleMs": 10400,
+          "outcome": "assumed unspecified goal"
+        }
+      ],
+      "wallMs": 13155
+    }
+  ]
+}

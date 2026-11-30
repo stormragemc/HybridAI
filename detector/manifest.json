@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Friction Research Recorder",
+  "version": "1.0.0",
+  "description": "Record local detector measurements during an explicitly started research run.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "background": { "service_worker": "recorder/background.js", "type": "module" },
+  "action": { "default_popup": "recorder/popup.html", "default_title": "Friction research recorder" },
+  "commands": {
+    "need-help": { "description": "Mark that you need help", "suggested_key": { "default": "Alt+Shift+H" } },
+    "recovered": { "description": "Mark that you made progress again", "suggested_key": { "default": "Alt+Shift+J" } }
+  },
+  "web_accessible_resources": [{
+    "resources": ["recorder/capture.js", "recorder/metrics.js", "src/refinement.js", "src/reader.js", "src/events.js", "src/interaction.js", "src/model.js", "src/model-features.js", "src/signals.js"],
+    "matches": ["http://*/*", "https://*/*"]
+  }]
+}

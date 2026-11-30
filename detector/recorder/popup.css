@@ -1,0 +1,18 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; font-size: 14px; }
+body { margin: 0; padding: 15px; width: 345px; }
+h1 { font-size: 17px; margin: 0; }
+header p { margin: 6px 0 14px; }
+label { display: block; font-weight: 650; margin: 9px 0 3px; }
+input, select, button { box-sizing: border-box; font: inherit; min-height: 34px; }
+input, select { width: 100%; padding: 5px 7px; }
+button { cursor: pointer; padding: 5px 9px; }
+.primary { font-weight: 700; margin-top: 10px; }
+.note { font-size: 12px; line-height: 1.45; }
+dl { display: flex; justify-content: space-between; margin: 0 0 14px; gap: 8px; }
+dt { font-size: 12px; }
+dd { font-weight: 700; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+.actions { display: flex; gap: 5px; flex-wrap: wrap; }
+details { margin: 10px 0 13px; }
+summary { font-weight: 650; cursor: pointer; }
+footer { margin-top: 12px; }
+#error { padding: 6px; border: 1px solid currentColor; }

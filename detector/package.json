@@ -1,0 +1,22 @@
+{
+  "name": "interaction-friction-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 8080 --bind 127.0.0.1",
+    "test": "node --test",
+    "train": "python3 training/train.py",
+    "train:v2": "python3 training/train-extended.py",
+    "bench:offline": "node benchmark/offline.js",
+    "bench:sessions": "node benchmark/sessions.js",
+    "bench:browser": "node benchmark/browser.js",
+    "bench:trials": "node benchmark/trials.js",
+    "bench:pilot": "node benchmark/pilot.js",
+    "train:v3": "python3 training/train-refinement.py"
+  }
+}

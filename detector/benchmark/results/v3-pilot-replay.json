@@ -1,0 +1,1628 @@
+{
+  "evidence": "Classifier replay on original v2 recordings, with the v3-only navigation activity window unavailable.",
+  "originalTraceSha256": "93f7bdb246a7e411153d04d364da19d8f1e2f5d8b6fc46ff521a8fd77f601090",
+  "reservedSites": [
+    "USAJOBS",
+    "GOVUK"
+  ],
+  "development": {
+    "policy": {
+      "ruleThreshold": 0.85,
+      "modelThreshold": 0.65,
+      "modelHoldMs": 500,
+      "matchEarlyMs": 2000,
+      "matchLateMs": 10000
+    },
+    "uniqueRuns": 32,
+    "scoredRuns": 32,
+    "unscoredRuns": 0,
+    "missingFeatureRuns": 0,
+    "comparisons": {
+      "rules": {
+        "matched": 0,
+        "missed": 16,
+        "unwanted": 0,
+        "hours": 0.047684444444444446,
+        "recall": 0,
+        "precision": null,
+        "unwantedOffersPerHour": 0,
+        "medianLeadOrDelayMs": null,
+        "p95LeadOrDelayMs": null
+      },
+      "v1": {
+        "matched": 3,
+        "missed": 13,
+        "unwanted": 11,
+        "hours": 0.047684444444444446,
+        "recall": 0.1875,
+        "precision": 0.21428571428571427,
+        "unwantedOffersPerHour": 230.6831950787585,
+        "medianLeadOrDelayMs": 1112,
+        "p95LeadOrDelayMs": 1250
+      },
+      "v2": {
+        "matched": 1,
+        "missed": 15,
+        "unwanted": 0,
+        "hours": 0.047684444444444446,
+        "recall": 0.0625,
+        "precision": 1,
+        "unwantedOffersPerHour": 0,
+        "medianLeadOrDelayMs": 1860,
+        "p95LeadOrDelayMs": 1860
+      },
+      "v3": {
+        "matched": 4,
+        "missed": 12,
+        "unwanted": 0,
+        "hours": 0.047684444444444446,
+        "recall": 0.25,
+        "precision": 1,
+        "unwantedOffersPerHour": 0,
+        "medianLeadOrDelayMs": 2393,
+        "p95LeadOrDelayMs": 3584
+      }
+    },
+    "confidence": null,
+    "rows": [
+      {
+        "id": "pilot-01",
+        "participant": "scripted-pilot",
+        "site": "IKEA",
+        "outcome": "completed",
+        "exposureMs": 3167,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-02",
+        "participant": "scripted-pilot",
+        "site": "IKEA",
+        "outcome": "completed",
+        "exposureMs": 3432,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-03",
+        "participant": "scripted-pilot",
+        "site": "IKEA",
+        "outcome": "not-completed",
+        "exposureMs": 5808,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-04",
+        "participant": "scripted-pilot",
+        "site": "IKEA",
+        "outcome": "not-completed",
+        "exposureMs": 7130,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-05",
+        "participant": "scripted-pilot",
+        "site": "WIKI",
+        "outcome": "completed",
+        "exposureMs": 2901,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-06",
+        "participant": "scripted-pilot",
+        "site": "WIKI",
+        "outcome": "completed",
+        "exposureMs": 7116,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 1,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 1,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-07",
+        "participant": "scripted-pilot",
+        "site": "WIKI",
+        "outcome": "not-completed",
+        "exposureMs": 5853,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-08",
+        "participant": "scripted-pilot",
+        "site": "WIKI",
+        "outcome": "not-completed",
+        "exposureMs": 8520,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 1,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 1,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 1,
+            "matched": 1,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": [
+              3584
+            ]
+          }
+        }
+      },
+      {
+        "id": "pilot-09",
+        "participant": "scripted-pilot",
+        "site": "MCF",
+        "outcome": "completed",
+        "exposureMs": 2903,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-10",
+        "participant": "scripted-pilot",
+        "site": "MCF",
+        "outcome": "completed",
+        "exposureMs": 3167,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-11",
+        "participant": "scripted-pilot",
+        "site": "MCF",
+        "outcome": "not-completed",
+        "exposureMs": 5807,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-12",
+        "participant": "scripted-pilot",
+        "site": "MCF",
+        "outcome": "not-completed",
+        "exposureMs": 4750,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-13",
+        "participant": "scripted-pilot",
+        "site": "IRCC",
+        "outcome": "completed",
+        "exposureMs": 7390,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 1,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 1,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-14",
+        "participant": "scripted-pilot",
+        "site": "IRCC",
+        "outcome": "completed",
+        "exposureMs": 7655,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 1,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 1,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-15",
+        "participant": "scripted-pilot",
+        "site": "IRCC",
+        "outcome": "not-completed",
+        "exposureMs": 8973,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 1,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 1,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 1,
+            "matched": 1,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": [
+              2472
+            ]
+          }
+        }
+      },
+      {
+        "id": "pilot-16",
+        "participant": "scripted-pilot",
+        "site": "IRCC",
+        "outcome": "not-completed",
+        "exposureMs": 8709,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 1,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 1,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-17",
+        "participant": "scripted-pilot",
+        "site": "ICA",
+        "outcome": "completed",
+        "exposureMs": 2639,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-18",
+        "participant": "scripted-pilot",
+        "site": "ICA",
+        "outcome": "completed",
+        "exposureMs": 2903,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-19",
+        "participant": "scripted-pilot",
+        "site": "ICA",
+        "outcome": "not-completed",
+        "exposureMs": 5543,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-20",
+        "participant": "scripted-pilot",
+        "site": "ICA",
+        "outcome": "not-completed",
+        "exposureMs": 3958,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 1,
+            "matched": 1,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": [
+              1250
+            ]
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-21",
+        "participant": "scripted-pilot",
+        "site": "NLB",
+        "outcome": "completed",
+        "exposureMs": 2638,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-22",
+        "participant": "scripted-pilot",
+        "site": "NLB",
+        "outcome": "completed",
+        "exposureMs": 2902,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-23",
+        "participant": "scripted-pilot",
+        "site": "NLB",
+        "outcome": "not-completed",
+        "exposureMs": 5543,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-24",
+        "participant": "scripted-pilot",
+        "site": "NLB",
+        "outcome": "not-completed",
+        "exposureMs": 4751,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-25",
+        "participant": "scripted-pilot",
+        "site": "GITHUB",
+        "outcome": "completed",
+        "exposureMs": 7127,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 1,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 1,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-26",
+        "participant": "scripted-pilot",
+        "site": "GITHUB",
+        "outcome": "completed",
+        "exposureMs": 7390,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 1,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 1,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-27",
+        "participant": "scripted-pilot",
+        "site": "GITHUB",
+        "outcome": "not-completed",
+        "exposureMs": 13724,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 2,
+            "matched": 1,
+            "missed": 0,
+            "unmatched": 1,
+            "leadOrDelayMs": [
+              1112
+            ]
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-28",
+        "participant": "scripted-pilot",
+        "site": "GITHUB",
+        "outcome": "not-completed",
+        "exposureMs": 4224,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-29",
+        "participant": "scripted-pilot",
+        "site": "W3C",
+        "outcome": "completed",
+        "exposureMs": 2374,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 1,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 1,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-30",
+        "participant": "scripted-pilot",
+        "site": "W3C",
+        "outcome": "completed",
+        "exposureMs": 3167,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 1,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 1,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-31",
+        "participant": "scripted-pilot",
+        "site": "W3C",
+        "outcome": "not-completed",
+        "exposureMs": 5014,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 1,
+            "matched": 1,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": [
+              2393
+            ]
+          }
+        }
+      },
+      {
+        "id": "pilot-32",
+        "participant": "scripted-pilot",
+        "site": "W3C",
+        "outcome": "not-completed",
+        "exposureMs": 4486,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 1,
+            "matched": 1,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": [
+              -515
+            ]
+          },
+          "v2": {
+            "candidates": 1,
+            "matched": 1,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": [
+              1860
+            ]
+          },
+          "v3": {
+            "candidates": 1,
+            "matched": 1,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": [
+              1860
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "reserved": {
+    "policy": {
+      "ruleThreshold": 0.85,
+      "modelThreshold": 0.65,
+      "modelHoldMs": 500,
+      "matchEarlyMs": 2000,
+      "matchLateMs": 10000
+    },
+    "uniqueRuns": 8,
+    "scoredRuns": 8,
+    "unscoredRuns": 0,
+    "missingFeatureRuns": 0,
+    "comparisons": {
+      "rules": {
+        "matched": 0,
+        "missed": 4,
+        "unwanted": 0,
+        "hours": 0.013268333333333333,
+        "recall": 0,
+        "precision": null,
+        "unwantedOffersPerHour": 0,
+        "medianLeadOrDelayMs": null,
+        "p95LeadOrDelayMs": null
+      },
+      "v1": {
+        "matched": 0,
+        "missed": 4,
+        "unwanted": 3,
+        "hours": 0.013268333333333333,
+        "recall": 0,
+        "precision": 0,
+        "unwantedOffersPerHour": 226.1022484612486,
+        "medianLeadOrDelayMs": null,
+        "p95LeadOrDelayMs": null
+      },
+      "v2": {
+        "matched": 0,
+        "missed": 4,
+        "unwanted": 0,
+        "hours": 0.013268333333333333,
+        "recall": 0,
+        "precision": null,
+        "unwantedOffersPerHour": 0,
+        "medianLeadOrDelayMs": null,
+        "p95LeadOrDelayMs": null
+      },
+      "v3": {
+        "matched": 0,
+        "missed": 4,
+        "unwanted": 0,
+        "hours": 0.013268333333333333,
+        "recall": 0,
+        "precision": null,
+        "unwantedOffersPerHour": 0,
+        "medianLeadOrDelayMs": null,
+        "p95LeadOrDelayMs": null
+      }
+    },
+    "confidence": null,
+    "rows": [
+      {
+        "id": "pilot-33",
+        "participant": "scripted-pilot",
+        "site": "USAJOBS",
+        "outcome": "completed",
+        "exposureMs": 4222,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-34",
+        "participant": "scripted-pilot",
+        "site": "USAJOBS",
+        "outcome": "completed",
+        "exposureMs": 2902,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-35",
+        "participant": "scripted-pilot",
+        "site": "USAJOBS",
+        "outcome": "not-completed",
+        "exposureMs": 9236,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-36",
+        "participant": "scripted-pilot",
+        "site": "USAJOBS",
+        "outcome": "not-completed",
+        "exposureMs": 4219,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-37",
+        "participant": "scripted-pilot",
+        "site": "GOVUK",
+        "outcome": "completed",
+        "exposureMs": 6070,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 1,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 1,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-38",
+        "participant": "scripted-pilot",
+        "site": "GOVUK",
+        "outcome": "completed",
+        "exposureMs": 7390,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 1,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 1,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 0,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-39",
+        "participant": "scripted-pilot",
+        "site": "GOVUK",
+        "outcome": "not-completed",
+        "exposureMs": 9503,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 1,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 1,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      },
+      {
+        "id": "pilot-40",
+        "participant": "scripted-pilot",
+        "site": "GOVUK",
+        "outcome": "not-completed",
+        "exposureMs": 4224,
+        "scores": {
+          "rules": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v1": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v2": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          },
+          "v3": {
+            "candidates": 0,
+            "matched": 0,
+            "missed": 1,
+            "unmatched": 0,
+            "leadOrDelayMs": []
+          }
+        }
+      }
+    ]
+  }
+}

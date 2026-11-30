@@ -1,0 +1,18 @@
+.labs { display: grid; gap: 18px; }
+.labs h1 { font-size: clamp(1.65rem, 3vw, 2.15rem); }
+.labs form { display: grid; justify-items: start; gap: 6px; margin-top: 12px; }
+.labs textarea, .labs input:not([type="checkbox"]) {
+  width: min(100%, 340px); font: inherit; color: inherit; background: #fff;
+  border: 1px solid #8d9eb3; border-radius: 7px; padding: 7px 9px;
+}
+.labs dialog { width: min(430px, calc(100% - 32px)); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+.labs dialog::backdrop { background: rgb(20 34 56 / 40%); }
+.labs [role="tab"][aria-selected="true"] { background: #e1edfc; border-color: #7a99c0; }
+#strip { display: grid; grid-auto-flow: column; grid-auto-columns: 130px; gap: 10px; overflow-x: auto; min-width: 0; padding: 8px 2px; margin: 14px 0 6px; cursor: grab; touch-action: pan-y; user-select: none; }
+#strip span { display: grid; place-items: center; min-height: 58px; border-radius: 6px; background: #eaf0fa; }
+#strip:active { cursor: grabbing; }
+.interaction-diagnostics { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+.interaction-diagnostics dl { margin: 0; }
+.signal-row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 3px 0; }
+.signal-row dd { font-variant-numeric: tabular-nums; }
+@media (max-width: 730px) { .interaction-diagnostics { position: static; max-height: none; } }

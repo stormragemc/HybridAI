@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firelens</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="logo-dot" aria-hidden="true"></div>
+      <div>
+        <h1>Firelens</h1>
+      </div>
+    </header>
+    <div id="tabNotice" class="notice hidden" role="status"></div>
+    <details id="detector">
+      <summary>Confusion detector</summary>
+      <button id="detectorBtn" class="primary-btn" type="button" disabled>Start detector</button>
+      <p id="detectorStatus" role="status">Detector is off.</p>
+      <output id="detectorReading" aria-live="off"></output>
+    </details>
+    <details id="setup" open>
+      <summary>Firebase setup</summary>
+      <div class="field">
+        <label for="firebaseConfig">Firebase Web app config</label>
+        <textarea id="firebaseConfig" rows="7" spellcheck="false" placeholder="Paste the entire firebaseConfig block"></textarea>
+      </div>
+      <div class="field">
+        <label for="debugToken">App Check debug token</label>
+        <input id="debugToken" type="password" autocomplete="off" spellcheck="false">
+        <p class="subtitle">Stored for this Chrome session. Keep it private.</p>
+      </div>
+    </details>
+    <div class="field">
+      <label for="mode">Inference</label>
+      <select id="mode">
+        <option value="adaptive">Automatic · prefer on-device</option>
+        <option value="local">On-device only</option>
+        <option value="cloud">Cloud only</option>
+      </select>
+      <p class="subtitle">Automatic and Cloud only can send the goal and a list of page controls to Firebase.</p>
+    </div>
+    <div class="field">
+      <label for="goalInput">Guidance goal</label>
+      <textarea id="goalInput" rows="3" placeholder="What are you trying to do?"></textarea>
+    </div>
+    <div id="errorMsg" class="error hidden" role="alert"></div>
+    <button id="actionBtn" class="primary-btn" type="button" disabled>Start Visual Guidance</button>
+    <form id="clarification" hidden>
+      <div class="field">
+        <label id="question" for="answer"></label>
+        <input id="answer" required maxlength="400">
+      </div>
+      <button class="primary-btn" type="submit">Continue guidance</button>
+    </form>
+    <p id="inferenceStatus" role="status" aria-live="polite"></p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

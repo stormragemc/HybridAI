@@ -1,0 +1,439 @@
+{
+  "evidence": "synthetic-held-out-profiles",
+  "modelSha256": {
+    "v1": "0836349391456246d5b1a4e378ea812ca6dc09719a344cef5eba7b0340ef2d49",
+    "v2": "9ca46b13f2aaddb6a620d07ec97632d27a4276ba62bc12c6ce34e085b48f887b"
+  },
+  "labels": [
+    "none",
+    "blocked",
+    "lost",
+    "confused",
+    "waiting",
+    "frustrated"
+  ],
+  "samples": 1920,
+  "heldOutProfiles": 20,
+  "versions": {
+    "v1": {
+      "exact": 658,
+      "averagePrecision": 0.7185185994062415,
+      "matrix": [
+        [
+          122,
+          328,
+          0,
+          0,
+          330,
+          0
+        ],
+        [
+          38,
+          217,
+          0,
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          99,
+          60,
+          0,
+          12,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          60,
+          120,
+          0
+        ],
+        [
+          0,
+          30,
+          0,
+          0,
+          64,
+          86
+        ],
+        [
+          13,
+          108,
+          0,
+          0,
+          44,
+          135
+        ]
+      ],
+      "atFixedThreshold": {
+        "threshold": 0.65,
+        "trueOffers": 633,
+        "unwantedOffers": 436,
+        "recall": 0.659375,
+        "precision": 0.5921421889616464
+      },
+      "precisionRecall": [
+        {
+          "threshold": 0,
+          "trueOffers": 960,
+          "unwantedOffers": 960,
+          "recall": 1,
+          "precision": 0.5
+        },
+        {
+          "threshold": 0.05,
+          "trueOffers": 795,
+          "unwantedOffers": 535,
+          "recall": 0.828125,
+          "precision": 0.5977443609022557
+        },
+        {
+          "threshold": 0.1,
+          "trueOffers": 761,
+          "unwantedOffers": 527,
+          "recall": 0.7927083333333333,
+          "precision": 0.5908385093167702
+        },
+        {
+          "threshold": 0.15,
+          "trueOffers": 743,
+          "unwantedOffers": 472,
+          "recall": 0.7739583333333333,
+          "precision": 0.6115226337448559
+        },
+        {
+          "threshold": 0.2,
+          "trueOffers": 743,
+          "unwantedOffers": 471,
+          "recall": 0.7739583333333333,
+          "precision": 0.6120263591433278
+        },
+        {
+          "threshold": 0.25,
+          "trueOffers": 703,
+          "unwantedOffers": 448,
+          "recall": 0.7322916666666667,
+          "precision": 0.6107732406602954
+        },
+        {
+          "threshold": 0.3,
+          "trueOffers": 701,
+          "unwantedOffers": 448,
+          "recall": 0.7302083333333333,
+          "precision": 0.6100957354221062
+        },
+        {
+          "threshold": 0.35,
+          "trueOffers": 701,
+          "unwantedOffers": 448,
+          "recall": 0.7302083333333333,
+          "precision": 0.6100957354221062
+        },
+        {
+          "threshold": 0.4,
+          "trueOffers": 650,
+          "unwantedOffers": 444,
+          "recall": 0.6770833333333334,
+          "precision": 0.5941499085923218
+        },
+        {
+          "threshold": 0.45,
+          "trueOffers": 646,
+          "unwantedOffers": 444,
+          "recall": 0.6729166666666667,
+          "precision": 0.5926605504587156
+        },
+        {
+          "threshold": 0.5,
+          "trueOffers": 643,
+          "unwantedOffers": 444,
+          "recall": 0.6697916666666667,
+          "precision": 0.5915363385464582
+        },
+        {
+          "threshold": 0.55,
+          "trueOffers": 636,
+          "unwantedOffers": 444,
+          "recall": 0.6625,
+          "precision": 0.5888888888888889
+        },
+        {
+          "threshold": 0.6,
+          "trueOffers": 636,
+          "unwantedOffers": 444,
+          "recall": 0.6625,
+          "precision": 0.5888888888888889
+        },
+        {
+          "threshold": 0.65,
+          "trueOffers": 633,
+          "unwantedOffers": 436,
+          "recall": 0.659375,
+          "precision": 0.5921421889616464
+        },
+        {
+          "threshold": 0.7,
+          "trueOffers": 631,
+          "unwantedOffers": 436,
+          "recall": 0.6572916666666667,
+          "precision": 0.5913776944704779
+        },
+        {
+          "threshold": 0.75,
+          "trueOffers": 623,
+          "unwantedOffers": 433,
+          "recall": 0.6489583333333333,
+          "precision": 0.5899621212121212
+        },
+        {
+          "threshold": 0.8,
+          "trueOffers": 618,
+          "unwantedOffers": 428,
+          "recall": 0.64375,
+          "precision": 0.5908221797323135
+        },
+        {
+          "threshold": 0.85,
+          "trueOffers": 612,
+          "unwantedOffers": 428,
+          "recall": 0.6375,
+          "precision": 0.5884615384615385
+        },
+        {
+          "threshold": 0.9,
+          "trueOffers": 610,
+          "unwantedOffers": 424,
+          "recall": 0.6354166666666666,
+          "precision": 0.5899419729206963
+        },
+        {
+          "threshold": 0.95,
+          "trueOffers": 608,
+          "unwantedOffers": 424,
+          "recall": 0.6333333333333333,
+          "precision": 0.5891472868217055
+        },
+        {
+          "threshold": 1,
+          "trueOffers": 0,
+          "unwantedOffers": 0,
+          "recall": 0,
+          "precision": null
+        }
+      ]
+    },
+    "v2": {
+      "exact": 1919,
+      "averagePrecision": 1,
+      "matrix": [
+        [
+          780,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          300,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          180,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          180,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          179,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          300
+        ]
+      ],
+      "atFixedThreshold": {
+        "threshold": 0.65,
+        "trueOffers": 960,
+        "unwantedOffers": 0,
+        "recall": 1,
+        "precision": 1
+      },
+      "precisionRecall": [
+        {
+          "threshold": 0,
+          "trueOffers": 960,
+          "unwantedOffers": 960,
+          "recall": 1,
+          "precision": 0.5
+        },
+        {
+          "threshold": 0.05,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.1,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.15,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.2,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.25,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.3,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.35,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.4,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.45,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.5,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.55,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.6,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.65,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.7,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.75,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.8,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.85,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.9,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 0.95,
+          "trueOffers": 960,
+          "unwantedOffers": 0,
+          "recall": 1,
+          "precision": 1
+        },
+        {
+          "threshold": 1,
+          "trueOffers": 0,
+          "unwantedOffers": 0,
+          "recall": 0,
+          "precision": null
+        }
+      ]
+    }
+  }
+}

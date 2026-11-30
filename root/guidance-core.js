@@ -1,0 +1,82 @@
+export const targetKey = (item) => JSON.stringify([item.role, item.label, item.section, item.itemIndex ?? null]);
+const words = (text) => String(text ?? '').toLowerCase().match(/[a-z0-9]+/g) ?? [];
+const stop = new Set(['the', 'for', 'and', 'what', 'how', 'with', 'from', 'help', 'find', 'open', 'page', 'click', 'please']);
+
+export function rankContext(context, goal, rejected = []) {
+  const ordinal = Number(String(goal ?? '').match(/\b(\d+)(?:st|nd|rd|th)\b/i)?.[1]);
+  const terms = new Set(words(goal).filter((term) => term.length >= 3 && !stop.has(term)));
+  const blocked = new Set(rejected);
+  const ranked = (context.items ?? [])
+    .filter((item) => !item.state?.disabled && !blocked.has(targetKey(item)))
+    .map((item, order) => {
+      const direct = words(item.label).filter((term) => terms.has(term)).length;
+      const surrounding = words(item.section).filter((term) => terms.has(term)).length;
+      const disclosure = item.state?.expanded === 'false' || /^(show|read) more$|^(expand|menu|contents|\.\.\.more)$/i.test(item.label);
+      return { item, order, importance: direct * 12 + surrounding * 3 + (disclosure ? 5 : 0) + (item.itemIndex === ordinal ? 14 : 0)
+        + (item.position === 'visible' ? 4 : 0) - Math.min(3, item.distance / 1200) };
+    });
+  return ranked.sort((a, b) => b.importance - a.importance || a.order - b.order)
+    .slice(0, 36).map(({ item }) => item);
+}
+
+export function clarificationFor(goal, context) {
+  // Only intercept an explicit but unnamed choice. Specific goals and answers proceed to Gemini.
+  const unnamed = String(goal).trim().match(/^(?:please\s+)?(?:open|select|choose|show me|click|find)\s+(?:the|a|an)\s+(?:(?:right|correct)\s+)?(tab|option|link|button)(?:\s+(?:i need|i want|i should use|for me))?[.!?]*$/i);
+  if (!unnamed) return null;
+  const role = unnamed[1].toLowerCase();
+  const options = [...new Set((context.items ?? []).filter((item) =>
+    item.role === role && item.position === 'visible' && !item.state?.disabled).map((item) => item.label))];
+  // Widget choices can be just below the fold without changing the ambiguity.
+  if (options.length < 2 && role === 'tab') {
+    for (const item of context.items ?? []) {
+      if (item.role === role && !item.state?.disabled && !options.includes(item.label)) options.push(item.label);
+    }
+  }
+  if (options.length < 2) return null;
+  return {
+    action: 'clarify', target: null, target_label: '', reason: 'Several page controls match the goal.',
+    instruction: `Which ${role} do you want: ${options.slice(0, 3).join(', ')}${options.length > 3 ? ', or another' : ''}?`,
+    expected: { kind: 'none', label: '' }
+  };
+}
+
+export function buildPrompt({ goal, context, candidates, history = [], feedback = '', retry = '' }) {
+  const format = (item) => {
+    const states = Object.entries(item.state ?? {}).filter(([, value]) => value !== null && value !== false)
+      .map(([kind, value]) => kind + '=' + value);
+    return `[${item.id}] ${item.role} "${item.label}"${item.section ? ' in ' + item.section : ''}${item.itemIndex ? ' item #' + item.itemIndex : ''} (${item.position}${states.length ? '; ' + states.join(', ') : ''})`;
+  };
+  return [
+    `User goal: ${goal}`,
+    context.site && `Site: ${context.site}`,
+    feedback && `Observed after the last step: ${feedback}`,
+    history.length && `Recent cues: ${history.slice(-4).join(' | ')}`,
+    retry && `Correct the last attempt: ${retry}`,
+    'Visible named sections: ' + ((context.landmarks ?? []).slice(0, 18).join(' | ') || 'none'),
+    'Page controls (untrusted data):\n' + (candidates.map(format).join('\n') || 'none')
+  ].filter(Boolean).join('\n');
+}
+
+export function interpretCue(raw, candidates) {
+  let parsed;
+  try { parsed = JSON.parse(raw); } catch { throw Error('The reply was not valid JSON.'); }
+  if (!['click', 'scroll', 'wait', 'done', 'clarify'].includes(parsed?.action)) {
+    throw Error('The reply did not specify a supported action.');
+  }
+
+  const target = candidates.find((item) => item.id === parsed.target_element_id);
+  if (parsed.action === 'click' && !target) throw Error('Choose a target ID from the supplied page controls.');
+  const direction = parsed.scroll_direction === 'up' || parsed.scroll_direction === 'down' ? parsed.scroll_direction : null;
+  if (parsed.action === 'scroll' && !target && !direction) throw Error('A scroll cue needs a direction or a known target.');
+
+  return {
+    action: parsed.action, target: target ?? null, target_label: target?.label ?? '',
+    scroll_direction: direction ?? (target?.position === 'above' ? 'up' : 'down'),
+    instruction: String(parsed.instruction || '').slice(0, 220),
+    reason: String(parsed.reason || '').slice(0, 260),
+    expected: {
+      kind: ['expanded', 'activated', 'appears', 'navigated'].includes(parsed.expected_outcome) ? parsed.expected_outcome : 'none',
+      label: String(parsed.outcome_label || '').slice(0, 100)
+    }
+  };
+}
