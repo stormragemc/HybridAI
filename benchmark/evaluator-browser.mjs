@@ -69,6 +69,8 @@ try {
         [/permission|unauthorized|forbidden/, 'permission denied']
       ].find(([pattern]) => pattern.test(message))?.[1] ?? 'other provider rejection';
       if (/^[A-Z_]{1,32}$/.test(error?.status)) receipt.code = error.status;
+      receipt.detail = message.replace(/https?:\/\/\S+/g, '[link]')
+        .replace(/[a-z0-9_-]{24,}/g, '[redacted]').replace(/\d{6,}/g, '[id]').slice(0, 240);
     }).catch(() => {}));
   });
   site.on('requestfailed', (req) => observeProvider(req.url(), 'network failure'));
@@ -106,7 +108,12 @@ try {
       ['email', { label: 'Contact email', value: 'contact@example.com' }]
     ]);
     for (let index = 0; index < 3; index++) {
-      await highlight.waitFor({ state: 'visible', timeout: 30_000 });
+      await Promise.race([
+        highlight.waitFor({ state: 'visible', timeout: 30_000 }),
+        panel.locator('#errorMsg:visible').waitFor({ timeout: 30_000 }).then(() => {
+          throw Error('The side panel reported an inference error before displaying a cue.');
+        })
+      ]);
       await panel.getByText('Cloud Gemini', { exact: true }).first().waitFor({ timeout: 8_000 });
       const rect = await highlight.boundingBox();
       const point = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
