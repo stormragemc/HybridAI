@@ -38,6 +38,17 @@ try {
     }, { config, token });
   }
   site = await context.newPage();
+  const requests = [];
+  const observeProvider = (url, outcome) => {
+    const { hostname, pathname } = new URL(url);
+    const service = pathname.includes('exchangeRecaptchaEnterpriseToken') ? 'App Check exchange'
+      : pathname.includes(':generateContent') && hostname === 'firebasevertexai.googleapis.com' ? 'Firebase AI Logic'
+        : hostname === 'www.google.com' && pathname.startsWith('/recaptcha/enterprise/') ? 'reCAPTCHA' : null;
+    if (service && requests.length < 20) requests.push({ service, outcome });
+  };
+  site.on('response', (res) => observeProvider(res.url(), res.status()));
+  site.on('requestfailed', (req) => observeProvider(req.url(), 'network failure'));
+  report.hostedRequests = requests;
   await site.goto(PRACTICE_URL, { waitUntil: 'domcontentloaded', timeout: 20_000 });
   await site.getByRole('heading', { name: 'Business registration', exact: true }).waitFor({ timeout: 10_000 });
   if (!developer && !unavailable) await site.getByText('Cloud Gemini is configured.', { exact: false }).waitFor({ timeout: 8_000 });
@@ -103,8 +114,10 @@ try {
     return {
       step: text('stepTitle'), activity: text('stepStatus'), device: text('deviceStatus'),
       inference: text('inferenceStatus'), calls: text('callCount'),
-      error: error ? ['app check', 'appcheck', 'permission', 'restricted', 'quota', '429', '403',
-        'fetch', 'timeout', 'unavailable', 'invalid', 'firebase', 'site'].find((key) => error.includes(key)) ?? 'other' : null
+      error: error ? ['could not complete the request', 'did not return a cue', 'reload the practice form',
+        'return to the firelens practice form', 'app check', 'appcheck', 'permission', 'restricted',
+        'quota', '429', '403', 'fetch', 'timeout', 'unavailable', 'invalid', 'firebase', 'site']
+        .find((key) => error.includes(key)) ?? 'other' : null
     };
   }).catch(() => null);
   if (site) report.overlay = await site.locator('#gemini-visual-guide-host').locator('#hudStatus')
