@@ -14,6 +14,7 @@ const extension = await mkdtemp(join(tmpdir(), 'firelens-eval-'));
 let context;
 let panel;
 let site;
+const providerDiagnostics = [];
 try {
   await cp(resolve('dist'), extension, { recursive: true });
   const manifestFile = join(extension, 'manifest.json');
@@ -36,6 +37,11 @@ try {
       await chrome.storage.local.set({ firebaseConfig: config, mode: 'adaptive' });
       await chrome.storage.session.set({ firelensAppCheckDebugToken: token });
     }, { config, token });
+  } else {
+    assert.equal(await worker.evaluate(async () => {
+      const { firelensAppCheckDebugToken } = await chrome.storage.session.get('firelensAppCheckDebugToken');
+      return Boolean(firelensAppCheckDebugToken);
+    }), false);
   }
   site = await context.newPage();
   const requests = [];
@@ -44,9 +50,27 @@ try {
     const service = pathname.includes('exchangeRecaptchaEnterpriseToken') ? 'App Check exchange'
       : pathname.includes(':generateContent') && hostname === 'firebasevertexai.googleapis.com' ? 'Firebase AI Logic'
         : hostname === 'www.google.com' && pathname.startsWith('/recaptcha/enterprise/') ? 'reCAPTCHA' : null;
-    if (service && requests.length < 20) requests.push({ service, outcome });
+    if (service && requests.length < 20) {
+      const receipt = { service, outcome };
+      requests.push(receipt);
+      return receipt;
+    }
   };
-  site.on('response', (res) => observeProvider(res.url(), res.status()));
+  site.on('response', (res) => {
+    const receipt = observeProvider(res.url(), res.status());
+    if (receipt?.service !== 'App Check exchange' || res.status() < 400) return;
+    providerDiagnostics.push(res.json().then(({ error }) => {
+      const message = String(error?.message ?? '').toLowerCase();
+      receipt.reason = [
+        [/not registered/, 'app is not registered'],
+        [/attestation failed/, 'attestation failed'],
+        [/recaptcha.*(not enabled|not configured)|enterprise config/, 'Enterprise provider configuration'],
+        [/invalid.*(site key|token)|malformed/, 'invalid site key or token'],
+        [/permission|unauthorized|forbidden/, 'permission denied']
+      ].find(([pattern]) => pattern.test(message))?.[1] ?? 'other provider rejection';
+      if (/^[A-Z_]{1,32}$/.test(error?.status)) receipt.code = error.status;
+    }).catch(() => {}));
+  });
   site.on('requestfailed', (req) => observeProvider(req.url(), 'network failure'));
   report.hostedRequests = requests;
   await site.goto(PRACTICE_URL, { waitUntil: 'domcontentloaded', timeout: 20_000 });
@@ -124,6 +148,7 @@ try {
     .textContent({ timeout: 1200 }).catch(() => null);
   process.exitCode = 1;
 } finally {
+  await Promise.allSettled(providerDiagnostics);
   console.log(JSON.stringify(report));
   if (process.env.FIRELENS_REPORT) await writeFile(process.env.FIRELENS_REPORT, JSON.stringify(report, null, 2));
   await context?.close();

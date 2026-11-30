@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { CustomProvider, ReCaptchaEnterpriseProvider, initializeAppCheck } from 'firebase/app-check';
+import { CustomProvider, ReCaptchaEnterpriseProvider, getToken, initializeAppCheck } from 'firebase/app-check';
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode } from 'firebase/ai';
 import { SYSTEM_INSTRUCTION } from './guidance-prompt.js';
 
@@ -45,9 +45,10 @@ function getFirebase(config, debugToken, siteKey) {
     if (existing.signature !== signature) {
       throw new Error('Close and reopen the Firelens side panel before switching Firebase projects or tokens.');
     }
-    return existing.ai;
+    return existing;
   }
   const app = initializeApp(config ?? localConfig, name);
+  let appCheck;
   if (debugToken) {
     globalThis.FIREBASE_APPCHECK_DEBUG_TOKEN = debugToken;
     const provider = new CustomProvider({
@@ -55,16 +56,17 @@ function getFirebase(config, debugToken, siteKey) {
     });
     initializeAppCheck(app, { provider, isTokenAutoRefreshEnabled: false });
   } else if (siteKey) {
-    initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(siteKey), isTokenAutoRefreshEnabled: true });
+    appCheck = initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(siteKey), isTokenAutoRefreshEnabled: true });
   }
   const ai = getAI(app, { backend: new GoogleAIBackend() });
-  clients.set(name, { signature, ai });
-  return ai;
+  const client = { signature, ai, appCheck };
+  clients.set(name, client);
+  return client;
 }
 
 export function createFirebaseGuide({ config, debugToken, siteKey, mode, onDeviceProgress, onDeviceStatus, cloudGenerate }) {
   if (mode !== 'local' && !debugToken && !siteKey && !cloudGenerate) throw Error('Cloud Gemini is unavailable for this site.');
-  const sdk = getFirebase(config, debugToken, siteKey);
+  const { ai: sdk, appCheck } = getFirebase(config, debugToken, siteKey);
   const createModel = (inferenceMode) => getGenerativeModel(sdk, {
     mode: inferenceMode,
     inCloudParams: {
@@ -114,6 +116,10 @@ export function createFirebaseGuide({ config, debugToken, siteKey, mode, onDevic
       const parts = [{ text: request.prompt }];
       if (request.screenshot && strict) parts.push({ inlineData: { mimeType: 'image/jpeg', data: request.screenshot } });
       try {
+        if (appCheck) {
+          await getToken(appCheck);
+          signal.throwIfAborted();
+        }
         const { response } = await selected.generateContent({ contents: [{ role: 'user', parts }] },
           { signal, timeout: 60_000 });
         return { text: response.text(), inferenceSource: response.inferenceSource };

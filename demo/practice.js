@@ -50,6 +50,7 @@ Object.defineProperty(window, 'firelensPracticeGenerate', {
     try {
       return await guide.generate({ prompt }, AbortSignal.timeout(45_000));
     } catch (error) {
+      if (error?.code?.startsWith('appCheck/')) return { error: 'Firebase App Check did not verify this browser for cloud guidance.' };
       return { error: error?.code === 'AI/fetch-error' ? 'Cloud Gemini could not be reached.' : 'Cloud Gemini denied or could not complete the request.' };
     } finally {
       pending = false;
