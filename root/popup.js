@@ -12,6 +12,7 @@ const configInput = byId('firebaseConfig');
 const tokenInput = byId('debugToken');
 const modeInput = byId('mode');
 const goalInput = byId('goalInput');
+const helpStart = byId('helpStart');
 const action = byId('actionBtn');
 const setup = byId('setup');
 const status = byId('inferenceStatus');
@@ -44,6 +45,13 @@ const sourceNames = {
 function showSettings(open) {
   byId('settings').hidden = !open;
   byId('showSettings').setAttribute('aria-expanded', String(open));
+}
+
+function showHelpRequest(target, url) {
+  if (tabId !== target || currentUrl !== url || active || starting || completed || action.disabled) return;
+  showSettings(false);
+  helpStart.hidden = false;
+  goalInput.focus({ focusVisible: true });
 }
 
 function activity({ scans, calls, route, scan, step }) {
@@ -118,6 +126,7 @@ async function refreshTab() {
   if (tabId && next?.id !== tabId) {
     completed = false;
     offerEnabled.checked = false;
+    helpStart.hidden = true;
   }
   if (tabId && next?.id !== tabId && connection) {
     const port = connection;
@@ -132,6 +141,7 @@ async function refreshTab() {
   if (currentUrl !== next?.url) {
     currentUrl = next?.url;
     preparedUrl = undefined;
+    helpStart.hidden = true;
     scanStatus.textContent = '';
     byId('practiceLink').hidden = isPracticePage(currentUrl);
     if (!savedMode && !active && !starting) modeInput.value = isPracticePage(currentUrl) ? 'adaptive' : 'local';
@@ -164,7 +174,11 @@ function bindConnection(guide) {
     if (message.type === 'START_RESULT') {
       starting = false;
       active = message.ok;
-      if (message.ok) { setup.open = false; showSettings(false); }
+      if (message.ok) {
+        helpStart.hidden = true;
+        setup.open = false;
+        showSettings(false);
+      }
       else {
         showError(message.error);
         clearSession(port);
@@ -452,6 +466,11 @@ async function init() {
   chrome.tabs.onUpdated.addListener((id, change, tab) => {
     if (tab.windowId === windowId && tab.active && change.url) void refreshTab();
   });
+  chrome.runtime.onMessage?.addListener((message, sender) => {
+    if (sender.id === chrome.runtime.id && !sender.tab && message.type === 'HELP_REQUESTED') {
+      showHelpRequest(message.tabId, message.url);
+    }
+  });
   await refreshTab();
   const target = tabId;
   if (target) {
@@ -459,6 +478,7 @@ async function init() {
     if (result?.ok && target === tabId && result.url === currentUrl) {
       pageReady(result, currentUrl);
       render();
+      if (result.helpRequested) showHelpRequest(target, result.url);
     }
   }
 }

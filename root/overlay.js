@@ -365,7 +365,7 @@ export function overlayNodes() {
   return [node('style', {}, stylesheet), div(null, 'layer',
     node('section', { id: 'helpOffer', class: 'help-offer', hidden: '', 'aria-labelledby': 'offerTitle' },
       div(null, 'offer-top', div('offerTitle', 'offer-title', 'Need help?'), button('closeOffer', '×', 'Dismiss help offer', 'offer-close')),
-      div('offerText', 'offer-text'),
+      node('div', { id: 'offerText', class: 'offer-text', role: 'status' }),
       div(null, 'offer-actions', button('acceptOffer', 'Show me', null, 'offer-button primary'),
         button('dismissOffer', 'Not now', null, 'offer-button'))),
     div('highlightBox', 'highlight-box'),

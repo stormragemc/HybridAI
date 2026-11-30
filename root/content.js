@@ -26,6 +26,7 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
   let waitingScope;
   let checkedProgress = false;
   let offerId;
+  let offerKind;
   const pageContext = createPageContext(
     (node) => host?.contains(node),
     (node) => getListItemMeta(node)?.index ?? null
@@ -72,14 +73,32 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
       helpOffer: shadow.getElementById('helpOffer'),
       offerTitle: shadow.getElementById('offerTitle'),
       offerText: shadow.getElementById('offerText'),
-      acceptOffer: shadow.getElementById('acceptOffer')
+      acceptOffer: shadow.getElementById('acceptOffer'),
+      dismissOffer: shadow.getElementById('dismissOffer')
     };
 
     for (const [id, type] of [['acceptOffer', 'ACCEPT_OFFER'], ['dismissOffer', 'DISMISS_OFFER'], ['closeOffer', 'DISMISS_OFFER']]) {
       shadow.getElementById(id).addEventListener('click', (event) => {
-        if (!event.isTrusted || !offerId) return;
-        void chrome.runtime.sendMessage({ type, offerId }).catch(() => {});
-        elements.helpOffer.hidden = true;
+        if (!event.isTrusted) return;
+        if (type === 'DISMISS_OFFER' || offerKind === 'recovery') {
+          if (offerId) void chrome.runtime.sendMessage({ type, offerId }).catch(() => {});
+          elements.helpOffer.hidden = true;
+          return;
+        }
+        if (!offerId) return;
+        const id = offerId;
+        elements.acceptOffer.disabled = true;
+        void chrome.runtime.sendMessage({ type, offerId: id }).catch(() => null).then((result) => {
+          if (offerId !== id || !elements) return;
+          offerId = undefined;
+          elements.offerTitle.textContent = 'Continue in Firelens';
+          elements.offerText.textContent = result?.panelOpened
+            ? 'Enter your goal in the sidebar, then select Start guidance.'
+            : 'Click Firelens in the Chrome toolbar, then enter your goal and select Start guidance.';
+          elements.acceptOffer.hidden = true;
+          elements.dismissOffer.hidden = true;
+          shadow.getElementById('closeOffer').focus();
+        });
       });
     }
 
@@ -381,6 +400,8 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
   function showLoading(stepCount = 0) {
     clearTimeout(preparedTimer);
     ensureOverlay();
+    offerId = undefined;
+    elements.helpOffer.hidden = true;
     isActive = true;
     isCompleted = false;
     currentGuidance = null;
@@ -417,6 +438,8 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
   function renderGuidance(guidance) {
     clearTimeout(preparedTimer);
     ensureOverlay();
+    offerId = undefined;
+    elements.helpOffer.hidden = true;
     isActive = true;
     isCompleted = false;
     waitingScope = guidance.action === 'wait' ? pageContext.region(pageContext.locate(guidance.target)) : null;
@@ -552,10 +575,14 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
         if (pageContext.security().challenge) { respond({ ok: false }); return false; }
         ensureOverlay();
         offerId = message.id;
+        offerKind = message.kind;
         elements.offerTitle.textContent = message.kind === 'recovery' ? 'Still need help?' : 'Need help?';
         elements.offerText.textContent = message.kind === 'recovery'
           ? 'Pick up where you left off.' : 'Firelens can guide you to the next step.';
         elements.acceptOffer.textContent = message.kind === 'recovery' ? 'Resume guidance' : 'Show me';
+        elements.acceptOffer.hidden = false;
+        elements.acceptOffer.disabled = false;
+        elements.dismissOffer.hidden = false;
         elements.helpOffer.hidden = false;
         break;
       case 'HIDE_OFFER':

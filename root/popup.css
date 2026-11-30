@@ -28,6 +28,7 @@ p { font-size: 13px; line-height: 1.45; color: var(--ink-muted); }
 .page-card p { margin: 7px 0 10px; }
 label { display: block; font-size: 13px; font-weight: 640; }
 .goal-label { margin-bottom: 8px; font-size: 16px; }
+.help-start { margin-bottom: 12px; padding: 8px 10px; border-radius: 8px; background: #e7f1ff; color: #174681; }
 textarea, input:not([type="checkbox"]), select {
   width: 100%; padding: 9px 10px; border: 1px solid #cedbe9; border-radius: 10px;
   background: #fbfdff; color: inherit; font: inherit; font-size: 13px;

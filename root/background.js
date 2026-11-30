@@ -248,6 +248,8 @@ async function start(message, panel) {
   const saved = (await chrome.storage.session.get(key))[key];
   const resume = saved?.origin === site.origin && saved.goal === goal && saved.mode === mode && saved.expires > Date.now();
   if (panel.closed || sessions.has(tabId)) return { ok: false, error: 'The active panel changed.' };
+  const preference = optIn.get(tabId);
+  if (preference) delete preference.helpRequestedUrl;
   panel.tabId = tabId;
   dropOffer(tabId);
   stopMonitor(tabId);
@@ -299,6 +301,8 @@ chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
     activations.delete(tabId);
     stopMonitor(tabId);
     if (offers.get(tabId)?.kind !== 'recovery') dropOffer(tabId);
+    const preference = optIn.get(tabId);
+    if (preference) delete preference.helpRequestedUrl;
   }
   const origin = siteFor(tab.url)?.origin;
   const preference = optIn.get(tabId);
@@ -391,7 +395,11 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     if (message.type === 'ACTIVATION_STATUS') {
       const entry = activations.get(message.tabId);
       if (!entry) { respond(null); return false; }
-      entry.work.then((result) => respond({ ...result, offerEnabled: optIn.get(message.tabId)?.enabled === true }),
+      entry.work.then((result) => {
+        const preference = optIn.get(message.tabId);
+        respond({ ...result, offerEnabled: preference?.enabled === true,
+          helpRequested: preference?.helpRequestedUrl === result.url });
+      },
         () => respond(null));
       return true;
     }
@@ -419,11 +427,20 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     const offer = offers.get(tabId);
     if (!offer || offer.origin !== sourceOrigin || offer.id !== message.offerId) return false;
     if (message.type === 'ACCEPT_OFFER') {
-      void chrome.sidePanel.open({ tabId }).catch(() => {});
-      if (offer.kind === 'recovery' && session) resumeTask(session);
-      else {
-        if (optIn.has(tabId)) optIn.get(tabId).dismissed = true;
-        dropOffer(tabId);
+      const opened = chrome.sidePanel.open({ tabId }).then(() => true, () => false);
+      if (offer.kind === 'recovery' && session) {
+        resumeTask(session);
+      } else {
+        const url = sender.url ?? sender.tab.url;
+        const preference = optIn.get(tabId);
+        if (preference) {
+          preference.dismissed = true;
+          preference.helpRequestedUrl = url;
+        }
+        offers.delete(tabId);
+        void chrome.runtime.sendMessage({ type: 'HELP_REQUESTED', tabId, url }).catch(() => {});
+        opened.then((panelOpened) => respond({ ok: true, panelOpened }));
+        return true;
       }
     } else if (offer.kind === 'recovery') stop(tabId, 'Guidance completed.');
     else {

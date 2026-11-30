@@ -29,6 +29,9 @@ try {
   }));
   const site = await context.newPage();
   await site.goto(fixture);
+  await site.bringToFront();
+  await panel.reload();
+  await panel.getByRole('button', { name: 'Start guidance' }).waitFor();
   const prepared = await panel.evaluate(async (fixture) => {
     const [tab] = await chrome.tabs.query({ url: fixture });
     return chrome.runtime.sendMessage({ type: 'PREPARE_TAB', tabId: tab.id });
@@ -58,6 +61,10 @@ try {
   await panel.waitForFunction(() => window.readings.some(({ score }) => score >= 0.65), null, { timeout: 5_000 });
   await site.getByRole('region', { name: 'Need help?' }).waitFor({ state: 'visible', timeout: 5_000 });
   console.log('PASS: two attempts on a disabled button show the opted-in Need help? offer');
+  await site.getByRole('button', { name: 'Show me' }).click();
+  await site.getByRole('region', { name: 'Continue in Firelens' }).getByText(/then .*Start guidance/).waitFor({ timeout: 5_000 });
+  await panel.getByText('Tell Firelens your goal, then select Start guidance.').waitFor({ timeout: 5_000 });
+  console.log('PASS: Show me provides a visible handoff to the already-open extension panel');
   await site.reload();
   await panel.waitForFunction(() => window.detectorDisconnected, null, { timeout: 5_000 });
   assert.equal(await site.evaluate(() => location.href), fixture);
