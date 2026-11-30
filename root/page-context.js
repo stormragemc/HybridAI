@@ -2,7 +2,7 @@ import { classifyAlert, safeText } from './scan-policy.js';
 
 const controls = [
   'a[href]', 'button', 'summary', 'select', 'textarea', 'input:not([type=hidden])',
-  '[role=button]', '[role=link]', '[role=tab]', '[role=menuitem]', '[role=checkbox]',
+  '[role=button]', '[role=link]', '[role=tab]', '[role=menuitem]', '[role=checkbox]', '[role=searchbox]',
   '[role=option]', '[role=radio]', 'tp-yt-paper-button'
 ].join(',');
 const landmarks = 'h1,h2,h3,h4,[role=heading],[role=dialog],[role=tabpanel],ytd-engagement-panel-title-header-renderer #title';
@@ -62,6 +62,7 @@ function shortText(node) {
 export const controlKey = ({ role, label, section, itemIndex }) => JSON.stringify([role, label, section, itemIndex ?? null]);
 
 function roleOf(node) {
+  if (node.matches('[role=searchbox]')) return 'textbox';
   if (node.hasAttribute('role')) return node.getAttribute('role');
   if (node.matches('a')) return 'link';
   if (node.matches('select')) return 'combobox';
@@ -225,7 +226,8 @@ export function createPageContext(isOwnElement, getItemIndex) {
       clear();
       initialized = true;
       href = location.href;
-      const visibleRegions = [document.elementFromPoint(innerWidth / 2, innerHeight / 2), document.querySelector('main')];
+      const search = document.querySelector('[role=search],input[type=search],ytd-masthead');
+      const visibleRegions = [search, document.elementFromPoint(innerWidth / 2, innerHeight / 2), document.querySelector('main')];
       const roots = [...new Set(visibleRegions.map(region).filter(Boolean).concat(document.body || document.documentElement))];
       scan(roots, BIG);
     } else if (dirty.size || reveal) {

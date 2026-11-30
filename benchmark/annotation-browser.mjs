@@ -214,18 +214,21 @@ async function runCase(browser, modelPage, variant, task) {
     }
     const intro = page.locator(task.steps[0].control).filter({ visible: true }).first();
     await intro.waitFor({ state: 'visible', timeout: 6000 });
+    if (task.id.startsWith('youtube')) await wait(750);
     const readyAt = performance.now();
     let nextAt = readyAt;
     let step = 0;
     let declined = false;
     let scrolledStep = -1;
+    let reveal = false;
     for (let attempt = 0; attempt < 5 && step < task.steps.length; attempt++) {
       const expected = task.steps[step];
       const permitted = expected.buttonName
         ? page.locator(expected.control).or(page.getByRole('button', { name: expected.buttonName })).filter({ visible: true })
         : page.locator(expected.control).filter({ visible: true });
       await send(page, { type: 'SHOW_LOADING', stepCount: step });
-      const snapshot = await send(page, { type: variant === 'legacy' ? 'PREPARE_CAPTURE' : 'COLLECT_CONTEXT' });
+      const snapshot = await send(page, { type: variant === 'legacy' ? 'PREPARE_CAPTURE' : 'COLLECT_CONTEXT', reveal });
+      reveal = false;
       if (!snapshot) throw Error('Could not capture browser context');
       initial = false;
       const now = performance.now();
@@ -276,7 +279,7 @@ async function runCase(browser, modelPage, variant, task) {
         row.steps.push({ outcome: 'invalid model response', modelMs: Math.round(performance.now() - now) });
         break;
       }
-      await send(page, { type: 'RENDER_GUIDANCE', guidance: cue, documentId: snapshot.documentId,
+      const rendered = await send(page, { type: 'RENDER_GUIDANCE', guidance: cue, documentId: snapshot.documentId,
         revision: snapshot.revision, captureScrollY: snapshot.scrollY, stepCount: step + 1 });
       const throttleMs = response.throttleMs ?? 0;
       const receipt = { action: cue.action, source: response.source, target: cue.target?.label ?? cue.target_label ?? '',
@@ -284,6 +287,11 @@ async function runCase(browser, modelPage, variant, task) {
         msFromPreviousAction: Math.round(performance.now() - nextAt - throttleMs), modelAndRenderMs: Math.round(performance.now() - now - throttleMs),
         throttleMs: Math.round(throttleMs) };
       row.steps.push(receipt);
+      if (variant === 'refined' && !rendered?.ok) {
+        receipt.outcome = rendered?.targetLost ? 'target changed before rendering' : 'page changed before rendering';
+        nextAt = performance.now();
+        continue;
+      }
 
       if (cue.action === 'clarify' && task.clarify && !row.clarified) {
         receipt.outcome = 'useful clarification';
@@ -327,6 +335,8 @@ async function runCase(browser, modelPage, variant, task) {
         }
       }
       if (!correct && cue.action === 'scroll' && !receipt.target && showsScroll && scrolledStep !== step) {
+        const beforeScroll = variant === 'refined'
+          ? await page.evaluate(() => window.__outbox.filter(({ trigger }) => trigger === 'reveal').length) : 0;
         const moved = await page.evaluate(async (direction) => {
           const before = window.scrollY;
           window.scrollBy({ top: window.innerHeight * (direction === 'up' ? -0.65 : 0.65), behavior: 'instant' });
@@ -334,6 +344,11 @@ async function runCase(browser, modelPage, variant, task) {
           return Math.abs(window.scrollY - before) > 10;
         }, cue.scroll_direction);
         if (moved) {
+          if (variant === 'refined') {
+            reveal = await page.waitForFunction((count) =>
+              window.__outbox.filter(({ trigger }) => trigger === 'reveal').length > count,
+            beforeScroll, { timeout: 1100 }).then(() => true, () => false);
+          }
           receipt.outcome = 'followed scroll cue';
           scrolledStep = step;
           nextAt = performance.now();
