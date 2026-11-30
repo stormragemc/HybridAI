@@ -20,6 +20,13 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
   let paintPending = false;
   let checkedScrollY = 0;
   let observer;
+  let preparedTimer;
+  let securityTimer;
+  let waitingTimer;
+  let waitingScope;
+  let checkedProgress = false;
+  let offerId;
+  let offerKind;
   const pageContext = createPageContext(
     (node) => host?.contains(node),
     (node) => getListItemMeta(node)?.index ?? null
@@ -46,6 +53,8 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
 
     elements = {
       highlightBox: shadow.getElementById('highlightBox'),
+      fieldBubble: shadow.getElementById('fieldBubble'),
+      fieldBubbleText: shadow.getElementById('fieldBubbleText'),
       pointerArrow: shadow.getElementById('pointerArrow'),
       pointerTag: shadow.getElementById('pointerTag'),
       scrollEdgeGlow: shadow.getElementById('scrollEdgeGlow'),
@@ -60,8 +69,38 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
       wrongBtn: shadow.getElementById('wrongBtn'),
       confirmBtn: shadow.getElementById('confirmBtn'),
       reanalyzeBtn: shadow.getElementById('reanalyzeBtn'),
-      stopBtn: shadow.getElementById('stopBtn')
+      stopBtn: shadow.getElementById('stopBtn'),
+      helpOffer: shadow.getElementById('helpOffer'),
+      offerTitle: shadow.getElementById('offerTitle'),
+      offerText: shadow.getElementById('offerText'),
+      acceptOffer: shadow.getElementById('acceptOffer'),
+      dismissOffer: shadow.getElementById('dismissOffer')
     };
+
+    for (const [id, type] of [['acceptOffer', 'ACCEPT_OFFER'], ['dismissOffer', 'DISMISS_OFFER'], ['closeOffer', 'DISMISS_OFFER']]) {
+      shadow.getElementById(id).addEventListener('click', (event) => {
+        if (!event.isTrusted) return;
+        if (type === 'DISMISS_OFFER' || offerKind === 'recovery') {
+          if (offerId) void chrome.runtime.sendMessage({ type, offerId }).catch(() => {});
+          elements.helpOffer.hidden = true;
+          return;
+        }
+        if (!offerId) return;
+        const id = offerId;
+        elements.acceptOffer.disabled = true;
+        void chrome.runtime.sendMessage({ type, offerId: id }).catch(() => null).then((result) => {
+          if (offerId !== id || !elements) return;
+          offerId = undefined;
+          elements.offerTitle.textContent = 'Continue in Firelens';
+          elements.offerText.textContent = result?.panelOpened
+            ? 'Enter your goal in the sidebar, then select Start guidance.'
+            : 'Click Firelens in the Chrome toolbar, then enter your goal and select Start guidance.';
+          elements.acceptOffer.hidden = true;
+          elements.dismissOffer.hidden = true;
+          shadow.getElementById('closeOffer').focus();
+        });
+      });
+    }
 
     elements.infoBtn.addEventListener('click', () => {
       if (!elements.hudReason.textContent) return;
@@ -92,6 +131,10 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
   function clearTimers() {
     clearTimeout(clickTimer);
     clearTimeout(scrollTimer);
+    clearTimeout(securityTimer);
+    clearTimeout(waitingTimer);
+    clearTimeout(preparedTimer);
+    waitingScope = null;
     clickTimer = null;
     scrollTimer = null;
   }
@@ -104,6 +147,9 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
     observer?.disconnect();
     observer = undefined;
     clearTimers();
+    checkedProgress = false;
+    offerId = undefined;
+    pageContext.clear();
     if (host && host.parentNode) {
       host.parentNode.removeChild(host);
     }
@@ -182,6 +228,28 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
     if (!elements) return;
     elements.highlightBox.style.display = 'none';
     elements.pointerArrow.style.display = 'none';
+    elements.fieldBubble.hidden = true;
+  }
+
+  function paintFieldBubble(rect, explanation) {
+    const { fieldBubble: bubble, fieldBubbleText: copy, pointerArrow } = elements;
+    bubble.hidden = false;
+    if (copy.textContent !== explanation) copy.textContent = explanation;
+    const width = bubble.offsetWidth;
+    const height = bubble.offsetHeight;
+    const center = Math.min(innerWidth - 8, Math.max(8, rect.left + rect.width / 2));
+    const left = Math.max(10, Math.min(center - width / 2, innerWidth - width - 10));
+    const top = rect.top - height - 16;
+    const below = top < 10;
+    if (below && rect.bottom + height + 26 > innerHeight) {
+      bubble.hidden = true;
+      return;
+    }
+    pointerArrow.style.display = 'none';
+    bubble.toggleAttribute('data-below', below);
+    bubble.style.left = left + 'px';
+    bubble.style.top = (below ? rect.bottom + 16 : top) + 'px';
+    bubble.style.setProperty('--tail', Math.min(width - 10, Math.max(10, center - left)) + 'px');
   }
 
   function showScrollVisual(direction, label) {
@@ -203,18 +271,59 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
   function requestAnalysis(trigger, details = {}) {
     if (!isActive || isCompleted) return;
     revision++;
-    showLoading();
     void chrome.runtime.sendMessage({ type: 'REQUEST_ANALYSIS', trigger, ...details }).catch(() => {});
+  }
+
+  function touchesScope(record, scope) {
+    return scope && (scope.contains(record.target) || [...record.removedNodes].some((node) => node.contains?.(scope)));
   }
 
   function observe() {
     if (observer) return;
     observer = new MutationObserver((records) => {
-      if (records.some(({ target }) => target !== host && !host?.contains(target))) schedulePaint();
+      const changed = records.filter(({ target }) => !host?.contains(target) && target !== host);
+      if (!changed.length) return;
+      const node = currentGuidance?.target ? pageContext.locate(currentGuidance.target, false) : null;
+      const scope = pageContext.region(node);
+      const structural = changed.filter(({ type, attributeName }) => type !== 'attributes'
+        || !['class', 'style'].includes(attributeName));
+      // A bounded queue of dirty regions is refreshed only when the scheduler asks for context.
+      for (const record of structural.slice(0, 12)) pageContext.invalidate(record.target);
+      if (!isActive || isCompleted) return;
+      schedulePaint();
+      if (structural.length && !securityTimer) {
+        securityTimer = setTimeout(() => {
+          securityTimer = null;
+          if (isActive && pageContext.security().challenge) {
+            requestAnalysis('security');
+            clearOverlay();
+          }
+        }, 100);
+      }
+      if (waitingScope && structural.some((record) => touchesScope(record, waitingScope))) {
+        clearTimeout(waitingTimer);
+        waitingTimer = setTimeout(() => {
+          waitingTimer = null;
+          if (!waitingScope || !isActive) return;
+          waitingScope = null;
+          requestAnalysis('settled', { feedback: 'The related region changed after a wait.' });
+        }, 160);
+      } else if (currentGuidance?.target && !node && structural.length && !waitingTimer) {
+        waitingTimer = setTimeout(() => {
+          waitingTimer = null;
+          if (currentGuidance?.target && !pageContext.locate(currentGuidance.target)) requestAnalysis('target-lost');
+        }, 160);
+      } else if (node && structural.some((record) => touchesScope(record, scope)
+        && record.type === 'attributes' && /^(disabled|aria-disabled|aria-invalid|aria-busy)$/.test(record.attributeName))) {
+        // Known targets normally update the overlay with no model request.
+        paintCue();
+      }
     });
     observer.observe(document.body ?? document.documentElement, {
-      childList: true, subtree: true, attributes: true,
-      attributeFilter: ['aria-expanded', 'aria-selected', 'aria-pressed', 'aria-hidden', 'hidden', 'open', 'is-expanded', 'disabled', 'class', 'style']
+      childList: true, subtree: true, attributes: true, characterData: true,
+      attributeFilter: ['aria-expanded', 'aria-selected', 'aria-pressed', 'aria-hidden', 'aria-busy',
+        'aria-disabled', 'aria-invalid', 'aria-label', 'aria-labelledby', 'hidden', 'open',
+        'is-expanded', 'disabled', 'href', 'src', 'class', 'style']
     });
   }
 
@@ -226,6 +335,10 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
       if (!isActive || isCompleted) return;
       if (location.href !== currentRoute) {
         currentRoute = location.href;
+        if (host) host.style.visibility = 'hidden';
+        currentGuidance = null;
+        checkedProgress = false;
+        pageContext.clear();
         requestAnalysis('navigation', { feedback: 'The page changed.' });
         return;
       }
@@ -234,7 +347,7 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
   }
 
   function paintCue() {
-    if (!currentGuidance) return;
+    if (!currentGuidance || currentGuidance.action === 'wait') return;
     const { target, action, scroll_direction } = currentGuidance;
     if (!target) {
       if (action === 'scroll') showScrollVisual(scroll_direction, '');
@@ -269,6 +382,7 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
       return;
     }
     showTargetBox(rect.top, rect.left, rect.width, rect.height, target.label);
+    if (currentGuidance.fieldHelp && node.matches('input,textarea,select')) paintFieldBubble(rect, currentGuidance.fieldHelp);
     elements.hudStatus.textContent = currentGuidance.instruction || `Click "${target.label}"`;
   }
 
@@ -284,7 +398,10 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
   }
 
   function showLoading(stepCount = 0) {
+    clearTimeout(preparedTimer);
     ensureOverlay();
+    offerId = undefined;
+    elements.helpOffer.hidden = true;
     isActive = true;
     isCompleted = false;
     currentGuidance = null;
@@ -313,11 +430,19 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
     hideScrollVisual();
     observer?.disconnect();
     observer = undefined;
+    clearTimers();
+    pageContext.clear();
+    void chrome.runtime.sendMessage({ type: 'GUIDANCE_DONE' }).catch(() => {});
   }
 
   function renderGuidance(guidance) {
+    clearTimeout(preparedTimer);
     ensureOverlay();
+    offerId = undefined;
+    elements.helpOffer.hidden = true;
     isActive = true;
+    isCompleted = false;
+    waitingScope = guidance.action === 'wait' ? pageContext.region(pageContext.locate(guidance.target)) : null;
     currentGuidance = guidance;
     host.style.visibility = 'visible';
     elements.hud.style.display = 'block';
@@ -332,7 +457,7 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
     hideTargetBox();
     hideScrollVisual();
     if (guidance.action === 'done') {
-      if (pageContext.hasVisibleLabel(guidance.expected.label)) complete();
+      if (checkedProgress && pageContext.hasVisibleLabel(guidance.expected.label)) complete();
       else {
         elements.hudStatus.textContent = 'Does this complete your goal?';
         elements.confirmBtn.hidden = false;
@@ -344,13 +469,15 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
   }
 
   function expectedChange(cue, previous, node) {
-    const state = stateOf(pageContext.locate(cue.target) ?? node);
+    const current = pageContext.locate(cue.target) ?? node;
+    const state = stateOf(current);
     switch (cue.expected.kind) {
       case 'expanded': return state.expanded === 'true' && previous.state.expanded !== 'true';
       case 'activated': return (state.selected === 'true' && previous.state.selected !== 'true')
         || (state.checked === 'true' && previous.state.checked !== 'true');
-      case 'appears': return !previous.outcomeVisible && pageContext.hasVisibleLabel(cue.expected.label);
-      case 'navigated': return location.href !== previous.url;
+      case 'appears': return !previous.outcomeVisible && (pageContext.hasVisibleLabel(cue.expected.label, pageContext.region(current))
+        || pageContext.hasVisibleLabel(cue.expected.label));
+      case 'navigated': return location.href !== previous.url && pageContext.hasVisibleLabel(cue.expected.label);
       default: return false;
     }
   }
@@ -367,10 +494,35 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
       });
       const expanded = stateOf(node).expanded === 'true' && previous.state.expanded !== 'true';
       const focused = node === document.activeElement && node.matches('input,textarea,[contenteditable=true]');
-      const verified = Boolean(opened || expanded || focused || expectedChange(cue, previous, node));
-      if (!verified && cue.expected.kind !== 'none' && performance.now() - start < 1150) {
+      const outcome = expectedChange(cue, previous, node);
+      const scope = pageContext.region(node);
+      const state = stateOf(node);
+      const blocked = state.invalid || scope?.getAttribute('aria-invalid') === 'true'
+        || pageContext.currentAlerts(scope).some((alert) => !previous.alerts.includes(alert));
+      const verified = !blocked && Boolean(focused || opened || outcome || (cue.expected.kind === 'none' && expanded));
+      const busy = state.busy || scope?.getAttribute('aria-busy') === 'true';
+      if (!verified && !blocked && busy && performance.now() - start < 2400) {
+        clickTimer = setTimeout(verify, 200);
+        return;
+      }
+      if (!verified && !blocked && !busy && cue.expected.kind !== 'none' && performance.now() - start < 1150) {
         clickTimer = setTimeout(verify, 140);
         return;
+      }
+      if (busy && !verified) {
+        elements.hudStatus.textContent = 'Waiting for the page…';
+        waitingScope = scope;
+        return;
+      }
+      checkedProgress ||= verified;
+      if (verified) {
+        if (expanded || opened || cue.expected.kind === 'appears') pageContext.invalidate(node, { priority: true });
+        currentGuidance = null;
+        hideTargetBox();
+      }
+      if (blocked && !verified) {
+        elements.hudStatus.textContent = 'The form needs a correction.';
+        pageContext.invalidate(scope);
       }
       requestAnalysis('result', {
         verified,
@@ -378,7 +530,8 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
           ? (opened ? `The dialog "${opened}" opened.` : expanded ? `"${cue.target.label}" expanded.`
             : focused ? `The "${cue.target.label}" field received focus.`
               : `Clicked "${cue.target.label}"; observed ${cue.expected.kind}${cue.expected.label ? ': ' + cue.expected.label : ''}.`)
-          : `Clicked "${cue.target.label}"; the expected change was not verified. Check the current page before advancing.`
+          : blocked ? 'The related control reports a validation error.'
+            : 'The expected change was not verified.'
       });
     };
     clearTimeout(clickTimer);
@@ -396,20 +549,75 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
   chrome.runtime.onMessage.addListener((message, _sender, respond) => {
     switch (message?.type) {
       case 'PING': respond({ ok: true }); return false;
-      case 'COLLECT_CONTEXT': {
-        const context = pageContext.collect(message.includeOrdinals);
-        respond({ ...context, documentId, revision, url: location.href, site: location.hostname });
+      case 'ACTIVATE_SCAN': {
+        const context = pageContext.collect(false, { activate: true });
+        if (!context.security.challenge) {
+          observe();
+          if (!isActive) {
+            clearTimeout(preparedTimer);
+            preparedTimer = setTimeout(() => {
+              if (!isActive) clearOverlay();
+            }, 120_000);
+          }
+        }
+        respond({ ...context, documentId, url: location.href });
         return false;
       }
-      case 'PREPARE_SCREENSHOT':
+      case 'COLLECT_CONTEXT': {
+        const context = pageContext.collect(message.includeOrdinals, { reveal: message.reveal });
+        respond({ ...context, documentId, revision, url: location.href });
+        return false;
+      }
+      case 'CHECK_SCAN':
+        respond({ ok: message.documentId === documentId && message.revision === revision, security: pageContext.security() });
+        return false;
+      case 'SHOW_OFFER':
+        if (pageContext.security().challenge) { respond({ ok: false }); return false; }
+        ensureOverlay();
+        offerId = message.id;
+        offerKind = message.kind;
+        elements.offerTitle.textContent = message.kind === 'recovery' ? 'Still need help?' : 'Need help?';
+        elements.offerText.textContent = message.kind === 'recovery'
+          ? 'Pick up where you left off.' : 'Firelens can guide you to the next step.';
+        elements.acceptOffer.textContent = message.kind === 'recovery' ? 'Resume guidance' : 'Show me';
+        elements.acceptOffer.hidden = false;
+        elements.acceptOffer.disabled = false;
+        elements.dismissOffer.hidden = false;
+        elements.helpOffer.hidden = false;
+        break;
+      case 'HIDE_OFFER':
+        offerId = undefined;
+        if (elements) elements.helpOffer.hidden = true;
+        break;
+      case 'PREPARE_VISUAL': {
+        const security = pageContext.security();
+        if (message.documentId !== documentId || message.revision !== revision || security.sensitive || security.challenge) {
+          respond({ ok: false });
+          return false;
+        }
         if (host) host.style.visibility = 'hidden';
-        requestAnimationFrame(() => requestAnimationFrame(() => respond({ ok: true })));
+        const deadline = setTimeout(() => {
+          if (host && isActive) host.style.visibility = 'visible';
+          respond({ ok: false });
+        }, 180);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          clearTimeout(deadline);
+          respond({ ok: true });
+        }));
         return true;
+      }
+      case 'RESTORE_VISUAL':
+        if (message.documentId === documentId && host && isActive) host.style.visibility = 'visible';
+        break;
       case 'SHOW_LOADING': showLoading(message.stepCount); break;
       case 'SHOW_ERROR': showError(message.message || 'Analysis failed.'); break;
       case 'RENDER_GUIDANCE':
-        if (message.documentId !== documentId || message.revision !== revision) {
+        if (message.documentId !== documentId || message.revision !== revision || pageContext.security().challenge) {
           respond({ ok: false });
+          return false;
+        }
+        if (message.guidance.target && !pageContext.locate(message.guidance.target)) {
+          respond({ ok: false, targetLost: true });
           return false;
         }
         renderGuidance(message.guidance);
@@ -422,17 +630,29 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
   });
 
   window.addEventListener('click', (event) => {
-    if (!isActive || isCompleted || event.composedPath().includes(host)) return;
+    if (!isActive || isCompleted || !event.isTrusted || event.composedPath().includes(host)) return;
     const cue = currentGuidance;
     const node = pageContext.locate(cue?.target);
     if (node && (event.composedPath().includes(node) || node.contains(event.target))) {
+      // A typing cue stays visible even when an empty required field is invalid.
+      if (cue.fieldHelp && node.matches('input,textarea,select')) return;
       verifyClick(cue, node, {
         url: location.href, state: stateOf(node), outcomeVisible: pageContext.hasVisibleLabel(cue.expected.label),
-        dialogs: pageContext.visibleDialogs()
+        dialogs: pageContext.visibleDialogs(), alerts: pageContext.currentAlerts(pageContext.region(node))
       });
-    } else if (!cue && event.target.closest?.('button,a[href],summary,[role=button],[role=tab]')) {
-      requestAnalysis('interaction', { feedback: 'The user took a page action while the answer was pending.' });
     }
+  }, true);
+  window.addEventListener('change', (event) => {
+    const cue = currentGuidance;
+    if (!isActive || isCompleted || !event.isTrusted || !(cue?.fieldHelp || cue?.target?.role === 'textbox')) return;
+    const node = pageContext.locate(cue.target);
+    if (event.target !== node || stateOf(node).invalid) return;
+    checkedProgress = true;
+    currentGuidance = null;
+    hideTargetBox();
+    pageContext.invalidate(node);
+    requestAnalysis('result', { verified: true, editedField: cue.target.id,
+      feedback: `The "${cue.target.label}" field was changed and is valid.` });
   }, true);
   document.addEventListener('scroll', (event) => {
     if (!isActive || isCompleted || (event.target instanceof Node && host?.contains(event.target))) return;
@@ -440,7 +660,7 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
     // A known target is tracked locally. Search again only after meaningful scrolling without a handle.
     if (currentGuidance?.action !== 'scroll' || currentGuidance.target || Math.abs(window.scrollY - checkedScrollY) < 260) return;
     clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => requestAnalysis('scroll'), 230);
+    scrollTimer = setTimeout(() => requestAnalysis('reveal'), 230);
   }, { passive: true, capture: true });
   window.addEventListener('resize', schedulePaint);
   document.addEventListener('transitionend', schedulePaint, true);

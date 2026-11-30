@@ -49,7 +49,25 @@ try {
   const wrong = snapshot.items.find((item) => item.label === 'Open billing');
   await respond(snapshot, { action: 'click', instruction: 'Open billing', target: wrong,
     expected: { kind: 'none', label: '' } });
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: 240, height: viewport.height });
+  await overlay.locator('#hud').evaluate((hud) => {
+    const buttons = [...hud.querySelectorAll('button:not([hidden])')];
+    for (const [index, button] of buttons.entries()) {
+      const rect = button.getBoundingClientRect();
+      if (rect.right > innerWidth || rect.left < 0 || button.scrollWidth > button.clientWidth) {
+        throw Error(button.textContent + ' exceeds its available space');
+      }
+      for (const prior of buttons.slice(0, index)) {
+        const other = prior.getBoundingClientRect();
+        if (rect.left < other.right && rect.right > other.left && rect.top < other.bottom && rect.bottom > other.top) {
+          throw Error(button.textContent + ' overlaps ' + prior.textContent);
+        }
+      }
+    }
+  });
   await overlay.locator('#wrongBtn').click();
+  await page.setViewportSize(viewport);
   const rejection = await page.evaluate(() => window.events.at(-1));
   assert.equal(rejection.trigger, 'wrong-target');
   assert.ok(!rankContext(snapshot, 'open delivery', [rejection.rejected]).some(({ id }) => id === wrong.id));
@@ -116,7 +134,7 @@ try {
   const underHeader = await capture();
   const fieldTarget = underHeader.items.find((item) => item.label === 'Passport number');
   await respond(underHeader, { action: 'click', instruction: 'Focus the field', target: fieldTarget,
-    expected: { kind: 'none', label: '' } });
+    expected: { kind: 'appears', label: 'A new form' } });
   assert.equal(await highlight.isVisible(), false);
   assert.match(await overlay.locator('#scrollTag').textContent(), /^Scroll up/);
   await page.evaluate(() => window.scrollBy(0, -100));
@@ -125,6 +143,20 @@ try {
   await page.waitForFunction(() => window.events.some((event) => event.trigger === 'result'
     && event.verified && event.feedback.includes('field received focus')));
   console.log('PASS: a fixed header gets a scroll cue and focusing the uncovered field verifies progress');
+
+  const editable = await capture();
+  await respond(editable, { action: 'click', instruction: 'Use the Passport number field', target: fieldTarget,
+    fieldHelp: 'Use the number printed on your passport.', expected: { kind: 'none', label: '' } });
+  const bubble = overlay.locator('#fieldBubble');
+  await bubble.getByText('Use the number printed on your passport.').waitFor();
+  const [anchor, bubbleRect] = await Promise.all([field.boundingBox(), bubble.boundingBox()]);
+  assert.ok(bubbleRect.y + bubbleRect.height < anchor.y || bubbleRect.y > anchor.y + anchor.height);
+  await field.click();
+  assert.equal(await bubble.isVisible(), true);
+  await field.fill('TEST-SAMPLE');
+  await field.press('Tab');
+  await bubble.waitFor({ state: 'hidden' });
+  console.log('PASS: the field bubble stays clear of the input and advances after a committed edit');
 } finally {
   await browser?.close();
   server.close();

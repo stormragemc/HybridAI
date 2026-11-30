@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -7,55 +7,99 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <main class="container">
-    <header class="header">
-      <div class="logo-dot" aria-hidden="true"></div>
-      <div>
-        <h1>Firelens</h1>
-      </div>
-    </header>
-    <div id="tabNotice" class="notice hidden" role="status"></div>
-    <details id="detector">
-      <summary>Confusion detector</summary>
-      <button id="detectorBtn" class="primary-btn" type="button" disabled>Start detector</button>
-      <p id="detectorStatus" role="status">Detector is off.</p>
-      <output id="detectorReading" aria-live="off"></output>
-    </details>
-    <details id="setup" open>
-      <summary>Firebase setup</summary>
-      <div class="field">
-        <label for="firebaseConfig">Firebase Web app config</label>
-        <textarea id="firebaseConfig" rows="7" spellcheck="false" placeholder="Paste the entire firebaseConfig block"></textarea>
-      </div>
-      <div class="field">
-        <label for="debugToken">App Check debug token</label>
-        <input id="debugToken" type="password" autocomplete="off" spellcheck="false">
-        <p class="subtitle">Stored for this Chrome session. Keep it private.</p>
-      </div>
-    </details>
-    <div class="field">
-      <label for="mode">Inference</label>
-      <select id="mode">
-        <option value="adaptive">Automatic · prefer on-device</option>
-        <option value="local">On-device only</option>
-        <option value="cloud">Cloud only</option>
-      </select>
-      <p class="subtitle">Automatic and Cloud only can send the goal and a list of page controls to Firebase.</p>
-    </div>
-    <div class="field">
-      <label for="goalInput">Guidance goal</label>
-      <textarea id="goalInput" rows="3" placeholder="What are you trying to do?"></textarea>
-    </div>
-    <div id="errorMsg" class="error hidden" role="alert"></div>
-    <button id="actionBtn" class="primary-btn" type="button" disabled>Start Visual Guidance</button>
-    <form id="clarification" hidden>
-      <div class="field">
+  <header class="masthead">
+    <img src="icons/icon48.png" alt="" width="32" height="32">
+    <span>Firelens</span>
+    <button type="button" id="showSettings" class="settings-link" aria-expanded="false" aria-controls="settings">Settings</button>
+  </header>
+  <main>
+    <p id="tabNotice" class="notice hidden" role="status"></p>
+    <section id="pageCard" class="card page-card" aria-label="Page security">
+      <div class="card-heading"><span class="indicator" aria-hidden="true"></span><h2>Page check</h2></div>
+      <p id="scanStatus" role="status">Activate Firelens to check this page.</p>
+      <a id="practiceLink" class="secondary" href="https://firelens-practice.vercel.app/" target="_blank" rel="noopener">Open practice form</a>
+      <button id="activateScan" class="secondary" type="button" disabled>Enable on this page</button>
+      <label class="switch-row" for="offerEnabled"><span>Offer help when I’m stuck</span><input id="offerEnabled" type="checkbox" role="switch" disabled></label>
+      <label class="switch-row" for="showDetector"><span>Show confusion detection</span><input id="showDetector" type="checkbox" role="switch" disabled></label>
+      <p id="detectorStatus" role="status" hidden></p>
+    </section>
+
+    <section id="goalCard" class="card goal-card">
+      <p id="helpStart" class="help-start" role="status" hidden>Tell Firelens your goal, then select Start guidance.</p>
+      <label for="goalInput" class="goal-label">What are you trying to do?</label>
+      <textarea id="goalInput" rows="3" placeholder="Find the document I need…"></textarea>
+      <label class="switch-row" for="continueGuidance"><span>Continue guidance throughout</span><input id="continueGuidance" type="checkbox" role="switch"></label>
+      <label id="cloudConsent" class="check-row" hidden><input id="cloudApproved" type="checkbox"><span>Allow redacted task context to go to cloud Gemini</span></label>
+      <button id="actionBtn" class="primary-btn" type="button" disabled>Start guidance</button>
+    </section>
+
+    <section id="stepCard" class="card step-card" hidden aria-labelledby="stepTitle">
+      <div class="step-meta"><span id="stepNumber">Step 1</span><span id="sourceBadge" class="source" hidden></span></div>
+      <h2 id="stepTitle">Preparing guidance</h2>
+      <div class="step-rule" aria-hidden="true"></div>
+      <p id="stepStatus" role="status"></p>
+      <form id="clarification" hidden>
         <label id="question" for="answer"></label>
         <input id="answer" required maxlength="400">
+        <button class="primary-btn" type="submit">Continue guidance</button>
+      </form>
+      <div class="step-actions">
+        <button id="nextCue" class="primary-btn" type="button" hidden>Next cue</button>
+        <button id="stopGuidance" class="secondary" type="button">Stop guidance</button>
       </div>
-      <button class="primary-btn" type="submit">Continue guidance</button>
-    </form>
-    <p id="inferenceStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="doneCard" class="done-card" hidden aria-labelledby="doneTitle">
+      <div class="checkmark" aria-hidden="true">✓</div>
+      <h2 id="doneTitle">Done!</h2>
+      <p id="doneMessage">You’ve reached the end of this task.</p>
+      <div id="recoveryActions" hidden>
+        <button id="resumeGuidance" class="primary-btn" type="button">Resume guidance</button>
+        <button id="dismissRecovery" class="secondary" type="button">Not now</button>
+      </div>
+      <button id="anotherTask" class="secondary" type="button">Start another task</button>
+    </section>
+
+    <p id="errorMsg" class="error hidden" role="alert"></p>
+    <p id="deviceStatus" class="notice" role="status" hidden></p>
+    <div id="settings" hidden>
+      <details class="card" id="setup">
+        <summary>Developer Firebase settings</summary>
+        <label for="firebaseConfig">Firebase Web app config</label>
+        <textarea id="firebaseConfig" rows="6" spellcheck="false" placeholder="Paste the complete firebaseConfig block"></textarea>
+        <label for="debugToken">App Check debug token</label>
+        <input id="debugToken" type="password" autocomplete="off" spellcheck="false">
+        <p>Use the token registered for this Firebase app. Keep it private.</p>
+      </details>
+      <section class="card settings-card">
+        <label for="mode">Inference mode</label>
+        <select id="mode">
+          <option value="adaptive">Automatic hybrid</option>
+          <option value="local" selected>On-device only</option>
+          <option value="cloud">Cloud only</option>
+        </select>
+        <label class="check-row"><input id="allowVisual" type="checkbox"><span>Allow a device-only screenshot if I get stuck</span></label>
+        <p>Automatic can escalate a difficult cue to approved cloud inference. Screenshots stay on this device.</p>
+      </section>
+      <details class="card">
+        <summary>Site access</summary>
+        <label for="blockedSites">Sites Firelens should never read</label>
+        <textarea id="blockedSites" rows="2" placeholder="example.com"></textarea>
+        <button id="saveBlockedSites" class="secondary" type="button">Save blocked sites</button>
+        <button id="blockCurrentSite" class="secondary" type="button">Never run on this site</button>
+      </details>
+    </div>
+
+    <details id="activity" class="activity">
+      <summary>Scan &amp; inference activity</summary>
+      <dl>
+        <div><dt>Big scans</dt><dd id="bigCount">0</dd></div>
+        <div><dt>Small scans</dt><dd id="smallCount">0</dd></div>
+        <div><dt>Model calls</dt><dd id="callCount">0</dd></div>
+      </dl>
+      <p id="inferenceStatus" aria-live="polite">The page check runs locally.</p>
+      <p id="routeStatus" aria-live="polite" hidden></p>
+    </details>
   </main>
   <script src="popup.js"></script>
 </body>

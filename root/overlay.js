@@ -15,22 +15,22 @@ const stylesheet = `
         .highlight-box {
           position: fixed;
           display: none;
-          border: 3px solid #60a5fa;
+          border: 3px solid #6ee7c2;
           border-radius: 12px;
           background: rgba(96, 165, 250, 0.06);
           box-shadow:
             0 0 0 9999px rgba(2, 6, 23, 0.50),
-            0 0 0 4px rgba(96, 165, 250, 0.35),
-            0 0 26px rgba(96, 165, 250, 0.75);
+            0 0 0 4px rgba(71, 217, 170, 0.32),
+            0 0 26px rgba(71, 217, 170, 0.55);
           pointer-events: none;
         }
         .highlight-box::after {
           content: "";
           position: absolute;
           inset: -9px;
-          border: 2px solid rgba(167, 139, 250, 0.85);
+          border: 2px solid rgba(110, 231, 194, 0.62);
           border-radius: 16px;
-          animation: gemini-ring 1.5s ease-out infinite;
+
           pointer-events: none;
         }
         @keyframes gemini-ring {
@@ -53,12 +53,9 @@ const stylesheet = `
           transform: translateX(-50%);
           z-index: 2;
         }
-        .pointer-arrow.above {
-          animation: gemini-point-down 1s ease-in-out infinite;
-        }
         .pointer-arrow.below {
           flex-direction: column-reverse;
-          animation: gemini-point-up 1s ease-in-out infinite;
+
         }
         .pointer-arrow.below svg {
           transform: rotate(180deg);
@@ -72,8 +69,8 @@ const stylesheet = `
           50% { transform: translate(-50%, -6px); }
         }
         .pointer-tag {
-          background: linear-gradient(135deg, #2563eb, #7c3aed);
-          color: #ffffff;
+          background: #f8fafc;
+          color: #11253a;
           font-size: 12px;
           font-weight: 700;
           line-height: 1;
@@ -83,6 +80,40 @@ const stylesheet = `
           box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5);
           border: 1px solid rgba(255, 255, 255, 0.25);
         }
+        .field-bubble {
+          position: fixed;
+          z-index: 3;
+          width: max-content;
+          max-width: min(290px, calc(100vw - 20px));
+          padding: 11px 14px;
+          border-radius: 12px;
+          border: 1px solid #d5e3f4;
+          background: #f6fbff;
+          color: #132a41;
+          font: 600 14px/1.4 system-ui, sans-serif;
+          box-shadow: 0 10px 30px #0f304042;
+          pointer-events: none;
+          overflow-wrap: anywhere;
+        }
+        .field-bubble[hidden] { display: none }
+        .field-bubble::after {
+          content: '';
+          position: absolute;
+          left: var(--tail);
+          bottom: -6px;
+          width: 11px;
+          height: 11px;
+          background: inherit;
+          border: solid #d5e3f4;
+          border-width: 0 1px 1px 0;
+          transform: translateX(-50%) rotate(45deg);
+        }
+        .field-bubble[data-below]::after {
+          top: -6px;
+          bottom: auto;
+          transform: translateX(-50%) rotate(225deg);
+        }
+        .field-bubble-label { display: block; color: #31598c; margin-bottom: 3px; font-size: 11px }
         .scroll-edge-glow {
           position: fixed;
           left: 0;
@@ -189,8 +220,16 @@ const stylesheet = `
         }
         .hud-row {
           display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 6px 10px;
+        }
+        .hud-message {
+          display: flex;
+          flex: 1 1 auto;
           align-items: center;
           gap: 8px;
+          min-width: 0;
         }
         .dot {
           width: 9px;
@@ -217,23 +256,26 @@ const stylesheet = `
           font-size: 12px;
           font-weight: 600;
           color: #e2e8f0;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+          line-height: 1.35;
+          overflow-wrap: anywhere;
           max-width: 210px;
         }
         .hud-actions {
           display: flex;
+          flex-wrap: wrap;
+          justify-content: flex-end;
           align-items: center;
           gap: 5px;
+          min-width: 0;
           margin-left: auto;
         }
         .icon-btn {
           border: none;
           border-radius: 8px;
           width: 26px;
-          height: 26px;
+          min-height: 28px;
           display: inline-flex;
+          flex: 0 0 auto;
           align-items: center;
           justify-content: center;
           font-size: 13px;
@@ -242,6 +284,16 @@ const stylesheet = `
           background: rgba(51, 65, 85, 0.85);
           color: #e2e8f0;
           transition: background 120ms ease, opacity 120ms ease;
+        }
+        .icon-btn.text-btn {
+          width: auto;
+          padding: 0 8px;
+          white-space: nowrap;
+          font-size: 11px;
+        }
+        .icon-btn:focus-visible {
+          outline: 2px solid #93c5fd;
+          outline-offset: 1px;
         }
         .icon-btn:hover {
           background: rgba(71, 85, 105, 0.95);
@@ -262,6 +314,27 @@ const stylesheet = `
           padding: 7px 9px;
           margin-top: 8px;
           display: none;
+        }
+        [hidden] { display: none !important; }
+        .help-offer {
+          position: fixed; right: 24px; bottom: 24px; width: 296px;
+          max-width: calc(100vw - 32px); background: #f8fafc; color: #14263a;
+          pointer-events: auto; border: 1px solid #d6e2ec; border-radius: 18px;
+          padding: 16px; box-shadow: 0 12px 35px #10213533; font-size: 13px;
+        }
+        .help-offer:focus-within { outline: 2px solid #63b6ff; outline-offset: 2px; }
+        .offer-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .offer-title { color: #14263a; font-size: 16px; font-weight: 750; }
+        .offer-text { margin: 8px 0 14px; line-height: 1.4; color: #425770; }
+        .offer-actions { display: flex; gap: 8px; }
+        .offer-button, .offer-close {
+          border: 0; cursor: pointer; font: inherit; font-weight: 650; border-radius: 10px;
+          padding: 8px 12px; background: #e6eef7; color: #18314d;
+        }
+        .offer-button.primary { background: #165fd5; color: #fff; }
+        .offer-close { padding: 3px 7px; }
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after { animation: none !important; transition: none !important; }
         }
       `;
 
@@ -285,20 +358,27 @@ export function overlayNodes() {
     node('path', { d: 'M4 11L14 3L24 11', stroke, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })));
   const tick = node('svg', { width: 16, height: 16, viewBox: '0 0 20 20', fill: 'none' },
     node('path', { d: 'M4 10.5L8 14.5L16 6', stroke: '#34D399', 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-  const wrong = button('wrongBtn', 'Wrong target');
-  const confirm = button('confirmBtn', 'Confirm done');
+  const wrong = button('wrongBtn', 'Wrong target', null, 'icon-btn text-btn');
+  const confirm = button('confirmBtn', 'Confirm done', null, 'icon-btn text-btn');
   wrong.hidden = true;
   confirm.hidden = true;
   return [node('style', {}, stylesheet), div(null, 'layer',
+    node('section', { id: 'helpOffer', class: 'help-offer', hidden: '', 'aria-labelledby': 'offerTitle' },
+      div(null, 'offer-top', div('offerTitle', 'offer-title', 'Need help?'), button('closeOffer', '×', 'Dismiss help offer', 'offer-close')),
+      node('div', { id: 'offerText', class: 'offer-text', role: 'status' }),
+      div(null, 'offer-actions', button('acceptOffer', 'Show me', null, 'offer-button primary'),
+        button('dismissOffer', 'Not now', null, 'offer-button'))),
     div('highlightBox', 'highlight-box'),
+    node('aside', { id: 'fieldBubble', class: 'field-bubble', hidden: '', 'aria-live': 'polite' },
+      node('span', { class: 'field-bubble-label' }, '✦ Firelens'), div('fieldBubbleText', 'field-bubble-text')),
     div('pointerArrow', 'pointer-arrow', div('pointerTag', 'pointer-tag'), arrow),
     div('scrollEdgeGlow', 'scroll-edge-glow'),
     div('scrollIndicator', 'scroll-indicator', div(null, 'chevrons', ...chevrons), div('scrollTag', 'scroll-tag')),
     div('doneBadge', 'done-badge', tick, node('span', {}, 'Done')),
     div('hud', 'hud',
       div(null, 'hud-row',
-        node('span', { class: 'dot', id: 'statusDot' }),
-        node('span', { class: 'hud-status', id: 'hudStatus' }, 'Ready'),
+        div(null, 'hud-message', node('span', { class: 'dot', id: 'statusDot', 'aria-hidden': 'true' }),
+          node('span', { class: 'hud-status', id: 'hudStatus' }, 'Ready')),
         div(null, 'hud-actions', button('infoBtn', '?', 'Toggle details'), wrong, confirm,
           button('reanalyzeBtn', '↻', 'Re-analyze'), button('stopBtn', '✕', 'Stop', 'icon-btn stop'))),
       div('hudReason', 'hud-reason'))

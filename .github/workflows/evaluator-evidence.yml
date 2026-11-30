@@ -1,0 +1,63 @@
+name: Firelens evaluator checks
+
+on:
+  pull_request:
+    paths:
+      - 'root/**'
+      - 'demo/**'
+      - 'benchmark/evaluator-browser.mjs'
+      - '.github/workflows/evaluator-evidence.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'firelens-scanner'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: node benchmark/firebase-device-flow.mjs
+      - name: Fresh profile with Nano unavailable
+        env:
+          FIRELENS_BUILD_COMMIT: ${{ github.event.pull_request.head.sha }}
+          FIRELENS_REPORT: ${{ runner.temp }}/evaluator-unavailable.json
+        run: node benchmark/evaluator-browser.mjs --unavailable
+      - name: Real Firebase Cloud with the CI App Check configuration
+        if: always()
+        env:
+          FIREBASE_CONFIG_JSON: ${{ secrets.FIREBASE_CONFIG_JSON }}
+          FIREBASE_APPCHECK_DEBUG_TOKEN: ${{ secrets.FIREBASE_APPCHECK_DEBUG_TOKEN }}
+          FIRELENS_BUILD_COMMIT: ${{ github.event.pull_request.head.sha }}
+          FIRELENS_REPORT: ${{ runner.temp }}/evaluator-ci-cloud.json
+        run: |
+          if [[ -n "$FIREBASE_CONFIG_JSON" && -n "$FIREBASE_APPCHECK_DEBUG_TOKEN" ]]; then
+            node benchmark/evaluator-browser.mjs --private-cloud
+          fi
+      - name: Test credential-free judge inference when the hosted provider is configured
+        if: always()
+        env:
+          FIRELENS_BUILD_COMMIT: ${{ github.event.pull_request.head.sha }}
+          FIRELENS_REPORT: ${{ runner.temp }}/evaluator-judge-cloud.json
+        run: |
+          if curl --silent --fail --max-time 15 https://firelens-practice.vercel.app/api/cloud-config > /dev/null; then
+            node benchmark/evaluator-browser.mjs
+          else
+            echo "::notice::The hosted App Check configuration is unavailable."
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evaluator-results
+          path: ${{ runner.temp }}/evaluator-*.json

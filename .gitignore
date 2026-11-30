@@ -3,3 +3,5 @@ dist/
 .env*
 
 annotation-results.json
+practice-dist/
+demo/Firelens-Evaluator.zip

@@ -1,12 +1,14 @@
 {
   "name": "firelens",
   "version": "0.3.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "build:practice": "node demo/build.mjs",
     "test": "node --test",
-    "test:browser": "node benchmark/firelens-integration.mjs && node benchmark/annotation-behavior.mjs",
+    "test:browser": "node benchmark/firelens-integration.mjs && node benchmark/annotation-behavior.mjs && node benchmark/scanner-behavior.mjs && node benchmark/panel-flow.mjs",
     "bench:detector": "npm --prefix detector run bench:offline"
   },
   "dependencies": {
