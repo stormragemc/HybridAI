@@ -624,7 +624,8 @@ import { controlKey, coveringElement, createPageContext, stateOf, visibleRect } 
     currentGuidance = null;
     hideTargetBox();
     pageContext.invalidate(node);
-    requestAnalysis('result', { verified: true, feedback: 'The target field was changed and is valid.' });
+    requestAnalysis('result', { verified: true, editedField: cue.target.id,
+      feedback: `The "${cue.target.label}" field was changed and is valid.` });
   }, true);
   document.addEventListener('scroll', (event) => {
     if (!isActive || isCompleted || (event.target instanceof Node && host?.contains(event.target))) return;

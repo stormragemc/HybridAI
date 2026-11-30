@@ -1,6 +1,10 @@
 # Firelens
 
-Firelens brings two components into one Chrome extension. A local model reads interaction patterns that can indicate friction. The visual guide uses Firebase AI Logic to point to the next control for a goal you enter.
+Firelens is a Chrome extension that notices interaction friction and guides users through a webpage. The sidebar can show live detector activity. Firebase AI Logic powers the guidance, including speech bubbles that explain what to enter in a highlighted field.
+
+## Try the demo
+
+Download the [prebuilt extension](https://firelens-practice.vercel.app/Firelens-Evaluator.zip) and follow the included [installation instructions](demo/INSTALL.md). The [HTTPS practice form](https://firelens-practice.vercel.app/) has sample data and runs without a real submission.
 
 ## Run the extension
 
@@ -15,7 +19,7 @@ npm run build
 2. Open a public HTTPS page and click the Firelens toolbar icon.
 3. Firelens checks and indexes the current page locally. When the panel is already open, use **Enable on this page** for a different page.
 4. Type a goal to start manually, or enable **Offer help when I’m stuck** on the current site. A proactive offer opens the same goal panel. Choose **Continue guidance throughout** to follow subsequent steps.
-5. Open **Settings → Firebase setup** to configure guidance. In Automatic hybrid mode, approve cloud use for the task. **Scan & inference activity** shows scan counts, model calls, and the source used for a cue. [Firebase setup and guidance instructions](docs/annotation.md)
+5. Use **Show confusion detection** to see the local score and cursor trace. On the practice form, **Automatic hybrid** can use approved Cloud Gemini through the hosted App Check provider. **Scan & inference activity** shows which inference source produced a cue. [Firebase setup and guidance instructions](docs/annotation.md)
 
 Firelens can offer to resume if the detector sees renewed friction just after completion. The current task stays available briefly, and resume is a user choice.
 

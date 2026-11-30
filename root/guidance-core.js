@@ -143,7 +143,7 @@ function fieldExplanation(field, explanation) {
     [/\b(phone|telephone|mobile number)\b/, field.fieldType === 'tel' || /phone|telephone|mobile/.test(label)],
     [/\b(first|given|last|family|business|company|legal entity) name\b/, /name|entity/.test(label) && ['text', 'textarea'].includes(field.fieldType)]
   ];
-  if (expected.some(([pattern, matches]) => pattern.test(text) && !matches)) {
+  if (expected.some(([pattern, matches]) => pattern.test(text.toLowerCase()) && !matches)) {
     return field.fieldHint || 'Enter the information requested by ' + field.label + '.';
   }
   return text;

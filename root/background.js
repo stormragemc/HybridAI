@@ -254,7 +254,7 @@ async function start(message, panel) {
   const session = { panel, tabId, origin: site.origin, goal, mode, allowVisual: message.allowVisual === true,
     visits: [tab.url], scans: { big: prepared.scan === 'big' ? 1 : 0, small: 0 }, calls: 0, continueGuidance: message.continueGuidance !== false,
     step: resume ? saved.step : 0, attempts: 0, expires: resume ? saved.expires : Date.now() + 30 * 60_000,
-    rejected: [], feedback: '', seen: new Set(), cache: new Map(), payloads: new Set() };
+    rejected: [], editedFields: new Set(), feedback: '', seen: new Set(), cache: new Map(), payloads: new Set() };
   sessions.set(tabId, session);
   void saveSession(session).catch(() => {});
   schedule(session, 'initial');
@@ -447,6 +447,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   }
   if (message.trigger === 'result' && message.verified === true) {
     session.verifiedFeedback = safeText(message.feedback, 180);
+    if (Number.isSafeInteger(message.editedField)) session.editedFields.add(message.editedField);
     stopMonitor(tabId);
     session.lastCue = null;
     session.pending = null;
@@ -520,6 +521,7 @@ async function analyze(session, trigger, signal) {
   if (session.documentId !== context.documentId) {
     session.documentId = context.documentId;
     session.rejected = [];
+    session.editedFields.clear();
     session.attempts = 0;
     session.cache.clear();
   }
@@ -531,7 +533,9 @@ async function analyze(session, trigger, signal) {
   const stage = { type: 'ACTIVITY', scan: context.scan, scans: session.scans, calls: session.calls,
     step: session.step + 1, route };
   post(panel, stage);
-  const candidates = retrieveContext(context, session.goal, session.rejected);
+  // Keep a valid, user-edited field out of subsequent waypoint choices for this document.
+  const remaining = context.items?.filter((item) => !session.editedFields.has(item.id) || item.state?.invalid);
+  const candidates = retrieveContext({ ...context, items: remaining }, session.goal, session.rejected);
   const projected = projectContext(context, candidates, !localOnly);
   const compacted = compactContext(projected);
   const state = stateFingerprint(compacted, compacted.items, context.statuses);
