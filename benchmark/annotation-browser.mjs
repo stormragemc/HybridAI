@@ -74,6 +74,7 @@ const cases = [
         verify: 'ytd-transcript-segment-renderer, transcript-segment-view-model', verifyTimeout: 8_500, kind: 'appears', outcomeLabel: 'Transcript' }
     ] },
   { id: 'youtube-search', url: 'https://www.youtube.com/', goal: 'Put the cursor in the YouTube search box.',
+    alternatives: ['https://www.youtube.com/@3blue1brown'],
     steps: [{ control: 'input[name="search_query"], [role="combobox"][aria-label="Search"]', label: /^Search$/i,
       verify: 'input[name="search_query"]:focus, [role="combobox"][aria-label="Search"]:focus', kind: 'none' }] },
   { id: 'tabs', url: tabUrl, goal: 'Open the Carl Andersen tab in the example.',
@@ -139,8 +140,8 @@ async function webPage(browser, variant, url) {
   });
   await context.addInitScript({ content: relay + '\n' + (variant === 'legacy' ? legacyCode : refinedCode) });
   const origin = new URL(url).origin;
-  // The anonymous video page needs its normal player and transcript requests after the approved click.
-  if (!process.env.FIRELENS_PUBLIC_HTML && origin === 'https://www.youtube.com' && new URL(url).pathname === '/watch') {
+  // The public YouTube interface needs its normal scripts and transcript requests.
+  if (!process.env.FIRELENS_PUBLIC_HTML && origin === 'https://www.youtube.com') {
     return { page: await context.newPage(), context };
   }
   await context.route('**/*', async (route) => {
@@ -196,7 +197,12 @@ async function runCase(browser, modelPage, variant, task) {
   try {
     for (const url of [task.url, ...(task.alternatives ?? [])]) {
       row.url = url;
-      const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 14_000 });
+      const res = await page.goto(url, {
+        waitUntil: task.id.startsWith('youtube') ? 'commit' : 'domcontentloaded', timeout: 14_000
+      }).catch((error) => {
+        if (url === task.alternatives?.at(-1) || !task.alternatives?.length) throw error;
+        return null;
+      });
       if (res?.ok()) break;
       if (url === (task.alternatives?.at(-1) ?? task.url)) {
         throw Error('Public page unavailable' + (res ? ' (HTTP ' + res.status() + ')' : ''));

@@ -27,7 +27,8 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - name: Record the live YouTube transcript task
+      - name: Record the live YouTube tasks
+        id: evidence
         env:
           FIREBASE_CONFIG_JSON: ${{ secrets.FIREBASE_CONFIG_JSON }}
           FIREBASE_APPCHECK_DEBUG_TOKEN: ${{ secrets.FIREBASE_APPCHECK_DEBUG_TOKEN }}
@@ -37,30 +38,26 @@ jobs:
           FIRELENS_REQUEST_GAP_MS: 2000
         run: |
           mkdir -p "$FIRELENS_RECORD_DIR" "$(dirname "$FIRELENS_REPORT")"
-          if [[ -n "$FIREBASE_CONFIG_JSON" && -n "$FIREBASE_APPCHECK_DEBUG_TOKEN" ]]; then
-            node benchmark/annotation-browser.mjs --refined-only youtube
-          else
-            echo "Firebase secrets unavailable. Recording the live page with scripted cues."
-            node benchmark/annotation-browser.mjs --fixture --refined-only youtube
+          if [[ -z "$FIREBASE_CONFIG_JSON" || -z "$FIREBASE_APPCHECK_DEBUG_TOKEN" ]]; then
+            echo "::notice::Firebase test secrets are unavailable in this repository."
+            exit 0
           fi
-      - name: Encode the recording
-        if: always()
-        run: |
-          recording="$RUNNER_TEMP/firelens-recording/youtube-refined.webm"
-          if [[ -f "$recording" ]]; then
-            ffmpeg -hide_banner -loglevel error -i "$recording" -an -c:v libx264 -pix_fmt yuv420p +              -movflags +faststart "$RUNNER_TEMP/firelens-evidence/Firelens_YouTube_Evidence.mp4"
-          fi
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+          node benchmark/annotation-browser.mjs --refined-only youtube youtube-search
+          for recording in "$FIRELENS_RECORD_DIR"/youtube*-refined.webm; do
+            if [[ -f "$recording" ]]; then cp "$recording" "$(dirname "$FIRELENS_REPORT")/"; fi
+          done
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.evidence.outputs.configured == 'true'
         with:
           name: firelens-youtube-evidence
           path: ${{ runner.temp }}/firelens-evidence
       - name: Check that the expected page state changed
-        if: always()
+        if: always() && steps.evidence.outputs.configured == 'true'
         run: |
           node --input-type=module -e '
             import assert from "node:assert/strict";
             import {readFileSync} from "node:fs";
             const {trials} = JSON.parse(readFileSync(process.argv[1], "utf8"));
-            assert.ok(trials.some(({ completed }) => completed), "The visible transcript never appeared");
+            assert.ok(trials.some(({ completed }) => completed), "No YouTube task reached its expected page state");
           ' "$RUNNER_TEMP/firelens-evidence/report.json"
