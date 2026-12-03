@@ -82,6 +82,7 @@ function accessibleName(node) {
 function labelOf(node) {
   const name = accessibleName(node);
   if (name) return name;
+  if (node.matches('input[type=submit],input[type=button],input[type=reset]')) return publicLabel(node.value);
   if (node.matches('input,textarea,select,[contenteditable=true]')) return '';
   return publicLabel(shortText(node));
 }
@@ -115,18 +116,21 @@ export function visibleRect(node, inViewport = true) {
 export function coveringElement(node, rect) {
   const x = Math.max(0, Math.min(innerWidth - 1, (Math.max(0, rect.left) + Math.min(innerWidth, rect.right)) / 2));
   const y = Math.max(0, Math.min(innerHeight - 1, (Math.max(0, rect.top) + Math.min(innerHeight, rect.bottom)) / 2));
-  const hit = document.elementFromPoint(x, y);
+  const stack = typeof document.elementsFromPoint === 'function' ? document.elementsFromPoint(x, y) : [document.elementFromPoint(x, y)];
+  const hit = stack.find((el) => el && el.id !== 'gemini-visual-guide-host' && !el.closest?.('[data-friction-ignore]'));
   return hit && hit !== node && !node.contains(hit) ? hit : null;
 }
 
 export function stateOf(node) {
   if (!node) return {};
   const details = node.matches('summary') ? node.closest('details') : null;
+  const fillable = node.matches('input:not([type=checkbox],[type=radio],[type=button],[type=submit],[type=reset],[type=hidden]),textarea,select');
   return {
     disabled: node.matches(':disabled,[aria-disabled=true],[readonly]'),
     invalid: node.matches('[aria-invalid=true],:invalid'),
     busy: Boolean(node.closest('[aria-busy=true]')),
     required: node.matches('[required],[aria-required=true]'),
+    filled: fillable ? String(node.value ?? '').trim().length > 0 : null,
     expanded: details ? String(details.open) : node.getAttribute('aria-expanded') ?? disclosureState(node),
     selected: node.getAttribute('aria-selected') ?? node.getAttribute('aria-pressed'),
     checked: node.getAttribute('aria-checked') ?? (typeof node.checked === 'boolean' ? String(node.checked) : null)
@@ -273,7 +277,7 @@ export function createPageContext(isOwnElement, getItemIndex) {
     const labels = headings.map((node) => accessibleName(node) || (node.matches('[role=dialog],[role=tabpanel]')
       ? publicLabel(shortText([...walk(node, { nodes: 45, ms: 2 })].find((child) => child.matches('h1,h2,h3,[role=heading]'))))
       : publicLabel(shortText(node))));
-    return { items, statuses, landmarks: [...new Set(labels.filter(Boolean))], security: policy, scan: stage };
+    return { items, statuses, dialogCount: visibleDialogs().length, landmarks: [...new Set(labels.filter(Boolean))], security: policy, scan: stage };
   }
 
   function locate(target, rebind = true) {

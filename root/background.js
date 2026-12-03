@@ -1,4 +1,5 @@
 import { buildPrompt, clarificationFor, compactContext, interpretCue, knownCue, retrieveContext, targetKey } from './guidance-core.js';
+import { advanceMicroPlan, createMicroPlan, system1ACue } from './system1.js';
 import { BLOCKED_SITES_KEY, isSiteBlocked, projectContext, safeText, siteFor, stateFingerprint } from './scan-policy.js';
 
 import { CUE_WINDOW_MS, RECOVERY_WINDOW_MS, RECOVERY_OFFER_MS, chooseFrictionRoute } from './friction-routing.js';
@@ -254,6 +255,7 @@ async function start(message, panel) {
   dropOffer(tabId);
   stopMonitor(tabId);
   const session = { panel, tabId, origin: site.origin, goal, mode, allowVisual: message.allowVisual === true,
+    proactiveFormFocus: message.proactiveFormFocus === true, microPlan: null, bypassSystem1Step: null, submittedForm: false,
     visits: [tab.url], scans: { big: prepared.scan === 'big' ? 1 : 0, small: 0 }, calls: 0, continueGuidance: message.continueGuidance !== false,
     step: resume ? saved.step : 0, attempts: 0, expires: resume ? saved.expires : Date.now() + 30 * 60_000,
     rejected: [], editedFields: new Set(), feedback: '', seen: new Set(), cache: new Map(), payloads: new Set() };
@@ -415,9 +417,17 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
       void offerHelp(tabId, sourceOrigin, 'initial').catch(() => {});
     } else if (record.mode === 'recovery' && session?.done) {
       void offerHelp(tabId, sourceOrigin, 'recovery').catch(() => {});
-    } else if (record.mode === 'cue' && session && !session.done && !session.paused && !session.modelInFlight && session.lastCue?.source === 'on-device'
+    } else if (record.mode === 'cue' && session && !session.done && !session.paused && !session.modelInFlight
+      && ['on-device', 'system-1a', 'system-1b'].includes(session.lastCue?.source)
       && session.escalatedStep !== session.step) {
       session.escalatedStep = session.step;
+      session.microPlan = null;
+      if (['system-1a', 'system-1b'].includes(session.lastCue?.source)) {
+        session.bypassSystem1Step = session.step;
+        if (session.lastCue?.targetKey) {
+          session.rejected = [...new Set([...session.rejected, session.lastCue.targetKey])].slice(-15);
+        }
+      }
       session.feedback = 'The user still appears stuck after the last cue. Check the relevant controls for a clearer way forward.';
       schedule(session, 'friction');
     }
@@ -465,6 +475,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (message.trigger === 'result' && message.verified === true) {
     session.verifiedFeedback = safeText(message.feedback, 180);
     if (Number.isSafeInteger(message.editedField)) session.editedFields.add(message.editedField);
+    if (session.lastCue?.isSubmit) session.submittedForm = true;
     stopMonitor(tabId);
     session.lastCue = null;
     session.pending = null;
@@ -479,6 +490,8 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   }
   if (message.trigger === 'wrong-target' && typeof message.rejected === 'string') {
     session.rejected = [...new Set([...session.rejected, message.rejected.slice(0, 500)])].slice(-15);
+    session.microPlan = null;
+    session.bypassSystem1Step = session.step;
   }
   const feedback = safeText(message.feedback, 200);
   if (feedback) session.feedback = feedback;
@@ -541,6 +554,9 @@ async function analyze(session, trigger, signal) {
     session.editedFields.clear();
     session.attempts = 0;
     session.cache.clear();
+    session.microPlan = null;
+    session.bypassSystem1Step = null;
+    session.submittedForm = false;
   }
   session.scans[context.scan === 'big' ? 'big' : 'small']++;
   const route = trigger === 'friction' ? chooseFrictionRoute({
@@ -574,8 +590,46 @@ async function analyze(session, trigger, signal) {
   }
   session.seen.add(key);
   const busy = grounded[0]?.state?.busy ? grounded[0] : null;
-  guidance ||= busy ? { action: 'wait', target: busy, instruction: 'Waiting for the related part of the page…',
-    expected: { kind: 'none', label: '' } } : route ? null : clarificationFor(session.goal, { items: grounded }) || knownCue(session.goal, grounded);
+  if (!guidance) {
+    if (busy) {
+      guidance = { action: 'wait', target: busy, instruction: 'Waiting for the related part of the page…',
+        expected: { kind: 'none', label: '' } };
+    } else if (!route) {
+      const clarify = clarificationFor(session.goal, { items: grounded });
+      const known = clarify ? null : knownCue(session.goal, grounded);
+      if (clarify || known) {
+        guidance = clarify || known;
+        cueSource = 'local-rule';
+      } else if (session.bypassSystem1Step !== session.step) {
+        // System 1B: Advance cached micro-plan locally if DOM did not diverge.
+        if (session.microPlan) {
+          const advanced = advanceMicroPlan(session.microPlan, context, {
+            editedFields: session.editedFields, rejected: session.rejected, trigger
+          });
+          if (advanced.valid) {
+            guidance = advanced.cue;
+            cueSource = 'system-1b';
+            session.microPlan = advanced.remainingPlan;
+          } else {
+            session.microPlan = null;
+          }
+        }
+        // System 1A: Fast, high-confidence local reflexes (0 LLM calls, strict abstention).
+        if (!guidance) {
+          const fast = system1ACue(session.goal, context, {
+            editedFields: session.editedFields,
+            rejected: session.rejected,
+            proactiveFormFocus: session.proactiveFormFocus,
+            submittedForm: session.submittedForm
+          });
+          if (fast) {
+            guidance = fast.cue;
+            cueSource = 'system-1a';
+          }
+        }
+      }
+    }
+  }
   if (!guidance) {
     const goal = safeText(session.goal, 400, !localOnly);
     if (!goal) return pause(session, 'Describe the task without including personal details.', true);
@@ -627,6 +681,7 @@ async function analyze(session, trigger, signal) {
         : ['in_cloud', 'cloud'].includes(response.inferenceSource) ? 'cloud' : 'unknown';
       guidance = interpretCue(response.text, compacted.items);
       if (guidance.target) guidance.target = grounded.find(({ id }) => id === guidance.target.id);
+      session.microPlan = guidance.nextSteps?.length ? createMicroPlan(guidance.nextSteps, context) : null;
       session.failedKey = null;
     } catch (error) {
       if (!signal.aborted) session.failedKey = key;
@@ -647,8 +702,9 @@ async function analyze(session, trigger, signal) {
   }
   if (guidance.target && guidance.action === 'click') session.cache.set(key, { guidance, source: cueSource });
   const refreshedCue = session.lastCue?.key !== key;
-  session.lastCue = { source: cueSource, key };
-  if (cueSource === 'on-device' && guidance.target && guidance.action === 'click'
+  const isSubmit = Boolean(guidance.target?.role === 'button' && /submit|register|continue|next|save|send|apply|confirm|place\s+order|complete|finish|sign\s*up/i.test(guidance.target.label));
+  session.lastCue = { source: cueSource, key, targetKey: guidance.target ? targetKey(guidance.target) : null, isSubmit };
+  if (['on-device', 'system-1a', 'system-1b'].includes(cueSource) && guidance.target && guidance.action === 'click'
     && session.escalatedStep !== session.step && !session.done) {
     if (refreshedCue) void monitor(tabId, session.origin, 'cue', CUE_WINDOW_MS);
   } else if (!session.done) stopMonitor(tabId);

@@ -9,6 +9,13 @@ const settings = {
   cloud: InferenceMode.ONLY_IN_CLOUD
 };
 
+const nextStepProperties = {
+  action: { type: 'string', enum: ['click'] },
+  target_element_id: { type: 'integer' },
+  field_help: { type: 'string' },
+  expected_outcome: { type: 'string', enum: ['expanded', 'activated', 'appears', 'navigated', 'none'] },
+  outcome_label: { type: 'string' }
+};
 const schemaProperties = {
   action: { type: 'string', enum: ['click', 'scroll', 'wait', 'done', 'clarify'] },
   scroll_direction: { type: 'string', enum: ['up', 'down', 'none'] },
@@ -17,9 +24,11 @@ const schemaProperties = {
   field_help: { type: 'string' },
   target_element_id: { type: 'integer' },
   expected_outcome: { type: 'string', enum: ['expanded', 'activated', 'appears', 'navigated', 'none'] },
-  outcome_label: { type: 'string' }
+  outcome_label: { type: 'string' },
+  next_steps: { type: 'array', items: { type: 'object', properties: nextStepProperties, required: ['action', 'target_element_id'] } }
 };
-const responseSchema = { type: 'object', properties: schemaProperties, required: Object.keys(schemaProperties) };
+const requiredProperties = ['action', 'scroll_direction', 'instruction', 'reason', 'field_help', 'target_element_id', 'expected_outcome', 'outcome_label'];
+const responseSchema = { type: 'object', properties: schemaProperties, required: requiredProperties };
 
 const localConfig = { apiKey: 'local-only', projectId: 'firelens-local', appId: '1:1:web:firelenslocal' };
 const clients = new Map();
@@ -110,6 +119,9 @@ export function createFirebaseGuide({ config, debugToken, siteKey, recaptchaProv
       if (request.localOnly && mode === 'cloud') throw Error('This page needs on-device guidance.');
       const strict = mode === 'local' || request.localOnly;
       if (strict) await waitForDevice(localReady, signal);
+      else if (cloudGenerate && mode === 'adaptive' && !request.forceCloud && !deviceReady) {
+        await Promise.race([waitForDevice(localReady, signal).catch(() => {}), new Promise((r) => setTimeout(r, 400))]);
+      }
       signal.throwIfAborted();
       if (cloudGenerate && !strict && (mode === 'cloud' || request.forceCloud || !deviceReady)) {
         return cloudGenerate(request.prompt, signal);

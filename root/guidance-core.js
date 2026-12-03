@@ -1,4 +1,5 @@
 import { safeText } from './scan-policy.js';
+import { extractMicroPlan } from './system1.js';
 
 export const targetKey = (item) => JSON.stringify([item.role, item.label, item.section, item.itemIndex ?? null]);
 const words = (text) => String(text ?? '').toLowerCase().match(/[a-z0-9]+/g) ?? [];
@@ -121,12 +122,14 @@ export function interpretCue(raw, candidates) {
   if (parsed.action === 'scroll' && !target && !direction) throw Error('A scroll cue needs a direction or a known target.');
 
   const fieldHelp = parsed.action === 'click' && target?.fieldType ? fieldExplanation(target, parsed.field_help) : '';
+  const nextSteps = parsed.action === 'click' ? extractMicroPlan(parsed.next_steps, candidates, target?.id ?? null) : [];
   return {
     action: parsed.action, target: target && !target.state?.disabled ? target : null, target_label: target?.label ?? '',
     scroll_direction: direction ?? (target?.position === 'above' ? 'up' : 'down'),
     instruction: target && parsed.action === 'click' ? (target.role === 'textbox' ? 'Use the ' + target.label + ' field' : 'Select ' + target.label) : safeText(parsed.instruction, 220),
     reason: safeText(parsed.reason, 260),
     ...(fieldHelp ? { fieldHelp } : {}),
+    ...(nextSteps.length ? { nextSteps } : {}),
     expected: {
       kind: ['expanded', 'activated', 'appears', 'navigated'].includes(parsed.expected_outcome) ? parsed.expected_outcome : 'none',
       label: safeText(parsed.outcome_label)

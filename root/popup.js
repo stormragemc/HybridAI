@@ -39,6 +39,7 @@ const sourceBadge = byId('sourceBadge');
 let completed = false;
 
 const sourceNames = {
+  'system-1a': 'System 1A · Instant', 'system-1b': 'System 1B · Fast plan',
   'on-device': 'Gemini Nano', cloud: 'Cloud Gemini', 'local-rule': 'Local check', unknown: 'Source unavailable'
 };
 
@@ -233,6 +234,8 @@ function bindConnection(guide) {
       sourceBadge.textContent = sourceNames[message.source] ?? '';
       sourceBadge.hidden = !sourceBadge.textContent;
       if (message.source === 'local-rule') status.textContent = 'This cue was resolved by a local check.';
+      else if (message.source === 'system-1a') { status.textContent = 'Resolved instantly on-device (System 1A · 0 model calls).'; deviceStatus.hidden = true; }
+      else if (message.source === 'system-1b') { status.textContent = 'Advanced via verified local micro-plan (System 1B · 0 extra calls).'; deviceStatus.hidden = true; }
       clarification.hidden = message.action !== 'clarify';
       if (!clarification.hidden) {
         byId('question').textContent = 'Your answer';
@@ -248,6 +251,7 @@ function bindConnection(guide) {
     const controller = new AbortController();
     requests.set(message.requestId, controller);
     const started = performance.now();
+    status.textContent = 'Running model inference…';
     // An open port alone does not wake a Manifest V3 worker during a model download.
     const keepAlive = setInterval(() => {
       if (connection === port) port.postMessage({ type: 'KEEP_ALIVE' });
@@ -261,6 +265,7 @@ function bindConnection(guide) {
     } catch (err) {
       if (connection !== port || controller.signal.aborted) return;
       const messageText = err?.message || 'Firebase could not generate an annotation.';
+      status.textContent = 'Model inference unavailable.';
       showError(messageText);
       port.postMessage({ type: 'RESULT', requestId: message.requestId, error: messageText });
     } finally {
@@ -316,8 +321,9 @@ action.addEventListener('click', async () => {
     if (debugToken) await chrome.storage.session.set({ firelensAppCheckDebugToken: debugToken });
     else await chrome.storage.session.remove('firelensAppCheckDebugToken');
     if (connection !== port || tabId !== target || tabOrigin !== origin) return;
+    const proactiveFormFocus = !helpStart.hidden;
     port.postMessage({ type: 'START', tabId: target, goal, mode,
-      cloudApproved: cloudApproved.checked, continueGuidance: continueGuidance.checked, allowVisual: allowVisual.checked });
+      cloudApproved: cloudApproved.checked, continueGuidance: continueGuidance.checked, allowVisual: allowVisual.checked, proactiveFormFocus });
   } catch (err) {
     if (connection) {
       const port = connection;
